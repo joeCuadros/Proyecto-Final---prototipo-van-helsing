@@ -17,6 +17,7 @@ public class SystemManager : MonoBehaviour
         { 0, "MainMenu" },
         { 1, "Nivel 1" }, //Level_01
         { 2, "Nivel 2" }, //Level_02
+        { 3, "Nivel 3" }, //Level_03
     };
     public int currentSceneKey { get; private set; } = 0;
 

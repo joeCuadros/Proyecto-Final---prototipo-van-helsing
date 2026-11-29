@@ -1,10 +1,13 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class MainMenu : MonoBehaviour
 {
     [Header("Audio")]
     public AudioClip menuMusic;
+
+    [Header("Panels")]
+    public GameObject mainPanel;
+    public GameObject levelPanel;
 
     private void Start()
     {
@@ -12,11 +15,31 @@ public class MainMenu : MonoBehaviour
         {
             AudioManager.Instance.PlayBGM(menuMusic);
         }
+
+        mainPanel.SetActive(true);
+        levelPanel.SetActive(false);
     }
 
     public void PlayGame()
     {
         if (SystemManager.Instance != null) SystemManager.Instance.LoadScene(1);
+    }
+
+    public void ShowLevels()
+    {
+        mainPanel.SetActive(false);
+        levelPanel.SetActive(true);
+    }
+
+    public void ShowMainMenu()
+    {
+        mainPanel.SetActive(true);
+        levelPanel.SetActive(false);
+    }
+
+    public void LoadLevel(int sceneIndex)
+    {
+        if (SystemManager.Instance != null) SystemManager.Instance.LoadScene(sceneIndex);
     }
 
     public void QuitGame()
