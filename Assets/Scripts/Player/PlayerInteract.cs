@@ -16,13 +16,20 @@ public class PlayerInteract : MonoBehaviour
         carry = GetComponent<PlayerCarryCivilian>();
     }
 
+
     private void OnInteract(InputValue value)
     {
         if (!value.isPressed)
             return;
 
+        // Prioridad: activar palancas del castillo.
+        if (TryActivateLever())
+            return;
+
+        // Conservar el rescate de civiles.
         TryInteractWithCivilian();
     }
+
 
     private void TryInteractWithCivilian()
     {
@@ -113,4 +120,43 @@ public class PlayerInteract : MonoBehaviour
             interactionRadius
         );
     }
+
+
+    private bool TryActivateLever()
+    {
+        CastleLever[] levers =
+            FindObjectsByType<CastleLever>(
+                FindObjectsSortMode.None
+            );
+
+        CastleLever closest = null;
+        float closestDistance = interactionRadius;
+
+        foreach (CastleLever lever in levers)
+        {
+            if (lever == null || !lever.isActiveAndEnabled)
+                continue;
+
+            if (lever.IsActivated)
+                continue;
+
+            float distance = Vector2.Distance(
+                transform.position,
+                lever.transform.position
+            );
+
+            if (distance > closestDistance)
+                continue;
+
+            closest = lever;
+            closestDistance = distance;
+        }
+
+        if (closest == null)
+            return false;
+
+        return closest.Activate();
+    }
+
+
 }
