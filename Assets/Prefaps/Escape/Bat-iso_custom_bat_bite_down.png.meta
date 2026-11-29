@@ -1,0 +1,386 @@
+fileFormatVersion: 2
+guid: c5dd0026ade469547861b5a2c3cd3a0d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7568087127531429984
+    second: Bat-iso_custom_bat_bite_down_0
+  - first:
+      213: -4863067618477069473
+    second: Bat-iso_custom_bat_bite_down_1
+  - first:
+      213: -4874047622182328015
+    second: Bat-iso_custom_bat_bite_down_2
+  - first:
+      213: 8949506052229489505
+    second: Bat-iso_custom_bat_bite_down_3
+  - first:
+      213: 3854051400936215986
+    second: Bat-iso_custom_bat_bite_down_4
+  - first:
+      213: 4750519563917351260
+    second: Bat-iso_custom_bat_bite_down_5
+  - first:
+      213: 6306122150010119870
+    second: Bat-iso_custom_bat_bite_down_6
+  - first:
+      213: -5038181208806066107
+    second: Bat-iso_custom_bat_bite_down_7
+  - first:
+      213: 1138773840929096684
+    second: Bat-iso_custom_bat_bite_down_8
+  - first:
+      213: -5048829978959739110
+    second: Bat-iso_custom_bat_bite_down_9
+  - first:
+      213: -2883503805831671102
+    second: Bat-iso_custom_bat_bite_down_10
+  - first:
+      213: -2554121849233001412
+    second: Bat-iso_custom_bat_bite_down_11
+  - first:
+      213: -8505592741295906142
+    second: Bat-iso_custom_bat_bite_down_12
+  - first:
+      213: 6108220164511156372
+    second: Bat-iso_custom_bat_bite_down_13
+  - first:
+      213: -4443433124767773919
+    second: Bat-iso_custom_bat_bite_down_14
+  - first:
+      213: 7377565737371017772
+    second: Bat-iso_custom_bat_bite_down_15
+  - first:
+      213: -394615151928492632
+    second: Bat-iso_custom_bat_bite_down_16
+  - first:
+      213: -8036212220951326220
+    second: Bat-iso_custom_bat_bite_down_17
+  - first:
+      213: 1501994844679921382
+    second: Bat-iso_custom_bat_bite_down_18
+  - first:
+      213: -7001192779051580069
+    second: Bat-iso_custom_bat_bite_down_19
+  - first:
+      213: 4802439580092016065
+    second: Bat-iso_custom_bat_bite_down_20
+  - first:
+      213: 1797447011184895172
+    second: Bat-iso_custom_bat_bite_down_21
+  - first:
+      213: -913773632148111893
+    second: Bat-iso_custom_bat_bite_down_22
+  - first:
+      213: -2156026944860356713
+    second: Bat-iso_custom_bat_bite_down_23
+  - first:
+      213: -2799683156286588816
+    second: Bat-iso_custom_bat_bite_down_24
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Bat-iso_custom_bat_bite_down_0
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 1107
+        width: 188
+        height: 88
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0af584edad0c8f690800000000000000
+      internalID: -7568087127531429984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bat-iso_custom_bat_bite_down_1
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 1107
+        width: 188
+        height: 88
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5b28f144c9e28cb0800000000000000
+      internalID: -4863067618477069473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bat-iso_custom_bat_bite_down_2
+      rect:
+        serializedVersion: 2
+        x: 545
+        y: 1106
+        width: 190
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1392c7de287eb5cb0800000000000000
+      internalID: -4874047622182328015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bat-iso_custom_bat_bite_down_3
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 1104
+        width: 192
+        height: 99
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 163e8568658033c70800000000000000
+      internalID: 8949506052229489505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bat-iso_custom_bat_bite_down_4
+      rect:
+        serializedVersion: 2
+        x: 1047
+        y: 1108
+        width: 210
+        height: 88
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b556ea54575c7530800000000000000
+      internalID: 3854051400936215986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bat-iso_custom_bat_bite_down_5
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 836
+        width: 161
+        height: 111
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5956d1cf5c3de140800000000000000
+      internalID: 4750519563917351260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bat-iso_custom_bat_bite_down_6
+      rect:
+        serializedVersion: 2
+        x: 287
+        y: 848
+        width: 193
+        height: 99
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb663952fa8d38750800000000000000
+      internalID: 6306122150010119870
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 37c4d730b436ff947a1b6962cdc1a1ee
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Bat-iso_custom_bat_bite_down_0: -7568087127531429984
+      Bat-iso_custom_bat_bite_down_1: -4863067618477069473
+      Bat-iso_custom_bat_bite_down_10: -2883503805831671102
+      Bat-iso_custom_bat_bite_down_11: -2554121849233001412
+      Bat-iso_custom_bat_bite_down_12: -8505592741295906142
+      Bat-iso_custom_bat_bite_down_13: 6108220164511156372
+      Bat-iso_custom_bat_bite_down_14: -4443433124767773919
+      Bat-iso_custom_bat_bite_down_15: 7377565737371017772
+      Bat-iso_custom_bat_bite_down_16: -394615151928492632
+      Bat-iso_custom_bat_bite_down_17: -8036212220951326220
+      Bat-iso_custom_bat_bite_down_18: 1501994844679921382
+      Bat-iso_custom_bat_bite_down_19: -7001192779051580069
+      Bat-iso_custom_bat_bite_down_2: -4874047622182328015
+      Bat-iso_custom_bat_bite_down_20: 4802439580092016065
+      Bat-iso_custom_bat_bite_down_21: 1797447011184895172
+      Bat-iso_custom_bat_bite_down_22: -913773632148111893
+      Bat-iso_custom_bat_bite_down_23: -2156026944860356713
+      Bat-iso_custom_bat_bite_down_24: -2799683156286588816
+      Bat-iso_custom_bat_bite_down_3: 8949506052229489505
+      Bat-iso_custom_bat_bite_down_4: 3854051400936215986
+      Bat-iso_custom_bat_bite_down_5: 4750519563917351260
+      Bat-iso_custom_bat_bite_down_6: 6306122150010119870
+      Bat-iso_custom_bat_bite_down_7: -5038181208806066107
+      Bat-iso_custom_bat_bite_down_8: 1138773840929096684
+      Bat-iso_custom_bat_bite_down_9: -5048829978959739110
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
