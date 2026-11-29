@@ -2843,6 +2843,51 @@ MonoBehaviour:
   manager: {fileID: 1930292915}
   visual: {fileID: 0}
   activatedColor: {r: 0, g: 1, b: 0, a: 1}
+--- !u!1 &1004820355
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1004820357}
+  - component: {fileID: 1004820356}
+  m_Layer: 0
+  m_Name: SystemManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1004820356
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1004820355}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6def8d95997cd3b41b18ae22a57f776e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SystemManager
+  gameOverClip: {fileID: 0}
+--- !u!4 &1004820357
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1004820355}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 802.8199, y: 400.40747, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1041804552
 GameObject:
   m_ObjectHideFlags: 0
@@ -3853,7 +3898,7 @@ MonoBehaviour:
   heartFullSprite: {fileID: -4764148791831280377, guid: c677f095324525240800d9588b9bbb38, type: 3}
   heartBrokenSprite: {fileID: -7163804606079106119, guid: 2d0218a3120ef1f4a8d80ac985880a22, type: 3}
   shieldSprite: {fileID: 2389193319765324094, guid: 5279c940fc5b5064ba470ed722a866a9, type: 3}
-  staminaBarFill: {fileID: 2007855783}
+  staminaBarFill: {fileID: 1404655021}
   colorSeleccionado: {r: 0.8, g: 0.8, b: 0.2, a: 1}
   colorNormal: {r: 0.2, g: 0.2, b: 0.2, a: 0.8}
   armor1: {fileID: 1721721937}
@@ -75908,3 +75953,4 @@ SceneRoots:
   - {fileID: 1233725026}
   - {fileID: 1642704763}
   - {fileID: 1311135950}
+  - {fileID: 1004820357}
