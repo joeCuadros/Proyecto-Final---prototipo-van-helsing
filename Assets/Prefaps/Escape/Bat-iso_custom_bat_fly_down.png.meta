@@ -1,0 +1,782 @@
+fileFormatVersion: 2
+guid: 38191fb2235e86647922e07db492711f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7857496617338573923
+    second: Bat-iso_custom_bat_fly_down_0
+  - first:
+      213: -9207592884370345391
+    second: Bat-iso_custom_bat_fly_down_1
+  - first:
+      213: 7449052860499861175
+    second: Bat-iso_custom_bat_fly_down_2
+  - first:
+      213: 4563335823631665300
+    second: Bat-iso_custom_bat_fly_down_3
+  - first:
+      213: 474688100862456908
+    second: Bat-iso_custom_bat_fly_down_4
+  - first:
+      213: -6360705013992365491
+    second: Bat-iso_custom_bat_fly_down_5
+  - first:
+      213: -5391850127665646353
+    second: Bat-iso_custom_bat_fly_down_6
+  - first:
+      213: -4585350826408718754
+    second: Bat-iso_custom_bat_fly_down_7
+  - first:
+      213: -8983148564929339410
+    second: Bat-iso_custom_bat_fly_down_8
+  - first:
+      213: 9118422962494610489
+    second: Bat-iso_custom_bat_fly_down_9
+  - first:
+      213: 5487400983051031234
+    second: Bat-iso_custom_bat_fly_down_10
+  - first:
+      213: -7660870412084487193
+    second: Bat-iso_custom_bat_fly_down_11
+  - first:
+      213: 4534683089698390484
+    second: Bat-iso_custom_bat_fly_down_12
+  - first:
+      213: -1646940609782668440
+    second: Bat-iso_custom_bat_fly_down_13
+  - first:
+      213: -851677789380502391
+    second: Bat-iso_custom_bat_fly_down_14
+  - first:
+      213: 2877801434621571603
+    second: Bat-iso_custom_bat_fly_down_15
+  - first:
+      213: -648480225608210401
+    second: Bat-iso_custom_bat_fly_down_16
+  - first:
+      213: -5626838187990699269
+    second: Bat-iso_custom_bat_fly_down_17
+  - first:
+      213: 5494395831143110185
+    second: Bat-iso_custom_bat_fly_down_18
+  - first:
+      213: -7485461180339007205
+    second: Bat-iso_custom_bat_fly_down_19
+  - first:
+      213: 5515329863691726363
+    second: Bat-iso_custom_bat_fly_down_20
+  - first:
+      213: -965360205018738055
+    second: Bat-iso_custom_bat_fly_down_21
+  - first:
+      213: -7937972252646450719
+    second: Bat-iso_custom_bat_fly_down_22
+  - first:
+      213: 1952536409871347011
+    second: Bat-iso_custom_bat_fly_down_23
+  - first:
+      213: -3908533280631783553
+    second: Bat-iso_custom_bat_fly_down_24
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Bat-iso_custom_bat_fly_down_0
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 1106
+        width: 188
+        height: 90
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3649c4cea8f6b0d60800000000000000
+      internalID: 7857496617338573923
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bat-iso_custom_bat_fly_down_1
+      rect:
+        serializedVersion: 2
+        x: 287
+        y: 1105
+        width: 194
+        height: 89
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 152f0ba3e0f083080800000000000000
+      internalID: -9207592884370345391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bat-iso_custom_bat_fly_down_2
+      rect:
+        serializedVersion: 2
+        x: 545
+        y: 1101
+        width: 190
+        height: 99
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7be933f1c1a506760800000000000000
+      internalID: 7449052860499861175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bat-iso_custom_bat_fly_down_3
+      rect:
+        serializedVersion: 2
+        x: 798
+        y: 1104
+        width: 196
+        height: 91
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 498416601c9345f30800000000000000
+      internalID: 4563335823631665300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bat-iso_custom_bat_fly_down_4
+      rect:
+        serializedVersion: 2
+        x: 1049
+        y: 1109
+        width: 207
+        height: 90
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c44f20f005e669600800000000000000
+      internalID: 474688100862456908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bat-iso_custom_bat_fly_down_5
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 832
+        width: 146
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4260ff7d7c3ab7a0800000000000000
+      internalID: -6360705013992365491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bat-iso_custom_bat_fly_down_6
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 850
+        width: 189
+        height: 89
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe4385a40ec4c25b0800000000000000
+      internalID: -5391850127665646353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bat-iso_custom_bat_fly_down_7
+      rect:
+        serializedVersion: 2
+        x: 542
+        y: 846
+        width: 195
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5e4d55b7bf8d50c0800000000000000
+      internalID: -4585350826408718754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bat-iso_custom_bat_fly_down_8
+      rect:
+        serializedVersion: 2
+        x: 801
+        y: 846
+        width: 190
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eef93d699f1755380800000000000000
+      internalID: -8983148564929339410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bat-iso_custom_bat_fly_down_9
+      rect:
+        serializedVersion: 2
+        x: 1050
+        y: 848
+        width: 203
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93c91477f552b8e70800000000000000
+      internalID: 9118422962494610489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bat-iso_custom_bat_fly_down_10
+      rect:
+        serializedVersion: 2
+        x: 53
+        y: 577
+        width: 150
+        height: 112
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c2d2eede1a272c40800000000000000
+      internalID: 5487400983051031234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bat-iso_custom_bat_fly_down_11
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 595
+        width: 188
+        height: 89
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7eb576103fe1fa590800000000000000
+      internalID: -7660870412084487193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bat-iso_custom_bat_fly_down_12
+      rect:
+        serializedVersion: 2
+        x: 545
+        y: 590
+        width: 190
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d1817a8e3e6eee30800000000000000
+      internalID: 4534683089698390484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bat-iso_custom_bat_fly_down_13
+      rect:
+        serializedVersion: 2
+        x: 797
+        y: 592
+        width: 198
+        height: 90
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8632db3cd34e429e0800000000000000
+      internalID: -1646940609782668440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bat-iso_custom_bat_fly_down_14
+      rect:
+        serializedVersion: 2
+        x: 1048
+        y: 596
+        width: 207
+        height: 91
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98c92ec109b3e24f0800000000000000
+      internalID: -851677789380502391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bat-iso_custom_bat_fly_down_15
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 320
+        width: 149
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3127ab4582100f720800000000000000
+      internalID: 2877801434621571603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bat-iso_custom_bat_fly_down_16
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 338
+        width: 190
+        height: 90
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f18e1ccaba22007f0800000000000000
+      internalID: -648480225608210401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bat-iso_custom_bat_fly_down_17
+      rect:
+        serializedVersion: 2
+        x: 542
+        y: 334
+        width: 196
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf23634fa7479e1b0800000000000000
+      internalID: -5626838187990699269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bat-iso_custom_bat_fly_down_18
+      rect:
+        serializedVersion: 2
+        x: 803
+        y: 334
+        width: 186
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9261caad5e3004c40800000000000000
+      internalID: 5494395831143110185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bat-iso_custom_bat_fly_down_19
+      rect:
+        serializedVersion: 2
+        x: 1051
+        y: 337
+        width: 202
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b11dae557bc4e1890800000000000000
+      internalID: -7485461180339007205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bat-iso_custom_bat_fly_down_20
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 64
+        width: 149
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1ee2702a436a8c40800000000000000
+      internalID: 5515329863691726363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bat-iso_custom_bat_fly_down_21
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 84
+        width: 184
+        height: 90
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9725f8b120a5a92f0800000000000000
+      internalID: -965360205018738055
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bat-iso_custom_bat_fly_down_22
+      rect:
+        serializedVersion: 2
+        x: 540
+        y: 80
+        width: 200
+        height: 89
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e9d91c1b48a6d190800000000000000
+      internalID: -7937972252646450719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bat-iso_custom_bat_fly_down_23
+      rect:
+        serializedVersion: 2
+        x: 801
+        y: 78
+        width: 190
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34de561158dc81b10800000000000000
+      internalID: 1952536409871347011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bat-iso_custom_bat_fly_down_24
+      rect:
+        serializedVersion: 2
+        x: 1043
+        y: 82
+        width: 218
+        height: 90
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7f762780b912c9c0800000000000000
+      internalID: -3908533280631783553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Bat-iso_custom_bat_fly_down_0: 7857496617338573923
+      Bat-iso_custom_bat_fly_down_1: -9207592884370345391
+      Bat-iso_custom_bat_fly_down_10: 5487400983051031234
+      Bat-iso_custom_bat_fly_down_11: -7660870412084487193
+      Bat-iso_custom_bat_fly_down_12: 4534683089698390484
+      Bat-iso_custom_bat_fly_down_13: -1646940609782668440
+      Bat-iso_custom_bat_fly_down_14: -851677789380502391
+      Bat-iso_custom_bat_fly_down_15: 2877801434621571603
+      Bat-iso_custom_bat_fly_down_16: -648480225608210401
+      Bat-iso_custom_bat_fly_down_17: -5626838187990699269
+      Bat-iso_custom_bat_fly_down_18: 5494395831143110185
+      Bat-iso_custom_bat_fly_down_19: -7485461180339007205
+      Bat-iso_custom_bat_fly_down_2: 7449052860499861175
+      Bat-iso_custom_bat_fly_down_20: 5515329863691726363
+      Bat-iso_custom_bat_fly_down_21: -965360205018738055
+      Bat-iso_custom_bat_fly_down_22: -7937972252646450719
+      Bat-iso_custom_bat_fly_down_23: 1952536409871347011
+      Bat-iso_custom_bat_fly_down_24: -3908533280631783553
+      Bat-iso_custom_bat_fly_down_3: 4563335823631665300
+      Bat-iso_custom_bat_fly_down_4: 474688100862456908
+      Bat-iso_custom_bat_fly_down_5: -6360705013992365491
+      Bat-iso_custom_bat_fly_down_6: -5391850127665646353
+      Bat-iso_custom_bat_fly_down_7: -4585350826408718754
+      Bat-iso_custom_bat_fly_down_8: -8983148564929339410
+      Bat-iso_custom_bat_fly_down_9: 9118422962494610489
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

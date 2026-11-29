@@ -31,6 +31,12 @@ MonoBehaviour:
   - m_enabled: 1
     m_path: Assets/Scenes/MainMenu.unity
     m_guid: 2c09a2cca80a12642b24041405705e0b
+  - m_enabled: 1
+    m_path: Assets/AR/Scenes/Nivel3_GrimorioAR.unity
+    m_guid: 544989d9fd5ea4d47ad67e9635517e65
+  - m_enabled: 1
+    m_path: Assets/Scenes/Escape.unity
+    m_guid: 671dd0c2c10586a4ba42d96d74a7bfba
   m_HasScriptingDefines: 0
   m_ScriptingDefines: []
   m_PlayerSettingsYaml:
