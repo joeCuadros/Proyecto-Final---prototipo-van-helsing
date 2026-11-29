@@ -1,0 +1,1016 @@
+fileFormatVersion: 2
+guid: 0af1b9d47736ea440b6bc2b583f7d2cb
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8578989389149217697
+    second: Hirii_0
+  - first:
+      213: -7238169903141004948
+    second: Hirii_1
+  - first:
+      213: -7476417699159409349
+    second: Hirii_2
+  - first:
+      213: -2717919739732793255
+    second: Hirii_3
+  - first:
+      213: -6893838072772012171
+    second: Hirii_4
+  - first:
+      213: -8947079680123239302
+    second: Hirii_5
+  - first:
+      213: 2785481520967738886
+    second: Hirii_6
+  - first:
+      213: 4906731998989848559
+    second: Hirii_7
+  - first:
+      213: -6155968442485109640
+    second: Hirii_8
+  - first:
+      213: -2880029655292537520
+    second: Hirii_9
+  - first:
+      213: 6954916046605021916
+    second: Hirii_10
+  - first:
+      213: -8747899666703988521
+    second: Hirii_11
+  - first:
+      213: 3899312491284519570
+    second: Hirii_12
+  - first:
+      213: -3293081175340915370
+    second: Hirii_13
+  - first:
+      213: 6616706253376227554
+    second: Hirii_14
+  - first:
+      213: -4916129890037581187
+    second: Hirii_15
+  - first:
+      213: -6813115760338866771
+    second: Hirii_16
+  - first:
+      213: -6826225586644967447
+    second: Hirii_17
+  - first:
+      213: -2968577978040965779
+    second: Hirii_18
+  - first:
+      213: 6166729526464057007
+    second: Hirii_19
+  - first:
+      213: 7305864555865699750
+    second: Hirii_20
+  - first:
+      213: 87446218733202220
+    second: Hirii_21
+  - first:
+      213: -3403925573566208998
+    second: Hirii_22
+  - first:
+      213: -3235434972580305108
+    second: Hirii_23
+  - first:
+      213: 8172612147842442989
+    second: Hirii_24
+  - first:
+      213: -3220588575607833841
+    second: Hirii_25
+  - first:
+      213: 2092110900055113127
+    second: Hirii_26
+  - first:
+      213: 7627954873461861479
+    second: Hirii_27
+  - first:
+      213: 1520346391207474530
+    second: Hirii_28
+  - first:
+      213: 594612819884293291
+    second: Hirii_29
+  - first:
+      213: -1519868335906193730
+    second: Hirii_30
+  - first:
+      213: 8272440066143539210
+    second: Hirii_31
+  - first:
+      213: 849895261925345562
+    second: Hirii_32
+  - first:
+      213: -7032717611704954809
+    second: Hirii_33
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Hirii_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 7159
+        width: 1087
+        height: 1033
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5c5aef9a9e41f880800000000000000
+      internalID: -8578989389149217697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hirii_1
+      rect:
+        serializedVersion: 2
+        x: 1087
+        y: 7159
+        width: 532
+        height: 1004
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c695b5392dadc8b90800000000000000
+      internalID: -7238169903141004948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hirii_2
+      rect:
+        serializedVersion: 2
+        x: 1638
+        y: 7175
+        width: 153
+        height: 1017
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3df821e6bd6e3890800000000000000
+      internalID: -7476417699159409349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hirii_3
+      rect:
+        serializedVersion: 2
+        x: 1680
+        y: 7566
+        width: 362
+        height: 626
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95864399562084ad0800000000000000
+      internalID: -2717919739732793255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hirii_4
+      rect:
+        serializedVersion: 2
+        x: 2044
+        y: 6141
+        width: 12
+        height: 2051
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5775c554cca2450a0800000000000000
+      internalID: -6893838072772012171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hirii_5
+      rect:
+        serializedVersion: 2
+        x: 1087
+        y: 7467
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7483214f6695d380800000000000000
+      internalID: -8947079680123239302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hirii_6
+      rect:
+        serializedVersion: 2
+        x: 1087
+        y: 7455
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60662b96fa408a620800000000000000
+      internalID: 2785481520967738886
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hirii_7
+      rect:
+        serializedVersion: 2
+        x: 1087
+        y: 7443
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fef05df81c6381440800000000000000
+      internalID: 4906731998989848559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hirii_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 6750
+        width: 7
+        height: 486
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87c0929315b919aa0800000000000000
+      internalID: -6155968442485109640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hirii_9
+      rect:
+        serializedVersion: 2
+        x: 1731
+        y: 7163
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05592bd99441808d0800000000000000
+      internalID: -2880029655292537520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hirii_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 6141
+        width: 534
+        height: 1012
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd27e80bb43d48060800000000000000
+      internalID: 6954916046605021916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hirii_11
+      rect:
+        serializedVersion: 2
+        x: 557
+        y: 6143
+        width: 583
+        height: 994
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d8c95bf997399680800000000000000
+      internalID: -8747899666703988521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hirii_12
+      rect:
+        serializedVersion: 2
+        x: 1135
+        y: 6767
+        width: 7
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29ad1472d042d1630800000000000000
+      internalID: 3899312491284519570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hirii_13
+      rect:
+        serializedVersion: 2
+        x: 1140
+        y: 6143
+        width: 526
+        height: 979
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65567475e10ac42d0800000000000000
+      internalID: -3293081175340915370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hirii_14
+      rect:
+        serializedVersion: 2
+        x: 1135
+        y: 6447
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e88897d74343db50800000000000000
+      internalID: 6616706253376227554
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hirii_15
+      rect:
+        serializedVersion: 2
+        x: 585
+        y: 6142
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7a31aa69e566cbb0800000000000000
+      internalID: -4916129890037581187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hirii_16
+      rect:
+        serializedVersion: 2
+        x: 601
+        y: 6143
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dade26b3053f271a0800000000000000
+      internalID: -6813115760338866771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hirii_17
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 6143
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ef185feeff5441a0800000000000000
+      internalID: -6826225586644967447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hirii_18
+      rect:
+        serializedVersion: 2
+        x: 615
+        y: 6143
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6522d2ae0e7dc6d0800000000000000
+      internalID: -2968577978040965779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hirii_19
+      rect:
+        serializedVersion: 2
+        x: 623
+        y: 6143
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fae8dc2e4df949550800000000000000
+      internalID: 6166729526464057007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hirii_20
+      rect:
+        serializedVersion: 2
+        x: 633
+        y: 6142
+        width: 11
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a5fd7dfa15a36560800000000000000
+      internalID: 7305864555865699750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hirii_21
+      rect:
+        serializedVersion: 2
+        x: 667
+        y: 6143
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2b2b846fdba63100800000000000000
+      internalID: 87446218733202220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hirii_22
+      rect:
+        serializedVersion: 2
+        x: 678
+        y: 6143
+        width: 11
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a14e7b1c9b3d2c0d0800000000000000
+      internalID: -3403925573566208998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hirii_23
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 6143
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c27a975d80d6913d0800000000000000
+      internalID: -3235434972580305108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hirii_24
+      rect:
+        serializedVersion: 2
+        x: 731
+        y: 6143
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de6e037b273fa6170800000000000000
+      internalID: 8172612147842442989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hirii_25
+      rect:
+        serializedVersion: 2
+        x: 810
+        y: 6143
+        width: 35
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0bb63ff0cb2e43d0800000000000000
+      internalID: -3220588575607833841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hirii_26
+      rect:
+        serializedVersion: 2
+        x: 844
+        y: 6143
+        width: 111
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7adf18477cba80d10800000000000000
+      internalID: 2092110900055113127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hirii_27
+      rect:
+        serializedVersion: 2
+        x: 954
+        y: 6143
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76c6763fa80fbd960800000000000000
+      internalID: 7627954873461861479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hirii_28
+      rect:
+        serializedVersion: 2
+        x: 962
+        y: 6143
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 265f777dcfa591510800000000000000
+      internalID: 1520346391207474530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hirii_29
+      rect:
+        serializedVersion: 2
+        x: 972
+        y: 6143
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bacb814953d704800800000000000000
+      internalID: 594612819884293291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hirii_30
+      rect:
+        serializedVersion: 2
+        x: 1237
+        y: 6143
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebe72f41dc758eae0800000000000000
+      internalID: -1519868335906193730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hirii_31
+      rect:
+        serializedVersion: 2
+        x: 1284
+        y: 6143
+        width: 17
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a00d130396c9dc270800000000000000
+      internalID: 8272440066143539210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hirii_32
+      rect:
+        serializedVersion: 2
+        x: 1579
+        y: 6141
+        width: 463
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a19095fdc3f6bcb00800000000000000
+      internalID: 849895261925345562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hirii_33
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 4335
+        width: 4010
+        height: 1788
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74051b4d794c66e90800000000000000
+      internalID: -7032717611704954809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Hirii_0: -8578989389149217697
+      Hirii_1: -7238169903141004948
+      Hirii_10: 6954916046605021916
+      Hirii_11: -8747899666703988521
+      Hirii_12: 3899312491284519570
+      Hirii_13: -3293081175340915370
+      Hirii_14: 6616706253376227554
+      Hirii_15: -4916129890037581187
+      Hirii_16: -6813115760338866771
+      Hirii_17: -6826225586644967447
+      Hirii_18: -2968577978040965779
+      Hirii_19: 6166729526464057007
+      Hirii_2: -7476417699159409349
+      Hirii_20: 7305864555865699750
+      Hirii_21: 87446218733202220
+      Hirii_22: -3403925573566208998
+      Hirii_23: -3235434972580305108
+      Hirii_24: 8172612147842442989
+      Hirii_25: -3220588575607833841
+      Hirii_26: 2092110900055113127
+      Hirii_27: 7627954873461861479
+      Hirii_28: 1520346391207474530
+      Hirii_29: 594612819884293291
+      Hirii_3: -2717919739732793255
+      Hirii_30: -1519868335906193730
+      Hirii_31: 8272440066143539210
+      Hirii_32: 849895261925345562
+      Hirii_33: -7032717611704954809
+      Hirii_4: -6893838072772012171
+      Hirii_5: -8947079680123239302
+      Hirii_6: 2785481520967738886
+      Hirii_7: 4906731998989848559
+      Hirii_8: -6155968442485109640
+      Hirii_9: -2880029655292537520
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
