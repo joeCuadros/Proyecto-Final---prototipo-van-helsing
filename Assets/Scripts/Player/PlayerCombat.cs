@@ -48,6 +48,7 @@ public class PlayerCombat : MonoBehaviour
 
     private PlayerMovement movement;
     private PlayerCarryCivilian carry;
+    private Level3HolyWater escapeLoadout;
     private InputAction pointerAttack;
     private PlayerAimGuide aimGuide;
     public bool IsAiming { get; private set; }
@@ -59,6 +60,7 @@ public class PlayerCombat : MonoBehaviour
     {
         movement = GetComponent<PlayerMovement>();
         carry = GetComponent<PlayerCarryCivilian>();
+        escapeLoadout = GetComponent<Level3HolyWater>();
     }
     void Start()
     {
@@ -97,6 +99,7 @@ public class PlayerCombat : MonoBehaviour
     {
         // TowerLockSwordSlot
         if (VHTowerInvestigationGrid.IsTower(this)) weaponToEquip = WeaponType.Dagger;
+        else if (escapeLoadout) weaponToEquip = WeaponType.HolyWater;
 
         if (currentWeapon != weaponToEquip) CancelAim();
         currentWeapon = weaponToEquip;
@@ -108,7 +111,7 @@ public class PlayerCombat : MonoBehaviour
     void OnAttack()
     {
         if (IsAiming || !CanAttack()) return;
-        if (currentWeapon == WeaponType.SilverBullet) UpdateMouseDirection();
+        if (AimedProjectile()) UpdateMouseDirection();
         Fire();
     }
 
@@ -122,17 +125,18 @@ public class PlayerCombat : MonoBehaviour
 
         if (pointerAttack.WasPressedThisFrame() && !Nivel1SprintButton.ConsumesAttackClick())
         {
-            if (currentWeapon != WeaponType.SilverBullet)
+            if (currentWeapon != WeaponType.SilverBullet && currentWeapon != WeaponType.WoodenStake)
             {
                 Fire();
                 return;
             }
 
-            IsAiming = silverBullets > 0 && bulletPrefab && Camera.main;
+            IsAiming = AimedProjectile() && Camera.main;
         }
 
         if (!IsAiming) return;
-        if (currentWeapon != WeaponType.SilverBullet || silverBullets <= 0 || !bulletPrefab)
+        var projectile = AimedProjectile();
+        if (!projectile)
         {
             CancelAim();
             return;
@@ -147,12 +151,22 @@ public class PlayerCombat : MonoBehaviour
         else if (pointerAttack.IsPressed())
         {
             if (!aimGuide) aimGuide = gameObject.AddComponent<PlayerAimGuide>();
-            aimGuide.Show(attackDirection, bulletPrefab.maxDistance, bulletPrefab.obstacleLayer);
+            Color color = currentWeapon == WeaponType.WoodenStake
+                ? new Color(1f, .96f, .12f)
+                : new Color(.03f, 1f, .97f);
+            aimGuide.Show(attackDirection, projectile.maxDistance, projectile.obstacleLayer, color);
         }
         else
         {
             CancelAim();
         }
+    }
+
+    private Projectile AimedProjectile()
+    {
+        if (currentWeapon == WeaponType.SilverBullet && silverBullets > 0) return bulletPrefab;
+        if (currentWeapon == WeaponType.WoodenStake && woodenStakes > 0) return stakePrefab;
+        return null;
     }
 
     private bool CanAttack() => Time.timeScale > 0f && (!carry || !carry.IsCarrying);

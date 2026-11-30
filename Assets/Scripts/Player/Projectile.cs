@@ -24,7 +24,7 @@ public class Projectile : MonoBehaviour
         damage = projectileDamage;
         startPosition = rb.position;
         direction = direction.normalized;
-        if (weapon == WeaponType.SilverBullet)
+        if (weapon == WeaponType.SilverBullet || weapon == WeaponType.WoodenStake)
             rb.rotation = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
         rb.linearVelocity = direction * speed;
     }

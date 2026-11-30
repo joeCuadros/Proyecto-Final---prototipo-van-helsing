@@ -5,27 +5,34 @@ public sealed class Level2EscapeObjective : MonoBehaviour
 {
     [SerializeField] private Level2PaperPickup paper;
     [SerializeField] private TMP_Text objectiveLabel;
-    private bool completed;
+    public Level2PaperPickup Paper => paper;
 
-    private void LateUpdate()
+    private void Awake()
     {
-        if (!objectiveLabel || !paper || completed || !LevelManager.Instance || !LevelManager.Instance.AllEnemiesDefeated)
-            return;
-
-        string hint = paper.Collected ? "Cruza la puerta sur" : "Recoge el pergamino";
-        if (objectiveLabel.text == hint) return;
-        objectiveLabel.fontSize = 27f;
-        objectiveLabel.text = hint;
+        if (paper) paper.gameObject.SetActive(false);
     }
 
-    private void OnTriggerStay2D(Collider2D other)
+    private void Start()
     {
-        if (completed || !paper || !paper.Collected || !LevelManager.Instance || !LevelManager.Instance.AllEnemiesDefeated)
-            return;
-        var player = other.GetComponentInParent<PlayerStats>();
-        if (!player || player.CurrentHealth <= 0 || !SystemManager.Instance) return;
+        if (LevelManager.Instance) LevelManager.Instance.EnemyDefeated += OnEnemyDefeated;
+    }
 
-        completed = true;
-        SystemManager.Instance.Victory();
+    private void OnDestroy()
+    {
+        if (LevelManager.Instance) LevelManager.Instance.EnemyDefeated -= OnEnemyDefeated;
+    }
+
+    private void OnEnemyDefeated(AIBase enemy)
+    {
+        if (!paper || paper.Collected || !LevelManager.Instance.AllEnemiesDefeated) return;
+
+        paper.transform.SetPositionAndRotation(enemy.transform.position, Quaternion.Euler(0f, 0f, -19f));
+        paper.transform.localScale = Vector3.one * .68f;
+        paper.gameObject.SetActive(true);
+        if (objectiveLabel)
+        {
+            objectiveLabel.fontSize = 23f;
+            objectiveLabel.text = "Haz clic en el pergamino";
+        }
     }
 }

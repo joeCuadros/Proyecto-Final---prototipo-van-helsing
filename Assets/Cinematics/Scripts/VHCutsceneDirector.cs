@@ -327,9 +327,11 @@ namespace VHCinematics
             }
 
             string path = ResolveAnimationPath(animName);
-            player.loop = !(animName == "VH_Shocked" || animName == "VH_Adjust" || animName == "DR_Magic");
+            player.loop = !(animName == "VH_Shocked" || animName == "VH_Adjust" ||
+                animName == "DR_Magic" || animName == "Angel_Sword");
             player.fps = NativeFps;
-            player.SetAnimation(path, true);
+            player.SetAnimation(path, animName != "Angel_Sword" || player.resourcePath != path);
+            player.resourcePath = path;
             StartCoroutine(FadeCanvas(group, group.alpha, 1f, 0.35f));
             // All Van Helsing sheets face right in the source; mirror on the right.
             // Civil and Dracula use their original right-facing or frontal artwork on the left.
@@ -344,6 +346,8 @@ namespace VHCinematics
         {
             switch (animKey)
             {
+                case "Angel_Idle": return "Cinematics/Animations/AngelIdle";
+                case "Angel_Sword": return "Cinematics/Animations/AngelSword";
                 case "VH_Idle": return "Cinematics/Animations/VanHelsing/Idle";
                 case "VH_Talk": return "Cinematics/Animations/VanHelsing/Talk";
                 case "VH_Think": return "Cinematics/Animations/VanHelsing/Think";
@@ -482,9 +486,10 @@ namespace VHCinematics
                 case VHCutsceneId.EntreRescateYTorre:
                     return new List<CutsceneStep>
                     {
-                        new CutsceneStep{ Title = "INTERLUDIO · RUMBO A LA TORRE", Speaker = "Aldeano", Dialogue = "Gracias... Los monstruos venían desde la torre oscura. Si destruyes su foco, quizá el pueblo sobreviva hasta el amanecer.", Background = "Tower", LeftAnim = "CV_Talk", RightAnim = "VH_Idle", Music = "Music_Dracula", Ambience = "Ambience_Village", Sfx = "SFX_Tower", Hint = "La historia conecta el rescate con la infiltración." },
-                        new CutsceneStep{ Title = "INTERLUDIO · RUMBO A LA TORRE", Speaker = "Van Helsing", Dialogue = "Entonces no basta con resistir. Debo infiltrarme en la torre, acabar con todo lo que la protege y apagar su oscuridad desde el corazón mismo.", Background = "Tower", LeftAnim = "CV_Nervous", RightAnim = "VH_Think", Hint = "Objetivo del siguiente nivel: elimina a los enemigos, recoge el pergamino y cruza la salida." },
-                        new CutsceneStep{ Title = "INTERLUDIO · RUMBO A LA TORRE", Speaker = "Van Helsing", Dialogue = "Si Drácula quiere guerra, la tendrá. Esta vez entraré en su dominio... y no dejaré nada en pie.", Background = "Tower", LeftAnim = "", RightAnim = "VH_Adjust", Sfx = "SFX_IronGate", Hint = "Al terminar esta escena, entrarás al nivel de infiltración." },
+                        new CutsceneStep{ Title = "INTERLUDIO · RUMBO A LA TORRE", Speaker = "Aldeano", Dialogue = "Gracias por salvarnos. Dicen que en la entrada de la mazmorra hay una espada de plata. Es especial: puede abatir a una de esas criaturas de un solo tajo.", Background = "Tower", LeftAnim = "CV_Talk", RightAnim = "VH_Idle", Music = "Music_Dracula", Ambience = "Ambience_Village", Sfx = "SFX_Tower" },
+                        new CutsceneStep{ Title = "ENTRADA DE LA MAZMORRA", Speaker = "Narrador", Dialogue = "Al cruzar el umbral, una figura alada surgió entre las sombras. En su mano brillaba la espada de plata.", Background = "DungeonEntrance", LeftAnim = "VH_Shocked", RightAnim = "Angel_Idle", Ambience = "Ambience_Castle", Sfx = "SFX_MagicReveal" },
+                        new CutsceneStep{ Title = "ENTRADA DE LA MAZMORRA", Speaker = "Ángel", Dialogue = "Toma la espada. La plata abrirá tu camino por la torre. Úsala para que el pueblo pueda ver otro amanecer.", Background = "DungeonEntrance", LeftAnim = "VH_Idle", RightAnim = "Angel_Sword", Sfx = "SFX_Twinkle" },
+                        new CutsceneStep{ Title = "ENTRADA DE LA MAZMORRA", Speaker = "Van Helsing", Dialogue = "Gracias. Haré que cada golpe cuente.", Background = "DungeonEntrance", LeftAnim = "VH_Adjust", RightAnim = "Angel_Sword", Hint = "Elimina a los hombres lobo y recoge el pergamino." },
                     };
                 case VHCutsceneId.PapelMagicoEscape:
                     return new List<CutsceneStep>

@@ -67,19 +67,9 @@ public class SystemManager : MonoBehaviour
             currentLevelTime += Time.deltaTime;
         }
 
-        if (UIManager.Instance != null)
-        {
-            float totalTime = currentLevelTime;
-            int totalAttempts = 0;
-
-            foreach (LevelStats stats in levelStats.Values)
-            {
-                totalTime += stats.tiempo_usado;
-                totalAttempts += stats.intento;
-            }
-
-            UIManager.Instance.UpdateGameStats(totalTime, totalAttempts);
-        }
+        if (UIManager.Instance && currentSceneKey != 0 &&
+            levelStats.TryGetValue(currentLevelName ?? string.Empty, out LevelStats level))
+            UIManager.Instance.UpdateGameStats(level.tiempo_usado + currentLevelTime, level.intento);
     }
 
     public void LoadScene(int sceneKey, bool reset = false)
@@ -158,7 +148,6 @@ public class SystemManager : MonoBehaviour
         int chapter = ActiveChapter();
         if (chapter == 0) return;
 
-        StoreAttemptStats();
         if (chapter < chapterIntros.Length)
             LoadChapter(chapter + 1);
         else
@@ -180,7 +169,11 @@ public class SystemManager : MonoBehaviour
         if (chapter == 0) return;
 
         if (isGameEnded) LoadChapter(chapter);
-        else LoadScene(chapter);
+        else
+        {
+            StoreAttemptStats();
+            LoadScene(chapter);
+        }
     }
 
     private IEnumerator RetryAfterDeath()
@@ -240,7 +233,7 @@ public class SystemManager : MonoBehaviour
         {
             AudioManager.Instance.StopLoopSFX();
             AudioManager.Instance.StopBGM();
-            AudioManager.Instance.PlaySFX(gameOverClip);
+            AudioManager.Instance.PlaySFX(gameOverClip, currentSceneKey == 2 ? .24f : 1f);
         }
 
         StoreAttemptStats();
@@ -253,7 +246,25 @@ public class SystemManager : MonoBehaviour
         isGameEnded = true;
         Time.timeScale = 0f;
         playerInput.SwitchCurrentActionMap("System");
-        if (UIManager.Instance != null)  UIManager.Instance.RenderVictory();
+        StoreAttemptStats();
+        if (!UIManager.Instance) return;
+        if (!levelStats.TryGetValue(currentLevelName ?? string.Empty, out LevelStats result))
+        {
+            UIManager.Instance.RenderVictory();
+            return;
+        }
+
+        var rescue = CivilRescueManager.Instance;
+        var tower = LevelManager.Instance;
+        var levers = FindFirstObjectByType<CastleLeverManager>();
+        string objective = currentSceneKey switch
+        {
+            1 when rescue => $"Civiles rescatados  {rescue.Rescued}/{rescue.Total}",
+            2 when tower => $"Enemigos abatidos  {tower.DefeatedCount}   ·   Pergamino recuperado",
+            3 when levers => $"Palancas activadas  {levers.ActivatedCount}/{levers.TotalLevers}",
+            _ => $"Corazones perdidos  {result.vidas_perdidas}"
+        };
+        UIManager.Instance.RenderVictorySummary(result.tiempo_usado, result.intento, objective);
     }
 
     // eventos externos 

@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement;
 
 public class UIManager : MonoBehaviour
 {
@@ -49,6 +50,20 @@ public class UIManager : MonoBehaviour
     {
         if (modalHUD != null) modalHUD.SetActive(true);
         if (modalPanel != null) modalPanel.SetActive(false);
+
+        string scene = SceneManager.GetActiveScene().name;
+        int chapter = scene == "Nivel 2" ? 2 : scene == "Nivel 3" ? 3 : 0;
+        if (chapter == 0 || !modalHUD) return;
+        var combat = FindFirstObjectByType<PlayerCombat>();
+        if (!combat) return;
+        if (armor1) armor1.gameObject.SetActive(chapter == 2);
+        if (armor2) armor2.gameObject.SetActive(false);
+        if (armor3) armor3.gameObject.SetActive(false);
+        if (armor4) armor4.gameObject.SetActive(chapter == 3);
+        var arrow = Resources.LoadAll<Sprite>("N1/UI/Arrow");
+        if (arrow.Length == 0) return;
+        modalHUD.AddComponent<Nivel1HUD>().Initialize(Camera.main, combat, System.Array.Empty<Civilian>(),
+            FindObjectsByType<AIBase>(FindObjectsSortMode.None), arrow[0], chapter);
     }
 
     // Funciones generales del sistema de niveles
@@ -60,6 +75,42 @@ public class UIManager : MonoBehaviour
     {
         ShowModal(ModalType.Victory);
     }
+    public void RenderVictorySummary(float time, int attempts, string objective)
+    {
+        RenderVictory();
+        if (!modalPanel || !modalTitle) return;
+
+        var card = new GameObject("Resumen del nivel", typeof(RectTransform), typeof(Image), typeof(Outline));
+        card.transform.SetParent(modalTitle.transform, false);
+        var background = card.GetComponent<Image>();
+        background.color = new Color(.09f, .075f, .10f, .96f);
+        background.raycastTarget = false;
+        var border = card.GetComponent<Outline>();
+        border.effectColor = new Color(.78f, .58f, .31f, .85f);
+        border.effectDistance = new Vector2(1f, -1f);
+        var rect = (RectTransform)card.transform;
+        rect.anchorMin = rect.anchorMax = new Vector2(.5f, 0f);
+        rect.pivot = new Vector2(.5f, 1f);
+        rect.anchoredPosition = new Vector2(0f, -12f);
+        rect.sizeDelta = new Vector2(455f, 94f);
+
+        var labelObject = new GameObject("Resultados", typeof(RectTransform), typeof(TextMeshProUGUI));
+        labelObject.transform.SetParent(rect, false);
+        var label = labelObject.GetComponent<TextMeshProUGUI>();
+        label.rectTransform.anchorMin = Vector2.zero;
+        label.rectTransform.anchorMax = Vector2.one;
+        label.rectTransform.offsetMin = new Vector2(10f, 6f);
+        label.rectTransform.offsetMax = new Vector2(-10f, -6f);
+        label.font = modalTitle.font;
+        label.fontSize = 24f;
+        label.alignment = TextAlignmentOptions.Center;
+        label.raycastTarget = false;
+        label.text = $"<color=#FFD18A>TIEMPO  {FormatLevelTime(time)}   ·   INTENTOS  {attempts}</color>\n{objective}";
+    }
+
+    private static string FormatLevelTime(float time) =>
+        $"{Mathf.FloorToInt(time / 60f):00}:{Mathf.FloorToInt(time % 60f):00}";
+
     public void RenderPause(bool isPaused)
     {
         if (isPaused)
@@ -158,15 +209,10 @@ public class UIManager : MonoBehaviour
         }
     }
 
-    public void UpdateGameStats(float totalTime, int totalAttempts)
+    public void UpdateGameStats(float levelTime, int attempts)
     {
-        int minutes = Mathf.FloorToInt(totalTime / 60f);
-        int seconds = Mathf.FloorToInt(totalTime % 60f);
-
-        if (totalTimeText != null) totalTimeText.text = $"{minutes:00}:{seconds:00}";
-        if (totalAttemptsText != null) totalAttemptsText.text = $"{totalAttempts.ToString()} intento";
-
-        Debug.Log($"{minutes:00}:{seconds:00} y {totalAttempts.ToString()} intento");
+        if (totalTimeText) totalTimeText.SetText(FormatLevelTime(levelTime));
+        if (totalAttemptsText) totalAttemptsText.SetText(attempts == 1 ? "1 intento" : $"{attempts} intentos");
     }
     // Armas
     public void RefreshWeaponsUI(WeaponType activeWeapon, bool hasDagger, int stakes, int bullets, int holyWater)

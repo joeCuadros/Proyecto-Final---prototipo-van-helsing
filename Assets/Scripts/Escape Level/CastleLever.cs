@@ -12,15 +12,9 @@ public class CastleLever : MonoBehaviour
     private Color activatedColor =
         Color.green;
 
-    private Color originalColor;
+    private SpriteRenderer activationLight;
 
     public bool IsActivated { get; private set; }
-
-    private void Awake()
-    {
-        if (visual != null)
-            originalColor = visual.color;
-    }
 
     public bool Activate()
     {
@@ -29,8 +23,17 @@ public class CastleLever : MonoBehaviour
 
         IsActivated = true;
 
-        if (visual != null)
-            visual.color = activatedColor;
+        if (visual) visual.color = activatedColor;
+
+        var light = new GameObject("Indicador de palanca activada", typeof(SpriteRenderer));
+        light.transform.SetParent(transform, false);
+        light.transform.localPosition = Vector3.up * .58f;
+        activationLight = light.GetComponent<SpriteRenderer>();
+        activationLight.sprite = Resources.Load<Sprite>("N1/UI/LeverHalo");
+        activationLight.sortingOrder = 35;
+        activationLight.color = new Color(.13f, .89f, 1f);
+        if (AudioManager.Instance)
+            AudioManager.Instance.PlaySFX(Resources.Load<AudioClip>("Cinematics/Audio/SFX_Twinkle"), .52f);
 
         Debug.Log(name + ": ACTIVADA");
 
@@ -38,5 +41,12 @@ public class CastleLever : MonoBehaviour
             manager.RegisterActivation();
 
         return true;
+    }
+
+    private void LateUpdate()
+    {
+        if (!activationLight) return;
+        float pulse = 1.35f + Mathf.Sin(Time.time * 3.5f) * .18f;
+        activationLight.transform.localScale = Vector3.one * pulse;
     }
 }

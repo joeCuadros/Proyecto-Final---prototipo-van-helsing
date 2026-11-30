@@ -334,7 +334,7 @@ public abstract class AIBase : EntityBase
 
         target.TakeDamage(attackDamage);
         if (AudioManager.Instance != null)
-            AudioManager.Instance.PlaySFX(attackClip);
+            AudioManager.Instance.PlaySFX(attackClip, VHTowerInvestigationGrid.IsTower(this) ? .42f : 1f);
     }
 
     protected override void Die()
@@ -346,7 +346,7 @@ public abstract class AIBase : EntityBase
             rb.linearVelocity = Vector2.zero;
 
         if (AudioManager.Instance != null)
-            AudioManager.Instance.PlaySFX(deathClip);
+            AudioManager.Instance.PlaySFX(deathClip, VHTowerInvestigationGrid.IsTower(this) ? .16f : 1f);
 
             
         if (!(this is Civilian) && LevelManager.Instance != null)

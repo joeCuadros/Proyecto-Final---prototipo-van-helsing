@@ -32,7 +32,7 @@ public sealed class PlayerAimGuide : MonoBehaviour
         return renderer;
     }
 
-    public void Show(Vector2 direction, float range, LayerMask obstacles)
+    public void Show(Vector2 direction, float range, LayerMask obstacles, Color color)
     {
         Vector3 origin = transform.position;
         var filter = new ContactFilter2D { useTriggers = false };
@@ -47,11 +47,15 @@ public sealed class PlayerAimGuide : MonoBehaviour
             float distance = FirstDash + i * Spacing;
             dashes[i].enabled = distance < dashEnd;
             if (dashes[i].enabled)
+            {
+                dashes[i].color = color;
                 Place(dashes[i], origin + (Vector3)(direction * distance), angle, .18f, .045f);
+            }
         }
 
         upperArrow.enabled = lowerArrow.enabled = range > FirstDash;
         if (!upperArrow.enabled) return;
+        upperArrow.color = lowerArrow.color = color;
         Vector3 tip = origin + (Vector3)(direction * range);
         PlaceArrowArm(upperArrow, tip, angle + 35f);
         PlaceArrowArm(lowerArrow, tip, angle - 35f);

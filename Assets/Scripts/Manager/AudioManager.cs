@@ -56,11 +56,11 @@ public class AudioManager : MonoBehaviour
         if (Nivel1Audio.Active != null) Nivel1Audio.Active.StopMusic();
     }
     // Funciones para efectos de sonidos
-    public void PlaySFX(AudioClip sfxClip)
+    public void PlaySFX(AudioClip sfxClip, float volumeScale = 1f)
     {
         if (sfxClip == null) return;
         if (Nivel1Audio.Active != null) { Nivel1Audio.Active.Effect(sfxClip); return; }
-        sfxSource.PlayOneShot(sfxClip);
+        sfxSource.PlayOneShot(sfxClip, volumeScale);
     }
     // Funciones para efectos de sonido en loop
     public void PlayLoopSFX(AudioClip loopClip)
