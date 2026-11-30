@@ -9,13 +9,12 @@ public class EnemyWerewolf : AIBase
     {
         switch (weapon)
         {
-            case WeaponType.Dagger:
             case WeaponType.SilverBullet:
-            case WeaponType.WoodenStake:
-                base.TakeDamage(amount);
+                base.TakeDamage(amount * 100); //insta
                 break;
-            case WeaponType.HolyWater: // invulnerable
-                break;
+
+            case WeaponType.HolyWater:
+                return; // Inmune
 
             default:
                 base.TakeDamage(amount);
