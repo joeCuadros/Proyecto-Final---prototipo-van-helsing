@@ -96,6 +96,7 @@ public class PlayerCombat : MonoBehaviour
     // LOGICA DE ATAQUE
     void OnAttack()
     {
+        if (Nivel1SprintButton.ConsumesAttackClick()) return;
         if (carry != null && carry.IsCarrying)
             return;
         if (VHTowerInvestigationGrid.IsTower(this))

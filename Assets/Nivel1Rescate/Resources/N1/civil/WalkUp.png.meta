@@ -1,0 +1,379 @@
+fileFormatVersion: 2
+guid: 3dfea1b7e6785a7086d797f53a0a1f41
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 295340826561938790
+    second: WalkUp_00
+  - first:
+      213: 241475726302737810
+    second: WalkUp_01
+  - first:
+      213: 331154474062677439
+    second: WalkUp_02
+  - first:
+      213: 578064470356448758
+    second: WalkUp_03
+  - first:
+      213: 622704593888208259
+    second: WalkUp_04
+  - first:
+      213: 109977577746883950
+    second: WalkUp_05
+  - first:
+      213: 892853521222882594
+    second: WalkUp_06
+  - first:
+      213: 1032294592504735153
+    second: WalkUp_07
+  - first:
+      213: 434701360635037099
+    second: WalkUp_08
+  - first:
+      213: 572015466751812880
+    second: WalkUp_09
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 77.5641026
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: WalkUp_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 258
+        width: 62
+        height: 129
+      alignment: 9
+      pivot: {x: 0.51612903, y: 0.48449612}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41942eabee50566d80b64e5b2281ceda
+      internalID: 295340826561938790
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WalkUp_01
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 258
+        width: 62
+        height: 129
+      alignment: 9
+      pivot: {x: 0.51612903, y: 0.48449612}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 359e4e4c8277592cb562b55559695642
+      internalID: 241475726302737810
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WalkUp_02
+      rect:
+        serializedVersion: 2
+        x: 124
+        y: 258
+        width: 62
+        height: 129
+      alignment: 9
+      pivot: {x: 0.51612903, y: 0.48449612}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4987f3d584985bf29ace0029371796cc
+      internalID: 331154474062677439
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WalkUp_03
+      rect:
+        serializedVersion: 2
+        x: 186
+        y: 258
+        width: 62
+        height: 129
+      alignment: 9
+      pivot: {x: 0.51612903, y: 0.48449612}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 805b292b4ded5f63a24a16e15ba45237
+      internalID: 578064470356448758
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WalkUp_04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 129
+        width: 62
+        height: 129
+      alignment: 9
+      pivot: {x: 0.51612903, y: 0.48449612}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a44a8766b5e58359733095722fbf492
+      internalID: 622704593888208259
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WalkUp_05
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 129
+        width: 62
+        height: 129
+      alignment: 9
+      pivot: {x: 0.51612903, y: 0.48449612}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 186b80636dc656e8a6c291547496ee83
+      internalID: 109977577746883950
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WalkUp_06
+      rect:
+        serializedVersion: 2
+        x: 124
+        y: 129
+        width: 62
+        height: 129
+      alignment: 9
+      pivot: {x: 0.51612903, y: 0.48449612}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c640d8c08f25522a81ce413aeddb3a55
+      internalID: 892853521222882594
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WalkUp_07
+      rect:
+        serializedVersion: 2
+        x: 186
+        y: 129
+        width: 62
+        height: 129
+      alignment: 9
+      pivot: {x: 0.51612903, y: 0.48449612}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e53727669cd25b119ea72fcfefe8fb33
+      internalID: 1032294592504735153
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WalkUp_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 62
+        height: 129
+      alignment: 9
+      pivot: {x: 0.51612903, y: 0.48449612}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6085e959807c5ab88772a1b90ea9e07b
+      internalID: 434701360635037099
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WalkUp_09
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 0
+        width: 62
+        height: 129
+      alignment: 9
+      pivot: {x: 0.51612903, y: 0.48449612}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f035094dc565108b2cae8fa1cabdb4e
+      internalID: 572015466751812880
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: d918a033952e52679df56c329944d7df
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      WalkUp_00: 295340826561938790
+      WalkUp_01: 241475726302737810
+      WalkUp_02: 331154474062677439
+      WalkUp_03: 578064470356448758
+      WalkUp_04: 622704593888208259
+      WalkUp_05: 109977577746883950
+      WalkUp_06: 892853521222882594
+      WalkUp_07: 1032294592504735153
+      WalkUp_08: 434701360635037099
+      WalkUp_09: 572015466751812880
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

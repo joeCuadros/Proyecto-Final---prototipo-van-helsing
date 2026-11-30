@@ -1085,7 +1085,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2826225743010860389, guid: 40ee400c39ead1e49ba49c41fa75829d, type: 3}
       propertyPath: m_TagString
-      value: Enemy
+      value: NPC
       objectReference: {fileID: 0}
     - target: {fileID: 4916308652042238530, guid: 40ee400c39ead1e49ba49c41fa75829d, type: 3}
       propertyPath: m_AnchorMax.y
@@ -4580,6 +4580,10 @@ PrefabInstance:
     - target: {fileID: 8877756712798489492, guid: 96da7003982d0264283d6866cb6452f4, type: 3}
       propertyPath: m_SortingOrder
       value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 3184899078573407215, guid: 96da7003982d0264283d6866cb6452f4, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -22049,7 +22053,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2826225743010860389, guid: 40ee400c39ead1e49ba49c41fa75829d, type: 3}
       propertyPath: m_TagString
-      value: Enemy
+      value: NPC
       objectReference: {fileID: 0}
     - target: {fileID: 4916308652042238530, guid: 40ee400c39ead1e49ba49c41fa75829d, type: 3}
       propertyPath: m_AnchorMax.y
@@ -23767,7 +23771,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2826225743010860389, guid: 40ee400c39ead1e49ba49c41fa75829d, type: 3}
       propertyPath: m_TagString
-      value: Enemy
+      value: NPC
       objectReference: {fileID: 0}
     - target: {fileID: 4916308652042238530, guid: 40ee400c39ead1e49ba49c41fa75829d, type: 3}
       propertyPath: m_AnchorMax.y
@@ -36284,6 +36288,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5456783669391971648, guid: 5e4c498f0f0683647a3f4852cb0457b1, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -40178,7 +40186,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2826225743010860389, guid: 40ee400c39ead1e49ba49c41fa75829d, type: 3}
       propertyPath: m_TagString
-      value: Enemy
+      value: NPC
       objectReference: {fileID: 0}
     - target: {fileID: 4916308652042238530, guid: 40ee400c39ead1e49ba49c41fa75829d, type: 3}
       propertyPath: m_AnchorMax.y
@@ -42832,7 +42840,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2826225743010860389, guid: 40ee400c39ead1e49ba49c41fa75829d, type: 3}
       propertyPath: m_TagString
-      value: Enemy
+      value: NPC
       objectReference: {fileID: 0}
     - target: {fileID: 4916308652042238530, guid: 40ee400c39ead1e49ba49c41fa75829d, type: 3}
       propertyPath: m_AnchorMax.y
@@ -43309,7 +43317,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2826225743010860389, guid: 40ee400c39ead1e49ba49c41fa75829d, type: 3}
       propertyPath: m_TagString
-      value: Enemy
+      value: NPC
       objectReference: {fileID: 0}
     - target: {fileID: 4916308652042238530, guid: 40ee400c39ead1e49ba49c41fa75829d, type: 3}
       propertyPath: m_AnchorMax.y
@@ -44015,7 +44023,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2826225743010860389, guid: 40ee400c39ead1e49ba49c41fa75829d, type: 3}
       propertyPath: m_TagString
-      value: Enemy
+      value: NPC
       objectReference: {fileID: 0}
     - target: {fileID: 4916308652042238530, guid: 40ee400c39ead1e49ba49c41fa75829d, type: 3}
       propertyPath: m_AnchorMax.y
@@ -50027,7 +50035,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2826225743010860389, guid: 40ee400c39ead1e49ba49c41fa75829d, type: 3}
       propertyPath: m_TagString
-      value: Enemy
+      value: NPC
       objectReference: {fileID: 0}
     - target: {fileID: 4916308652042238530, guid: 40ee400c39ead1e49ba49c41fa75829d, type: 3}
       propertyPath: m_AnchorMax.y
@@ -52695,7 +52703,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2826225743010860389, guid: 40ee400c39ead1e49ba49c41fa75829d, type: 3}
       propertyPath: m_TagString
-      value: Enemy
+      value: NPC
       objectReference: {fileID: 0}
     - target: {fileID: 4916308652042238530, guid: 40ee400c39ead1e49ba49c41fa75829d, type: 3}
       propertyPath: m_AnchorMax.y
@@ -55986,7 +55994,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2826225743010860389, guid: 40ee400c39ead1e49ba49c41fa75829d, type: 3}
       propertyPath: m_TagString
-      value: Enemy
+      value: NPC
       objectReference: {fileID: 0}
     - target: {fileID: 4916308652042238530, guid: 40ee400c39ead1e49ba49c41fa75829d, type: 3}
       propertyPath: m_AnchorMax.y
@@ -58257,6 +58265,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5456783669391971648, guid: 5e4c498f0f0683647a3f4852cb0457b1, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -58428,7 +58440,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2826225743010860389, guid: 40ee400c39ead1e49ba49c41fa75829d, type: 3}
       propertyPath: m_TagString
-      value: Enemy
+      value: NPC
       objectReference: {fileID: 0}
     - target: {fileID: 4916308652042238530, guid: 40ee400c39ead1e49ba49c41fa75829d, type: 3}
       propertyPath: m_AnchorMax.y
@@ -59593,6 +59605,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2035799363}
   - component: {fileID: 2035799362}
+  - component: {fileID: 2147008101}
   m_Layer: 0
   m_Name: DijkstraGrid2D
   m_TagString: Untagged
@@ -60907,7 +60920,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2826225743010860389, guid: 40ee400c39ead1e49ba49c41fa75829d, type: 3}
       propertyPath: m_TagString
-      value: Enemy
+      value: NPC
       objectReference: {fileID: 0}
     - target: {fileID: 4916308652042238530, guid: 40ee400c39ead1e49ba49c41fa75829d, type: 3}
       propertyPath: m_AnchorMax.y
@@ -62141,6 +62154,21 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 96da7003982d0264283d6866cb6452f4, type: 3}
+--- !u!114 &2147008101
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2035799361}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 87de4b25a55853719f870d91aec26a0a, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Nivel1Rescate
+  vampireAttack: {fileID: 8300000, guid: 40c00872e82cf8446afa878ddb2f2120, type: 3}
+  monsterDeath: {fileID: 8300000, guid: 39cf0e9df2369a14caad8656d048bc6f, type: 3}
+  playerController: {fileID: 9100000, guid: 09962be2ced2d0141840290e1c9e61af, type: 2}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

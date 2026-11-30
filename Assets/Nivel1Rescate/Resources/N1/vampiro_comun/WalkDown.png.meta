@@ -1,0 +1,483 @@
+fileFormatVersion: 2
+guid: 83996814108659f08e12f872886b79df
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1033546088692610453
+    second: WalkDown_00
+  - first:
+      213: 1123017918613439768
+    second: WalkDown_01
+  - first:
+      213: 794478500750312949
+    second: WalkDown_02
+  - first:
+      213: 942073256727250332
+    second: WalkDown_03
+  - first:
+      213: 197333275166811647
+    second: WalkDown_04
+  - first:
+      213: 629536568629380390
+    second: WalkDown_05
+  - first:
+      213: 373598681156207995
+    second: WalkDown_06
+  - first:
+      213: 568348044594038205
+    second: WalkDown_07
+  - first:
+      213: 218982725452666178
+    second: WalkDown_08
+  - first:
+      213: 1095814562317702446
+    second: WalkDown_09
+  - first:
+      213: 907308236003612004
+    second: WalkDown_10
+  - first:
+      213: 921981086353249563
+    second: WalkDown_11
+  - first:
+      213: 756798579024295187
+    second: WalkDown_12
+  - first:
+      213: 475311833816728886
+    second: WalkDown_13
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100.6535948
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: WalkDown_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 483
+        width: 83
+        height: 161
+      alignment: 9
+      pivot: {x: 0.50602410, y: 0.49068323}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e57e4b113847595db9b1851b41fd966a
+      internalID: 1033546088692610453
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WalkDown_01
+      rect:
+        serializedVersion: 2
+        x: 83
+        y: 483
+        width: 83
+        height: 161
+      alignment: 9
+      pivot: {x: 0.50602410, y: 0.49068323}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f95c2d8d35a45184b4b8092e3cb9b736
+      internalID: 1123017918613439768
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WalkDown_02
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 483
+        width: 83
+        height: 161
+      alignment: 9
+      pivot: {x: 0.50602410, y: 0.49068323}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b068dfcb2e845f5293aa0cc6195f4bab
+      internalID: 794478500750312949
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WalkDown_03
+      rect:
+        serializedVersion: 2
+        x: 249
+        y: 483
+        width: 83
+        height: 161
+      alignment: 9
+      pivot: {x: 0.50602410, y: 0.49068323}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d12eaa2bb9f859cbb485eb0105aee21d
+      internalID: 942073256727250332
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WalkDown_04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 322
+        width: 83
+        height: 161
+      alignment: 9
+      pivot: {x: 0.50602410, y: 0.49068323}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2bd119178aea5ff09098db0f4c01f93b
+      internalID: 197333275166811647
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WalkDown_05
+      rect:
+        serializedVersion: 2
+        x: 83
+        y: 322
+        width: 83
+        height: 161
+      alignment: 9
+      pivot: {x: 0.50602410, y: 0.49068323}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bc902c7a45c5265a18b491b2453cfed
+      internalID: 629536568629380390
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WalkDown_06
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 322
+        width: 83
+        height: 161
+      alignment: 9
+      pivot: {x: 0.50602410, y: 0.49068323}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52f4a0566dec57b092ac3fd8f070a3a3
+      internalID: 373598681156207995
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WalkDown_07
+      rect:
+        serializedVersion: 2
+        x: 249
+        y: 322
+        width: 83
+        height: 161
+      alignment: 9
+      pivot: {x: 0.50602410, y: 0.49068323}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e32d890ad0c5bd5abc77ebbcfa87e5d
+      internalID: 568348044594038205
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WalkDown_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 161
+        width: 83
+        height: 161
+      alignment: 9
+      pivot: {x: 0.50602410, y: 0.49068323}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 309fba0ea8d9542c9b0d7cd9aafdd507
+      internalID: 218982725452666178
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WalkDown_09
+      rect:
+        serializedVersion: 2
+        x: 83
+        y: 161
+        width: 83
+        height: 161
+      alignment: 9
+      pivot: {x: 0.50602410, y: 0.49068323}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f351d89dea5952e880e613a7fb58dc13
+      internalID: 1095814562317702446
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WalkDown_10
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 161
+        width: 83
+        height: 161
+      alignment: 9
+      pivot: {x: 0.50602410, y: 0.49068323}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c97680894c81564882da5c477466e191
+      internalID: 907308236003612004
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WalkDown_11
+      rect:
+        serializedVersion: 2
+        x: 249
+        y: 161
+        width: 83
+        height: 161
+      alignment: 9
+      pivot: {x: 0.50602410, y: 0.49068323}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ccb88e9c5b6d51be9b368b2eb9e208e5
+      internalID: 921981086353249563
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WalkDown_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 83
+        height: 161
+      alignment: 9
+      pivot: {x: 0.50602410, y: 0.49068323}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a80b04c45437513ba0ad41b3168e6eef
+      internalID: 756798579024295187
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WalkDown_13
+      rect:
+        serializedVersion: 2
+        x: 83
+        y: 0
+        width: 83
+        height: 161
+      alignment: 9
+      pivot: {x: 0.50602410, y: 0.49068323}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 698a598342f85368b3cd629cdbb72b21
+      internalID: 475311833816728886
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 2aead7ad813657259948e5a60cec6bd5
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      WalkDown_00: 1033546088692610453
+      WalkDown_01: 1123017918613439768
+      WalkDown_02: 794478500750312949
+      WalkDown_03: 942073256727250332
+      WalkDown_04: 197333275166811647
+      WalkDown_05: 629536568629380390
+      WalkDown_06: 373598681156207995
+      WalkDown_07: 568348044594038205
+      WalkDown_08: 218982725452666178
+      WalkDown_09: 1095814562317702446
+      WalkDown_10: 907308236003612004
+      WalkDown_11: 921981086353249563
+      WalkDown_12: 756798579024295187
+      WalkDown_13: 475311833816728886
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

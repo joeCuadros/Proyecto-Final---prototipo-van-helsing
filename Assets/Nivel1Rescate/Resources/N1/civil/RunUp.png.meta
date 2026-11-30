@@ -1,0 +1,769 @@
+fileFormatVersion: 2
+guid: 1a414033eeef5df1a09c123979ad8025
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 165160382754383313
+    second: RunUp_00
+  - first:
+      213: 540926723818235298
+    second: RunUp_01
+  - first:
+      213: 1017138295645185368
+    second: RunUp_02
+  - first:
+      213: 245328291372217692
+    second: RunUp_03
+  - first:
+      213: 933809369623557479
+    second: RunUp_04
+  - first:
+      213: 458836133619602854
+    second: RunUp_05
+  - first:
+      213: 1014754655218812367
+    second: RunUp_06
+  - first:
+      213: 713394707977921906
+    second: RunUp_07
+  - first:
+      213: 966127513399338303
+    second: RunUp_08
+  - first:
+      213: 488415431279027516
+    second: RunUp_09
+  - first:
+      213: 117027687877617050
+    second: RunUp_10
+  - first:
+      213: 268140028191192397
+    second: RunUp_11
+  - first:
+      213: 322833271199581538
+    second: RunUp_12
+  - first:
+      213: 613999963971446067
+    second: RunUp_13
+  - first:
+      213: 156935813748987198
+    second: RunUp_14
+  - first:
+      213: 331515708613944803
+    second: RunUp_15
+  - first:
+      213: 650020283455010292
+    second: RunUp_16
+  - first:
+      213: 488213505986876749
+    second: RunUp_17
+  - first:
+      213: 816732421057156568
+    second: RunUp_18
+  - first:
+      213: 25962344292361513
+    second: RunUp_19
+  - first:
+      213: 685739603605116253
+    second: RunUp_20
+  - first:
+      213: 541365838533928283
+    second: RunUp_21
+  - first:
+      213: 788096217945769277
+    second: RunUp_22
+  - first:
+      213: 571172355358520661
+    second: RunUp_23
+  - first:
+      213: 432797338478364009
+    second: RunUp_24
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 107.0512821
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: RunUp_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 724
+        width: 96
+        height: 181
+      alignment: 9
+      pivot: {x: 0.47916667, y: 0.48895028}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24ac47e390ae5d1b84d1e8dfe1cb47e6
+      internalID: 165160382754383313
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RunUp_01
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 724
+        width: 96
+        height: 181
+      alignment: 9
+      pivot: {x: 0.47916667, y: 0.48895028}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 781c1fd46b3a5a249b392ac9d9b049b2
+      internalID: 540926723818235298
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RunUp_02
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 724
+        width: 96
+        height: 181
+      alignment: 9
+      pivot: {x: 0.47916667, y: 0.48895028}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1d99e40f60a558aafedeb4633d3d61b
+      internalID: 1017138295645185368
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RunUp_03
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 724
+        width: 96
+        height: 181
+      alignment: 9
+      pivot: {x: 0.47916667, y: 0.48895028}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36794c7fc98355c686102e95a2056384
+      internalID: 245328291372217692
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RunUp_04
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 724
+        width: 96
+        height: 181
+      alignment: 9
+      pivot: {x: 0.47916667, y: 0.48895028}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf58eac9457f567a97bc15b905cce372
+      internalID: 933809369623557479
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RunUp_05
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 543
+        width: 96
+        height: 181
+      alignment: 9
+      pivot: {x: 0.47916667, y: 0.48895028}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65e1d08528295a67b3a95ca53fc7cedb
+      internalID: 458836133619602854
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RunUp_06
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 543
+        width: 96
+        height: 181
+      alignment: 9
+      pivot: {x: 0.47916667, y: 0.48895028}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1521fb867dc5cf3b6f7cea118269583
+      internalID: 1014754655218812367
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RunUp_07
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 543
+        width: 96
+        height: 181
+      alignment: 9
+      pivot: {x: 0.47916667, y: 0.48895028}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e67cb509aae57218285310e467d3a1e
+      internalID: 713394707977921906
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RunUp_08
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 543
+        width: 96
+        height: 181
+      alignment: 9
+      pivot: {x: 0.47916667, y: 0.48895028}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d685fdacbe6253f88287212b6f60aebe
+      internalID: 966127513399338303
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RunUp_09
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 543
+        width: 96
+        height: 181
+      alignment: 9
+      pivot: {x: 0.47916667, y: 0.48895028}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c7333f3c34a53c7ba29f8114d262ecb
+      internalID: 488415431279027516
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RunUp_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 362
+        width: 96
+        height: 181
+      alignment: 9
+      pivot: {x: 0.47916667, y: 0.48895028}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19fc40fe4d4a59a191db1fbcbba58ea6
+      internalID: 117027687877617050
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RunUp_11
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 362
+        width: 96
+        height: 181
+      alignment: 9
+      pivot: {x: 0.47916667, y: 0.48895028}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b89fef5a66354d6ad893ce6fc71b54f
+      internalID: 268140028191192397
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RunUp_12
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 362
+        width: 96
+        height: 181
+      alignment: 9
+      pivot: {x: 0.47916667, y: 0.48895028}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47aef2653874562fba5049ea4cdc2ab0
+      internalID: 322833271199581538
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RunUp_13
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 362
+        width: 96
+        height: 181
+      alignment: 9
+      pivot: {x: 0.47916667, y: 0.48895028}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8855db6d09ee5334974013c37e72e93b
+      internalID: 613999963971446067
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RunUp_14
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 362
+        width: 96
+        height: 181
+      alignment: 9
+      pivot: {x: 0.47916667, y: 0.48895028}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22d8c4a870b953eb94f21688f5674561
+      internalID: 156935813748987198
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RunUp_15
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 181
+        width: 96
+        height: 181
+      alignment: 9
+      pivot: {x: 0.47916667, y: 0.48895028}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 499c7c7d16565e3ea685cb0d050d6a5f
+      internalID: 331515708613944803
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RunUp_16
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 181
+        width: 96
+        height: 181
+      alignment: 9
+      pivot: {x: 0.47916667, y: 0.48895028}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9055600fc2275f45b098a1607cc58dca
+      internalID: 650020283455010292
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RunUp_17
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 181
+        width: 96
+        height: 181
+      alignment: 9
+      pivot: {x: 0.47916667, y: 0.48895028}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c67b98d6e5554d08a59bc58c99d1073
+      internalID: 488213505986876749
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RunUp_18
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 181
+        width: 96
+        height: 181
+      alignment: 9
+      pivot: {x: 0.47916667, y: 0.48895028}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b559dcf49a815d8b8b960aabf578c538
+      internalID: 816732421057156568
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RunUp_19
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 181
+        width: 96
+        height: 181
+      alignment: 9
+      pivot: {x: 0.47916667, y: 0.48895028}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05c3c9d55152529ca4564844c37c42ed
+      internalID: 25962344292361513
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RunUp_20
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 96
+        height: 181
+      alignment: 9
+      pivot: {x: 0.47916667, y: 0.48895028}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9843c89494cd55d89cee01733b2c29d3
+      internalID: 685739603605116253
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RunUp_21
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 96
+        height: 181
+      alignment: 9
+      pivot: {x: 0.47916667, y: 0.48895028}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 783515ca358a55b68769f4f2bf1b11a2
+      internalID: 541365838533928283
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RunUp_22
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 96
+        height: 181
+      alignment: 9
+      pivot: {x: 0.47916667, y: 0.48895028}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aefe155af7c853d5b4ef3cd3ba253eb7
+      internalID: 788096217945769277
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RunUp_23
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 0
+        width: 96
+        height: 181
+      alignment: 9
+      pivot: {x: 0.47916667, y: 0.48895028}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ed363b22aaf555287baa6d52fbfb92b
+      internalID: 571172355358520661
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RunUp_24
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 96
+        height: 181
+      alignment: 9
+      pivot: {x: 0.47916667, y: 0.48895028}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6019ae2e3bcc569d9aeed91eb0527c75
+      internalID: 432797338478364009
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 912dd3c2b2e7592f88ce52dc0549851c
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      RunUp_00: 165160382754383313
+      RunUp_01: 540926723818235298
+      RunUp_02: 1017138295645185368
+      RunUp_03: 245328291372217692
+      RunUp_04: 933809369623557479
+      RunUp_05: 458836133619602854
+      RunUp_06: 1014754655218812367
+      RunUp_07: 713394707977921906
+      RunUp_08: 966127513399338303
+      RunUp_09: 488415431279027516
+      RunUp_10: 117027687877617050
+      RunUp_11: 268140028191192397
+      RunUp_12: 322833271199581538
+      RunUp_13: 613999963971446067
+      RunUp_14: 156935813748987198
+      RunUp_15: 331515708613944803
+      RunUp_16: 650020283455010292
+      RunUp_17: 488213505986876749
+      RunUp_18: 816732421057156568
+      RunUp_19: 25962344292361513
+      RunUp_20: 685739603605116253
+      RunUp_21: 541365838533928283
+      RunUp_22: 788096217945769277
+      RunUp_23: 571172355358520661
+      RunUp_24: 432797338478364009
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

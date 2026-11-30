@@ -60,6 +60,7 @@ public abstract class AIBase : EntityBase
     public LayerMask enemyLayer;
     public TargetPriority targetPriority;
     public bool changeTarget = true;
+    public EntityBase CurrentTarget => target;
     protected EntityBase target; // no publico
 
     [Header("Investigar")]
