@@ -1,0 +1,483 @@
+fileFormatVersion: 2
+guid: acc4be063cc55176a0f373bf2e49d56c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 93800383478748468
+    second: WalkSide_00
+  - first:
+      213: 582171374074082650
+    second: WalkSide_01
+  - first:
+      213: 932238192706614738
+    second: WalkSide_02
+  - first:
+      213: 1053771762320565555
+    second: WalkSide_03
+  - first:
+      213: 1068201293730538905
+    second: WalkSide_04
+  - first:
+      213: 201546889086354848
+    second: WalkSide_05
+  - first:
+      213: 134183189469951258
+    second: WalkSide_06
+  - first:
+      213: 1004381077890098527
+    second: WalkSide_07
+  - first:
+      213: 295001934081705466
+    second: WalkSide_08
+  - first:
+      213: 101374850615633166
+    second: WalkSide_09
+  - first:
+      213: 520654799413568919
+    second: WalkSide_10
+  - first:
+      213: 1055557530239497496
+    second: WalkSide_11
+  - first:
+      213: 10471343457449312
+    second: WalkSide_12
+  - first:
+      213: 889819879177131433
+    second: WalkSide_13
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100.0000000
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: WalkSide_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 477
+        width: 90
+        height: 159
+      alignment: 9
+      pivot: {x: 0.50000000, y: 0.49371069}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14d3ef3a90bd534c9bd459794eca11ca
+      internalID: 93800383478748468
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WalkSide_01
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 477
+        width: 90
+        height: 159
+      alignment: 9
+      pivot: {x: 0.50000000, y: 0.49371069}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81449c7be16355af90e96dba28a5153e
+      internalID: 582171374074082650
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WalkSide_02
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 477
+        width: 90
+        height: 159
+      alignment: 9
+      pivot: {x: 0.50000000, y: 0.49371069}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ceff9b2725475d299e7f3300ab7ff16f
+      internalID: 932238192706614738
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WalkSide_03
+      rect:
+        serializedVersion: 2
+        x: 270
+        y: 477
+        width: 90
+        height: 159
+      alignment: 9
+      pivot: {x: 0.50000000, y: 0.49371069}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9fbfd5af7465331a8bb5dbb60fee66e
+      internalID: 1053771762320565555
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WalkSide_04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 318
+        width: 90
+        height: 159
+      alignment: 9
+      pivot: {x: 0.50000000, y: 0.49371069}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed3036ac56be5992a21c0a621bc6f422
+      internalID: 1068201293730538905
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WalkSide_05
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 318
+        width: 90
+        height: 159
+      alignment: 9
+      pivot: {x: 0.50000000, y: 0.49371069}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2cc09d3e993c5a07a771fd8181656205
+      internalID: 201546889086354848
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WalkSide_06
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 318
+        width: 90
+        height: 159
+      alignment: 9
+      pivot: {x: 0.50000000, y: 0.49371069}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1dcb6e65f2f751a58132359974545a5c
+      internalID: 134183189469951258
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WalkSide_07
+      rect:
+        serializedVersion: 2
+        x: 270
+        y: 318
+        width: 90
+        height: 159
+      alignment: 9
+      pivot: {x: 0.50000000, y: 0.49371069}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df04744d6c3655f795cc3caac1865e98
+      internalID: 1004381077890098527
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WalkSide_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 159
+        width: 90
+        height: 159
+      alignment: 9
+      pivot: {x: 0.50000000, y: 0.49371069}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4180eb230fe45fad824409ee3e10b567
+      internalID: 295001934081705466
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WalkSide_09
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 159
+        width: 90
+        height: 159
+      alignment: 9
+      pivot: {x: 0.50000000, y: 0.49371069}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16827e3b81a650ed980a956f80fb0ba1
+      internalID: 101374850615633166
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WalkSide_10
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 159
+        width: 90
+        height: 159
+      alignment: 9
+      pivot: {x: 0.50000000, y: 0.49371069}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 739bcc811a5e597cadaaf443163c8d21
+      internalID: 520654799413568919
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WalkSide_11
+      rect:
+        serializedVersion: 2
+        x: 270
+        y: 159
+        width: 90
+        height: 159
+      alignment: 9
+      pivot: {x: 0.50000000, y: 0.49371069}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea617fb2de9f518c8cf9139ad64cafa8
+      internalID: 1055557530239497496
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WalkSide_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 90
+        height: 159
+      alignment: 9
+      pivot: {x: 0.50000000, y: 0.49371069}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02533a1a31a35608a3b26240f32a83e3
+      internalID: 10471343457449312
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WalkSide_13
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 0
+        width: 90
+        height: 159
+      alignment: 9
+      pivot: {x: 0.50000000, y: 0.49371069}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c594677346f15a93b77a2c5001473515
+      internalID: 889819879177131433
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 80369fe08b87519b9647d0806a263d09
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      WalkSide_00: 93800383478748468
+      WalkSide_01: 582171374074082650
+      WalkSide_02: 932238192706614738
+      WalkSide_03: 1053771762320565555
+      WalkSide_04: 1068201293730538905
+      WalkSide_05: 201546889086354848
+      WalkSide_06: 134183189469951258
+      WalkSide_07: 1004381077890098527
+      WalkSide_08: 295001934081705466
+      WalkSide_09: 101374850615633166
+      WalkSide_10: 520654799413568919
+      WalkSide_11: 1055557530239497496
+      WalkSide_12: 10471343457449312
+      WalkSide_13: 889819879177131433
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:
