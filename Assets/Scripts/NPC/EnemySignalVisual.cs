@@ -263,6 +263,13 @@ public class EnemySignalVisual : MonoBehaviour
             return VisualAwarenessState.Normal;
 
         string stateName = ai.currentState.ToString();
+        // TowerInvestigateVisual
+        if (VHTowerInvestigationGrid.IsTower(ai))
+        {
+            if (ai.currentState == AIBase.EnemyState.Investigate) return VisualAwarenessState.Alert;
+            if (ai.currentState == AIBase.EnemyState.Arrive) return VisualAwarenessState.Chase;
+        }
+
 
         if (stateName == "Seek" ||
             stateName == "Attack" ||

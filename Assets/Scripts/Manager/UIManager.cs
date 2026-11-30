@@ -234,13 +234,20 @@ public class UIManager : MonoBehaviour
         if (SystemManager.Instance != null) SystemManager.Instance.RestartScene();
     }
 
+
     public void OnClickNextLevel()
     {
-        if (isProcessing) return;
-        isProcessing = true;
+        if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "Nivel 2")
+        {
+            Time.timeScale = 1f;
+            UnityEngine.SceneManagement.SceneManager.LoadScene("CUT_02_PapelMagicoEscape");
+            return;
+        }
 
-        if (SystemManager.Instance != null) SystemManager.Instance.NextScene();
+        if (SystemManager.Instance != null)
+            SystemManager.Instance.NextScene();
     }
+
 
     public void OnClickMainMenu()
     {

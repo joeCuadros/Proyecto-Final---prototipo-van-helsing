@@ -56,6 +56,8 @@ public class PlayerCombat : MonoBehaviour
     }
     void Start()
     {
+        VHTowerInvestigationGrid.ConfigureSword(this);
+
         UpdateWeaponsUI();
     }
     void OnEnable()
@@ -83,6 +85,9 @@ public class PlayerCombat : MonoBehaviour
 
     public void EquipWeapon(WeaponType weaponToEquip)
     {
+        // TowerLockSwordSlot
+        if (VHTowerInvestigationGrid.IsTower(this)) weaponToEquip = WeaponType.Dagger;
+
         currentWeapon = weaponToEquip;
         Debug.Log($"Combat: Has equipado -> {currentWeapon}"); // Mandar a UI
         UpdateWeaponsUI();
@@ -93,6 +98,18 @@ public class PlayerCombat : MonoBehaviour
     {
         if (carry != null && carry.IsCarrying)
             return;
+        if (VHTowerInvestigationGrid.IsTower(this))
+        {
+            if (Time.timeScale <= 0f || Time.time < nextActionTime) return;
+            nextActionTime = Time.time + VHTowerInvestigationGrid.SwordCooldown;
+            currentWeapon = WeaponType.Dagger;
+            OnAttackFired?.Invoke(WeaponType.Dagger);
+            if (AudioManager.Instance != null && audioDagger != null)
+                AudioManager.Instance.PlaySFX(audioDagger);
+            VHTowerInvestigationGrid.SwordStrike(this, attackDirection);
+            return;
+        }
+
 
         if (Time.time < nextActionTime) return;
         switch (currentWeapon)

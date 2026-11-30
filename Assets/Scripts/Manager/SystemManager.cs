@@ -125,30 +125,56 @@ public class SystemManager : MonoBehaviour
             SceneManager.LoadScene(destination);
         }
     }
+
     public void NextScene()
     {
-        if (currentSceneKey >= 1 && currentSceneKey <= 3 &&
-            sceneRoutes.TryGetValue(currentSceneKey, out string levelName) &&
-            SceneManager.GetActiveScene().name == levelName)
+        string activeScene = SceneManager.GetActiveScene().name;
+
+        switch (activeScene)
         {
-            // Preserve completed level time before LoadSceneInternal clears the live timer.
-            if (levelStats.TryGetValue(levelName, out LevelStats stats))
-            {
-                stats.tiempo_usado = currentLevelTime;
-                if (playerStats != null)
-                    stats.vidas_perdidas = Mathf.Max(0, initialHealth - playerStats.CurrentHealth);
-            }
-            switch (currentSceneKey)
-            {
-                case 1: LoadSceneInternal(2, false, "CUT_01_EntreRescateYTorre"); return;
-                case 2: LoadSceneInternal(3, false, "CUT_02_PapelMagicoEscape"); return;
-                case 3: LoadSceneInternal(0, false, "CUT_03_FinalEscape"); return;
-            }
+            case "Nivel 1":
+                currentSceneKey = 1;
+                break;
+
+            case "Nivel 2":
+                currentSceneKey = 2;
+                break;
+
+            case "Nivel 3":
+                currentSceneKey = 3;
+                break;
         }
-        int nextKey = currentSceneKey + 1;
-        if (sceneRoutes.ContainsKey(nextKey)) LoadScene(nextKey);
-        else LoadScene(currentSceneKey);
+
+        if (levelStats.TryGetValue(activeScene, out LevelStats stats))
+        {
+            stats.tiempo_usado = currentLevelTime;
+
+            if (playerStats != null)
+                stats.vidas_perdidas = Mathf.Max(
+                    0, initialHealth - playerStats.CurrentHealth
+                );
+        }
+
+        switch (activeScene)
+        {
+            case "Nivel 1":
+                LoadSceneInternal(2, false, "CUT_01_EntreRescateYTorre");
+                break;
+
+            case "Nivel 2":
+                LoadSceneInternal(3, false, "CUT_02_PapelMagicoEscape");
+                break;
+
+            case "Nivel 3":
+                LoadSceneInternal(0, false, "CUT_03_FinalEscape");
+                break;
+
+            default:
+                Debug.LogWarning("Escena no reconocida: " + activeScene);
+                break;
+        }
     }
+
     public void RestartScene()
     {
         LoadScene(currentSceneKey);
