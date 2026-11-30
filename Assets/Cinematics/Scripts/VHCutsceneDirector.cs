@@ -226,7 +226,16 @@ namespace VHCinematics
             _busy = true;
             yield return FadeCanvas(fadeOverlay, 0f, 1f, 0.35f);
             Time.timeScale = 1f;
-            if (Application.CanStreamedLevelBeLoaded(sceneName)) { SceneManager.LoadScene(sceneName); yield break; }
+            if (Application.CanStreamedLevelBeLoaded(sceneName))
+            {
+                int key = sceneName == "MainMenu" ? 0 : sceneName == "Nivel 1" ? 1 :
+                          sceneName == "Nivel 2" ? 2 : sceneName == "Nivel 3" ? 3 : -1;
+                if (key >= 0 && SystemManager.Instance != null)
+                    SystemManager.Instance.LoadScene(key);
+                else
+                    SceneManager.LoadScene(sceneName);
+                yield break;
+            }
 #if UNITY_EDITOR
             string path = sceneName == "Nivel3_GrimorioAR" ? "Assets/AR/Scenes/Nivel3_GrimorioAR.unity" : "Assets/Scenes/" + sceneName + ".unity";
             if (UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEditor.SceneAsset>(path) != null)

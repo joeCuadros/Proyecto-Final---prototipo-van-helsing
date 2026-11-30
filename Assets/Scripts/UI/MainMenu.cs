@@ -22,7 +22,7 @@ public class MainMenu : MonoBehaviour
 
     public void PlayGame()
     {
-        if (SystemManager.Instance != null) SystemManager.Instance.LoadScene(1, true);
+        if (SystemManager.Instance != null) SystemManager.Instance.StartStory();
     }
 
     public void ShowLevels()

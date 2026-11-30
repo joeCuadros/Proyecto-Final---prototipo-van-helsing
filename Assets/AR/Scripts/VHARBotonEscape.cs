@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -135,7 +135,10 @@ public sealed class VHARBotonEscape : MonoBehaviour
         }
         curtain.color = Color.black;
         // Carga Single: descarga la escena AR y deja que Vuforia limpie su camara.
-        SceneManager.LoadSceneAsync(EscapeScene, LoadSceneMode.Single);
+        if (SystemManager.Instance != null)
+            SystemManager.Instance.LoadScene(3);
+        else
+            SceneManager.LoadSceneAsync(EscapeScene, LoadSceneMode.Single);
     }
 
     private static RectTransform Rect(string name, Transform parent, Vector2 min, Vector2 max)

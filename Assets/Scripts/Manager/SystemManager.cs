@@ -76,8 +76,24 @@ public class SystemManager : MonoBehaviour
 
     public void LoadScene(int sceneKey, bool reset = false)
     {
+        LoadSceneInternal(sceneKey, reset, null);
+    }
+
+    public void StartStory()
+    {
+        LoadSceneInternal(1, true, "CUT_00_IntroRescate");
+    }
+
+    private void LoadSceneInternal(int sceneKey, bool reset, string narrativeScene)
+    {
         if (sceneRoutes.TryGetValue(sceneKey, out string exactSceneName))
         {
+            string destination = string.IsNullOrEmpty(narrativeScene) ? exactSceneName : narrativeScene;
+            if (!Application.CanStreamedLevelBeLoaded(destination))
+            {
+                Debug.LogError("[VH Story] Scene not enabled: " + destination);
+                return;
+            }
             if (reset)
             {
                 foreach (LevelStats stats in levelStats.Values)
@@ -101,20 +117,37 @@ public class SystemManager : MonoBehaviour
                 playerStats = null;
             }
 
-            SceneManager.LoadScene(exactSceneName);
+            if (!string.IsNullOrEmpty(narrativeScene) && AudioManager.Instance != null)
+            {
+                AudioManager.Instance.StopBGM();
+                AudioManager.Instance.StopLoopSFX();
+            }
+            SceneManager.LoadScene(destination);
         }
     }
     public void NextScene()
     {
+        if (currentSceneKey >= 1 && currentSceneKey <= 3 &&
+            sceneRoutes.TryGetValue(currentSceneKey, out string levelName) &&
+            SceneManager.GetActiveScene().name == levelName)
+        {
+            // Preserve completed level time before LoadSceneInternal clears the live timer.
+            if (levelStats.TryGetValue(levelName, out LevelStats stats))
+            {
+                stats.tiempo_usado = currentLevelTime;
+                if (playerStats != null)
+                    stats.vidas_perdidas = Mathf.Max(0, initialHealth - playerStats.CurrentHealth);
+            }
+            switch (currentSceneKey)
+            {
+                case 1: LoadSceneInternal(2, false, "CUT_01_EntreRescateYTorre"); return;
+                case 2: LoadSceneInternal(3, false, "CUT_02_PapelMagicoEscape"); return;
+                case 3: LoadSceneInternal(0, false, "CUT_03_FinalEscape"); return;
+            }
+        }
         int nextKey = currentSceneKey + 1;
-        if (sceneRoutes.ContainsKey(nextKey))
-        {
-            LoadScene(nextKey);
-        }
-        else
-        {
-            LoadScene(currentSceneKey);
-        }
+        if (sceneRoutes.ContainsKey(nextKey)) LoadScene(nextKey);
+        else LoadScene(currentSceneKey);
     }
     public void RestartScene()
     {
@@ -199,7 +232,7 @@ public class SystemManager : MonoBehaviour
     {
         if (type == LogType.Exception)
         {
-            Debug.LogWarning("Se capturó una excepción: " + condition);
+            Debug.LogWarning("Se capturï¿½ una excepciï¿½n: " + condition);
         }
     }
 }
