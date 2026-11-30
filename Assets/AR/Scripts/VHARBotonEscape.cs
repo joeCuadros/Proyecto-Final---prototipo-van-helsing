@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -10,7 +10,7 @@ using UnityEngine.InputSystem.UI;
 public sealed class VHARBotonEscape : MonoBehaviour
 {
     private const string ARScene = "Assets/AR/Scenes/Nivel3_GrimorioAR.unity";
-    private const string EscapeScene = "Escape";
+    private const string EscapeScene = "Nivel 3";
     private VHSeisSimbolosController controller;
     private Camera arCamera;
     private CanvasGroup buttonGroup;
