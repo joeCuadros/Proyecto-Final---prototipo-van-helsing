@@ -11,7 +11,7 @@ namespace VHCinematics
         public string resourcePath;
         public int columns = 4;
         public int rows = 4;
-        public float fps = 6f;
+        public float fps = 6.858f;
         public bool loop = true;
         public bool playOnAwake = true;
         public bool preserveAspect = true;
@@ -57,7 +57,7 @@ namespace VHCinematics
             if (!_isPlaying || _frames.Count == 0 || fps <= 0f) return;
             _timer += Time.unscaledDeltaTime;
             float frameTime = 1f / fps;
-            while (_timer >= frameTime)
+            while (_isPlaying && _timer >= frameTime)
             {
                 _timer -= frameTime;
                 _index++;

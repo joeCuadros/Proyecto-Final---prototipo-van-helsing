@@ -130,8 +130,8 @@ public static class VHCinematicsBuilder
         var rightRoot = CreateGroup("RightCharacter", canvasGO.transform, new Vector2(790, 790), new Vector2(0.72f, 0.59f));
         var leftImg = leftRoot.gameObject.AddComponent<Image>(); leftImg.preserveAspect = true; leftImg.raycastTarget = false;
         var rightImg = rightRoot.gameObject.AddComponent<Image>(); rightImg.preserveAspect = true; rightImg.raycastTarget = false;
-        var leftAnim = leftRoot.gameObject.AddComponent<VHAnimatedSpritePlayer>(); leftAnim.playOnAwake = false; leftAnim.fps = 4f;
-        var rightAnim = rightRoot.gameObject.AddComponent<VHAnimatedSpritePlayer>(); rightAnim.playOnAwake = false; rightAnim.fps = 4f;
+        var leftAnim = leftRoot.gameObject.AddComponent<VHAnimatedSpritePlayer>(); leftAnim.playOnAwake = false; leftAnim.fps = 6.858f;
+        var rightAnim = rightRoot.gameObject.AddComponent<VHAnimatedSpritePlayer>(); rightAnim.playOnAwake = false; rightAnim.fps = 6.858f;
         var leftCg = leftRoot.gameObject.AddComponent<CanvasGroup>(); leftCg.alpha = 0f;
         var rightCg = rightRoot.gameObject.AddComponent<CanvasGroup>(); rightCg.alpha = 0f;
 

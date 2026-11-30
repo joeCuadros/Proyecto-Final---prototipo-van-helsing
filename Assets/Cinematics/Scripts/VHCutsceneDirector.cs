@@ -52,6 +52,109 @@ namespace VHCinematics
         private Dictionary<string, Sprite> _spriteCache = new Dictionary<string, Sprite>();
         private Dictionary<string, AudioClip> _audioCache = new Dictionary<string, AudioClip>();
         private bool _busy;
+        private Image _leftShadow, _rightShadow;
+        private Texture2D _shadowTexture;
+        private Sprite _shadowSprite;
+        private const float NativeFps = 6.858f;
+
+        private void ConfigureStaging()
+        {
+            // The normalized V2 sheets have their feet at approximately y=735/768.
+            // Anchor that baseline to the ground, not the middle of the screen.
+            PlaceActor(leftCharacterRoot, 0.32f);
+            PlaceActor(rightCharacterRoot, 0.68f);
+            _shadowTexture = new Texture2D(128, 64, TextureFormat.RGBA32, false);
+            _shadowTexture.name = "VH_ContactShadow";
+            _shadowTexture.wrapMode = TextureWrapMode.Clamp;
+            _shadowTexture.filterMode = FilterMode.Bilinear;
+            var pixels = new Color[128 * 64];
+            for (int y = 0; y < 64; y++)
+            for (int x = 0; x < 128; x++)
+            {
+                float dx = (x - 63.5f) / 63.5f;
+                float dy = (y - 31.5f) / 31.5f;
+                float r = Mathf.Sqrt(dx * dx + dy * dy);
+                float a = Mathf.Pow(Mathf.Clamp01(1f - r), 1.5f);
+                pixels[y * 128 + x] = new Color(0.025f, 0.018f, 0.024f, a);
+            }
+            _shadowTexture.SetPixels(pixels);
+            _shadowTexture.Apply();
+            _shadowSprite = Sprite.Create(_shadowTexture, new Rect(0, 0, 128, 64), new Vector2(0.5f, 0.5f));
+            _leftShadow = CreateContactShadow(leftCharacterRoot);
+            _rightShadow = CreateContactShadow(rightCharacterRoot);
+
+            // Keep the existing gothic skins, but free up ground space above the dialogue.
+            if (speakerText != null && speakerText.transform.parent is RectTransform panel)
+            {
+                panel.sizeDelta = new Vector2(1740f, 168f);
+                panel.anchoredPosition = new Vector2(0f, 82f);
+            }
+            if (dialogueText != null)
+            {
+                var text = dialogueText.GetComponent<TMP_Text>();
+                if (text != null)
+                {
+                    text.fontSize = 32f;
+                    text.rectTransform.offsetMin = new Vector2(55f, 14f);
+                    text.rectTransform.offsetMax = new Vector2(-55f, -53f);
+                }
+            }
+            if (speakerText != null) speakerText.fontSize = 30f;
+            if (continueButton != null) SetButtonBottom(continueButton);
+            if (skipButton != null) SetButtonBottom(skipButton);
+        }
+
+        private static void SetButtonBottom(Button button)
+        {
+            var rt = button.transform as RectTransform;
+            if (rt == null) return;
+            rt.anchorMin = new Vector2(rt.anchorMin.x, 0.035f);
+            rt.anchorMax = new Vector2(rt.anchorMax.x, 0.035f);
+        }
+
+        private static void PlaceActor(RectTransform root, float x)
+        {
+            if (root == null) return;
+            root.anchorMin = root.anchorMax = new Vector2(x, 0.242f);
+            root.pivot = new Vector2(0.5f, 33f / 768f);
+            root.sizeDelta = new Vector2(740f, 740f);
+            root.anchoredPosition = Vector2.zero;
+        }
+
+        private Image CreateContactShadow(RectTransform actor)
+        {
+            if (actor == null) return null;
+            var go = new GameObject(actor.name + "_ContactShadow", typeof(RectTransform), typeof(Image));
+            go.transform.SetParent(actor.parent, false);
+            go.transform.SetSiblingIndex(actor.GetSiblingIndex());
+            var image = go.GetComponent<Image>();
+            image.sprite = _shadowSprite;
+            image.raycastTarget = false;
+            var rt = image.rectTransform;
+            rt.anchorMin = rt.anchorMax = actor.anchorMin;
+            rt.sizeDelta = new Vector2(190f, 42f);
+            rt.anchoredPosition = new Vector2(0f, 1f);
+            image.color = new Color(1f, 1f, 1f, 0f);
+            return image;
+        }
+
+        private void LateUpdate()
+        {
+            UpdateShadow(_leftShadow, leftCharacterGroup);
+            UpdateShadow(_rightShadow, rightCharacterGroup);
+        }
+
+        private static void UpdateShadow(Image image, CanvasGroup group)
+        {
+            if (image == null || group == null) return;
+            image.color = new Color(1f, 1f, 1f, group.alpha * 0.8f);
+        }
+
+        private void OnDestroy()
+        {
+            if (_shadowSprite != null) Destroy(_shadowSprite);
+            if (_shadowTexture != null) Destroy(_shadowTexture);
+        }
 
         [Serializable]
         private class CutsceneStep
@@ -72,6 +175,7 @@ namespace VHCinematics
 
         private void Start()
         {
+            ConfigureStaging();
             if (continueButton != null) continueButton.onClick.AddListener(OnContinuePressed);
             if (skipButton != null) skipButton.onClick.AddListener(OnSkipPressed);
             _steps = BuildSteps(cutsceneId);
@@ -203,11 +307,16 @@ namespace VHCinematics
 
             string path = ResolveAnimationPath(animName);
             player.loop = !(animName == "VH_Shocked" || animName == "VH_Adjust" || animName == "DR_Magic");
+            player.fps = NativeFps;
             player.SetAnimation(path, true);
             StartCoroutine(FadeCanvas(group, group.alpha, 1f, 0.35f));
-            Vector3 from = Vector3.one * 0.98f;
+            // All Van Helsing sheets face right in the source; mirror on the right.
+            // Civil and Dracula use their original right-facing or frontal artwork on the left.
+            float direction = left ? 1f : -1f;
+            Vector3 target = new Vector3(direction, 1f, 1f);
+            Vector3 from = new Vector3(direction * 0.98f, 0.98f, 1f);
             root.localScale = from;
-            StartCoroutine(ScaleTransform(root, from, Vector3.one, 0.25f));
+            StartCoroutine(ScaleTransform(root, from, target, 0.25f));
         }
 
         private string ResolveAnimationPath(string animKey)
