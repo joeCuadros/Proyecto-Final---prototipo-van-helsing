@@ -34,6 +34,7 @@ public class UIManager : MonoBehaviour
     public GameObject restartButton;        // Boton "Reiniciar"
     public GameObject nextLevelButton;      // Boton "Siguiente Nivel"
     public GameObject menuButton;           // Boton "Salir al Menú"
+    private bool isProcessing = false;
 
     private void Awake()
     {
@@ -204,21 +205,33 @@ public class UIManager : MonoBehaviour
     // Evento de botones
     public void OnClickResume()
     {
+        if (isProcessing) return;
+        isProcessing = true; 
+        
         if (SystemManager.Instance != null) SystemManager.Instance.TogglePause();
     }
 
     public void OnClickRestart()
     {
+        if (isProcessing) return;
+        isProcessing = true; 
+        
         if (SystemManager.Instance != null) SystemManager.Instance.RestartScene();
     }
 
     public void OnClickNextLevel()
     {
+        if (isProcessing) return;
+        isProcessing = true;
+
         if (SystemManager.Instance != null) SystemManager.Instance.NextScene();
     }
 
     public void OnClickMainMenu()
     {
+        if (isProcessing) return;
+        isProcessing = true;
+
         if (SystemManager.Instance != null) SystemManager.Instance.InitScene();
     }
 }

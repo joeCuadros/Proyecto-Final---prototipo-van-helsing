@@ -123,4 +123,12 @@ public class SystemManager : MonoBehaviour
             TogglePause();
         }
     }
+
+    private void HandleException(string condition, string stackTrace, LogType type)
+    {
+        if (type == LogType.Exception)
+        {
+            Debug.LogWarning("Se capturó una excepción: " + condition);
+        }
+    }
 }
