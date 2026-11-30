@@ -411,6 +411,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CastleLever
   manager: {fileID: 1930292915}
   visual: {fileID: 0}
+  mapArtwork: {fileID: 1464460887}
+  mapLeverCrop:
+    serializedVersion: 2
+    x: 1306
+    y: 387
+    width: 38
+    height: 45
   activatedColor: {r: 0, g: 1, b: 0, a: 1}
 --- !u!1 &178658275
 GameObject:
@@ -2840,6 +2847,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CastleLever
   manager: {fileID: 1930292915}
   visual: {fileID: 0}
+  mapArtwork: {fileID: 1464460887}
+  mapLeverCrop:
+    serializedVersion: 2
+    x: 1419
+    y: 203
+    width: 38
+    height: 45
   activatedColor: {r: 0, g: 1, b: 0, a: 1}
 --- !u!1 &1030372760
 GameObject:
@@ -3759,6 +3773,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CastleLever
   manager: {fileID: 1930292915}
   visual: {fileID: 0}
+  mapArtwork: {fileID: 1464460887}
+  mapLeverCrop:
+    serializedVersion: 2
+    x: 210
+    y: 111
+    width: 38
+    height: 45
   activatedColor: {r: 0, g: 1, b: 0, a: 1}
 --- !u!1 &1311135948
 GameObject:
@@ -5096,6 +5117,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CastleLever
   manager: {fileID: 1930292915}
   visual: {fileID: 0}
+  mapArtwork: {fileID: 1464460887}
+  mapLeverCrop:
+    serializedVersion: 2
+    x: 865
+    y: 650
+    width: 38
+    height: 48
   activatedColor: {r: 0, g: 1, b: 0, a: 1}
 --- !u!1 &1667838551
 GameObject:

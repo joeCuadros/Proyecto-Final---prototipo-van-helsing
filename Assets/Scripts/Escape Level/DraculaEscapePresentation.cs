@@ -15,6 +15,8 @@ public sealed class DraculaEscapePresentation : MonoBehaviour
     private int nextVariant;
     private bool suspended;
     private float danger;
+    private const float BatHearingRadius = 7f;
+    private const float EscapeMusicVolume = .33f;
 
     private void Start()
     {
@@ -23,7 +25,7 @@ public sealed class DraculaEscapePresentation : MonoBehaviour
         music = gameObject.AddComponent<AudioSource>();
         music.clip = Resources.Load<AudioClip>("Cinematics/Audio/Music_EscapeLoop");
         music.loop = true;
-        music.volume = .33f;
+        music.volume = EscapeMusicVolume;
         if (music.clip) music.Play();
 
         batSound = gameObject.AddComponent<AudioSource>();
@@ -86,7 +88,7 @@ public sealed class DraculaEscapePresentation : MonoBehaviour
     private void UpdateBatAudio()
     {
         Vector2 nearest = Vector2.zero;
-        float best = 5f * 5f;
+        float best = BatHearingRadius * BatHearingRadius;
         foreach (var flock in flocks)
         {
             if (!flock) continue;
@@ -99,10 +101,16 @@ public sealed class DraculaEscapePresentation : MonoBehaviour
                 nearest = delta;
             }
         }
-        float proximity = 1f - Mathf.InverseLerp(.8f, 5f, Mathf.Sqrt(best));
-        batSound.volume = .88f * proximity;
-        batSound.panStereo = Mathf.Clamp(nearest.x / 5f, -.7f, .7f);
-        if (proximity <= .02f || batSound.isPlaying) return;
+        float proximity = 1f - Mathf.InverseLerp(1.1f, BatHearingRadius, Mathf.Sqrt(best));
+        batSound.volume = Mathf.Sqrt(proximity);
+        batSound.panStereo = Mathf.Clamp(nearest.x / BatHearingRadius, -.55f, .55f);
+        music.volume = Mathf.Lerp(EscapeMusicVolume, .23f, proximity);
+        if (proximity <= 0f)
+        {
+            if (batSound.isPlaying) batSound.Stop();
+            return;
+        }
+        if (batSound.isPlaying) return;
         batSound.clip = variants[nextVariant];
         nextVariant = (nextVariant + 1) % variants.Length;
         if (batSound.clip) batSound.Play();

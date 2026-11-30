@@ -53,18 +53,20 @@ public class PlayerAnimation : MonoBehaviour
 
     private void AnimateLocomotion(Vector2 input)
     {
-        bool side = FacingSide;
-        body.flipX = side && facing.x < 0f;
         bool moving = input.sqrMagnitude > .001f;
-        bool running = moving && movement.IsActuallySprinting;
+        bool idle = !moving && !combat.IsAiming;
+        bool side = FacingSide;
+        body.flipX = !idle && side && facing.x < 0f;
         string direction = side ? "Side" : facing.y > 0f ? "Up" : "Down";
-        string state = (running ? "Run" : "Walk") + direction;
-        bool resetCycle = locomotionState != state || (!moving && animator.speed > 0f);
-        animator.speed = moving ? 1f : 0f;
-        if (!resetCycle) return;
+        bool useIdle = idle || (!moving && direction == "Down");
+        string state = useIdle ? "Idle" :
+            ((moving && movement.IsActuallySprinting) ? "Run" : "Walk") + direction;
+        float speed = moving || useIdle ? 1f : 0f;
+        if (locomotionState == state && animator.speed == speed) return;
 
+        animator.speed = speed;
         animator.Play(state, 0, 0f);
-        if (!moving) animator.Update(0f);
+        if (speed == 0f) animator.Update(0f);
         locomotionState = state;
     }
 

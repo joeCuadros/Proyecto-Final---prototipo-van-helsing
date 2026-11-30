@@ -56,6 +56,7 @@ namespace VHCinematics
         private Image _leftShadow, _rightShadow;
         private Texture2D _shadowTexture;
         private Sprite _shadowSprite;
+        private VHPrayerSequence _prayer;
         private const float NativeFps = 6.858f;
 
         private void ConfigureStaging()
@@ -167,6 +168,7 @@ namespace VHCinematics
             public string LeftAnim;
             public string RightAnim;
             public bool ShowPaper;
+            public bool Pray;
             public string Music;
             public string Ambience;
             public string Sfx;
@@ -200,8 +202,8 @@ namespace VHCinematics
 
         private void OnContinuePressed()
         {
+            if (_busy || _prayer != null) return;
             if (uiSource != null) uiSource.PlayOneShot(LoadAudio("Audio/SFX_Click"), 0.9f);
-            if (_busy) return;
             if (dialogueText != null && dialogueText.IsPlaying)
             {
                 dialogueText.CompleteNow();
@@ -222,6 +224,7 @@ namespace VHCinematics
         {
             if (_leaving) return;
             StopAllCoroutines();
+            ClosePrayer();
             if (dialogueText != null) dialogueText.CompleteNow();
             if (uiSource != null) uiSource.PlayOneShot(LoadAudio("Audio/SFX_Click"), 0.8f);
             StartCoroutine(LoadSceneRoutine(string.IsNullOrEmpty(skipSceneName) ? continueSceneName : skipSceneName));
@@ -262,12 +265,19 @@ namespace VHCinematics
             _index = Mathf.Clamp(stepIndex, 0, _steps.Count - 1);
             CutsceneStep step = _steps[_index];
 
+            if (continueButton != null) continueButton.gameObject.SetActive(!step.Pray);
             if (titleText != null) titleText.text = step.Title;
             if (speakerText != null) speakerText.text = step.Speaker;
             if (hintText != null) hintText.text = step.Hint;
             if (continueButtonText != null)
             {
-                continueButtonText.text = (_index >= _steps.Count - 1) ? (cutsceneId == VHCutsceneId.FinalEscape ? "VOLVER AL MENÚ" : "CONTINUAR >") : "CONTINUAR >";
+                bool finalStep = _index == _steps.Count - 1;
+                continueButtonText.text = finalStep ? cutsceneId switch
+                {
+                    VHCutsceneId.FinalEscape => "VOLVER AL MENÚ",
+                    VHCutsceneId.PapelMagicoEscape => "ESCANEAR >",
+                    _ => "CONTINUAR >"
+                } : "CONTINUAR >";
             }
 
             Sprite bg = LoadSprite("Backgrounds/" + step.Background);
@@ -277,12 +287,13 @@ namespace VHCinematics
                 else yield return CrossfadeImage(backgroundImage, bg, 0.35f);
             }
 
-            ApplyAnimation(leftCharacterAnim, leftCharacterGroup, leftCharacterRoot, step.LeftAnim, true);
-            ApplyAnimation(rightCharacterAnim, rightCharacterGroup, rightCharacterRoot, step.RightAnim, false);
+            float heroScale = step.Background == "DungeonEntrance" ? .8f : 1f;
+            ApplyAnimation(leftCharacterAnim, leftCharacterGroup, leftCharacterRoot, step.LeftAnim, heroScale);
+            ApplyAnimation(rightCharacterAnim, rightCharacterGroup, rightCharacterRoot, step.RightAnim, -1f);
 
             if (!string.IsNullOrEmpty(step.Music) && musicSource != null)
             {
-                yield return SwapLoopClip(musicSource, LoadAudio("Audio/" + step.Music), 0.45f, 0.28f);
+                yield return SwapLoopClip(musicSource, LoadAudio("Audio/" + step.Music), 0.45f, step.Pray ? .80f : .28f);
             }
             if (!string.IsNullOrEmpty(step.Ambience) && ambienceSource != null)
             {
@@ -314,10 +325,30 @@ namespace VHCinematics
             }
 
             if (dialogueText != null) dialogueText.Play(step.Dialogue);
+            if (step.Pray)
+            {
+                var root = new GameObject("Secuencia del rezo", typeof(RectTransform));
+                root.transform.SetParent(backgroundImage.canvas.transform, false);
+                _prayer = root.AddComponent<VHPrayerSequence>();
+                _prayer.Begin(titleText != null ? titleText.font : null, OnPrayerComplete);
+            }
             _busy = false;
         }
 
-        private void ApplyAnimation(VHAnimatedSpritePlayer player, CanvasGroup group, RectTransform root, string animName, bool left)
+        private void OnPrayerComplete()
+        {
+            ClosePrayer();
+            StartCoroutine(ShowStep(_index + 1, false));
+        }
+
+        private void ClosePrayer()
+        {
+            if (_prayer == null) return;
+            Destroy(_prayer.gameObject);
+            _prayer = null;
+        }
+
+        private void ApplyAnimation(VHAnimatedSpritePlayer player, CanvasGroup group, RectTransform root, string animName, float signedScale)
         {
             if (player == null || group == null || root == null) return;
             if (string.IsNullOrEmpty(animName))
@@ -335,9 +366,9 @@ namespace VHCinematics
             StartCoroutine(FadeCanvas(group, group.alpha, 1f, 0.35f));
             // All Van Helsing sheets face right in the source; mirror on the right.
             // Civil and Dracula use their original right-facing or frontal artwork on the left.
-            float direction = left ? 1f : -1f;
-            Vector3 target = new Vector3(direction, 1f, 1f);
-            Vector3 from = new Vector3(direction * 0.98f, 0.98f, 1f);
+            float size = Mathf.Abs(signedScale);
+            Vector3 target = new Vector3(signedScale, size, 1f);
+            Vector3 from = new Vector3(signedScale * 0.98f, size * 0.98f, 1f);
             root.localScale = from;
             StartCoroutine(ScaleTransform(root, from, target, 0.25f));
         }
@@ -353,6 +384,7 @@ namespace VHCinematics
                 case "VH_Think": return "Cinematics/Animations/VanHelsing/Think";
                 case "VH_Adjust": return "Cinematics/Animations/VanHelsing/Adjust";
                 case "VH_Shocked": return "Cinematics/Animations/VanHelsing/Shocked";
+                case "VH_Prayer": return "Cinematics/Animations/VanHelsing/PrayerKneeling";
                 case "CV_Nervous": return "Cinematics/Animations/Civil/Nervous";
                 case "CV_Talk": return "Cinematics/Animations/Civil/Talk";
                 case "CV_Beg": return "Cinematics/Animations/Civil/Beg";
@@ -486,8 +518,9 @@ namespace VHCinematics
                 case VHCutsceneId.EntreRescateYTorre:
                     return new List<CutsceneStep>
                     {
-                        new CutsceneStep{ Title = "INTERLUDIO · RUMBO A LA TORRE", Speaker = "Aldeano", Dialogue = "Gracias por salvarnos. Dicen que en la entrada de la mazmorra hay una espada de plata. Es especial: puede abatir a una de esas criaturas de un solo tajo.", Background = "Tower", LeftAnim = "CV_Talk", RightAnim = "VH_Idle", Music = "Music_Dracula", Ambience = "Ambience_Village", Sfx = "SFX_Tower" },
-                        new CutsceneStep{ Title = "ENTRADA DE LA MAZMORRA", Speaker = "Narrador", Dialogue = "Al cruzar el umbral, una figura alada surgió entre las sombras. En su mano brillaba la espada de plata.", Background = "DungeonEntrance", LeftAnim = "VH_Shocked", RightAnim = "Angel_Idle", Ambience = "Ambience_Castle", Sfx = "SFX_MagicReveal" },
+                        new CutsceneStep{ Title = "INTERLUDIO · RUMBO A LA TORRE", Speaker = "Aldeano", Dialogue = "Gracias por salvarnos. Cuando entres en la mazmorra, haz un rezo.", Background = "Tower", LeftAnim = "CV_Talk", RightAnim = "VH_Idle", Music = "Music_Dracula", Ambience = "Ambience_Village", Sfx = "SFX_Tower" },
+                        new CutsceneStep{ Title = "ENTRADA DE LA MAZMORRA", Speaker = "Narrador", Dialogue = "Van Helsing se arrodilló sobre la piedra fría y juntó las manos.", Background = "DungeonEntrance", LeftAnim = "VH_Prayer", Pray = true, Music = "VH_Rezo_Loop", Ambience = "Ambience_Castle" },
+                        new CutsceneStep{ Title = "ENTRADA DE LA MAZMORRA", Speaker = "Narrador", Dialogue = "Al terminar el rezo, una figura alada surgió entre las sombras. En su mano brillaba la espada de plata.", Background = "DungeonEntrance", LeftAnim = "VH_Shocked", RightAnim = "Angel_Idle", Music = "Music_Dracula", Sfx = "SFX_MagicReveal" },
                         new CutsceneStep{ Title = "ENTRADA DE LA MAZMORRA", Speaker = "Ángel", Dialogue = "Toma la espada. La plata abrirá tu camino por la torre. Úsala para que el pueblo pueda ver otro amanecer.", Background = "DungeonEntrance", LeftAnim = "VH_Idle", RightAnim = "Angel_Sword", Sfx = "SFX_Twinkle" },
                         new CutsceneStep{ Title = "ENTRADA DE LA MAZMORRA", Speaker = "Van Helsing", Dialogue = "Gracias. Haré que cada golpe cuente.", Background = "DungeonEntrance", LeftAnim = "VH_Adjust", RightAnim = "Angel_Sword", Hint = "Elimina a los hombres lobo y recoge el pergamino." },
                     };
