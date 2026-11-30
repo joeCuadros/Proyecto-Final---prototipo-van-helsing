@@ -165,19 +165,19 @@ public class CivilRescueManager : MonoBehaviour
         if (rescuedText != null)
         {
             rescuedText.text =
-                $"Rescatados: {rescued.Count}/{totalCivilians}";
+                $"Rescatados  <color=#FFD18A>{rescued.Count}/{totalCivilians}</color>";
         }
 
         if (objectiveText != null)
         {
             objectiveText.text =
-                $"Objetivo: {requiredCivilians} civiles";
+                $"Objetivo  <color=#FFD18A>{requiredCivilians}</color> civiles";
         }
 
         if (lostText != null)
         {
             lostText.text =
-                $"Perdidos: {lost.Count}";
+                $"Perdidos  <color=#FFD18A>{lost.Count}</color>";
         }
     }
 

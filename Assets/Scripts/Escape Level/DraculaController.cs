@@ -41,6 +41,29 @@ public class DraculaController : MonoBehaviour
     [SerializeField] private float attackRange = 0.8f;
     [SerializeField] private float attackCooldown = 2f;
 
+    private const int ClawImpactFrame = 9;
+    private const float ClawFrameRate = 20f;
+    private const float ClawImpactHold = .10f;
+    private const float ClawImpactDelay = ClawImpactFrame / ClawFrameRate;
+    private const float ClawDuration = 15f / ClawFrameRate + ClawImpactHold;
+    private AudioClip clawSound;
+    private float attackStartedAt = float.NegativeInfinity;
+    private bool resolvedClaw;
+    public bool IsAttacking => Time.time - attackStartedAt < ClawDuration;
+    public bool ClawFacesLeft { get; private set; }
+
+    public int ClawFrame
+    {
+        get
+        {
+            float elapsed = Mathf.Max(0f, Time.time - attackStartedAt);
+            if (elapsed < ClawImpactDelay) return Mathf.FloorToInt(elapsed * ClawFrameRate);
+            float recovery = elapsed - ClawImpactDelay - ClawImpactHold;
+            return recovery <= 0f ? ClawImpactFrame :
+                Mathf.Min(15, ClawImpactFrame + 1 + Mathf.FloorToInt(recovery * ClawFrameRate));
+        }
+    }
+
 
     [Header("Caceria final")]
     [SerializeField] private float finalSpeedMultiplier = 1.25f;
@@ -86,6 +109,7 @@ public class DraculaController : MonoBehaviour
 
     public void RepelWithHolyWater()
     {
+        attackStartedAt = float.NegativeInfinity;
         stunnedUntil = Mathf.Max(
             stunnedUntil,
             Time.time + holyWaterStunDuration
@@ -137,6 +161,7 @@ public class DraculaController : MonoBehaviour
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+        clawSound = Resources.Load<AudioClip>("Cinematics/Audio/SFX_DraculaClaw");
 
         rb.bodyType = RigidbodyType2D.Kinematic;
         rb.gravityScale = 0f;
@@ -268,6 +293,11 @@ public class DraculaController : MonoBehaviour
             return;
         }
 
+        if (IsAttacking)
+        {
+            UpdateClaw();
+            return;
+        }
 
         bool canSee = CanSeePlayer();
 
@@ -295,12 +325,11 @@ public class DraculaController : MonoBehaviour
                 break;
 
             case DraculaState.Chasing:
+                if (canSee && TryBeginClaw()) break;
+
                 // Seguir la ultima posicion vista,
                 // no conocer siempre al jugador.
                 MoveTo(lastKnownPosition);
-
-                if (canSee)
-                    TryAttack();
 
                 if (!canSee &&
                     Time.time - lastSeenTime >=
@@ -536,34 +565,31 @@ public class DraculaController : MonoBehaviour
         ).collider == null;
     }
 
-    private void TryAttack()
+    private bool TryBeginClaw()
     {
+        if (!playerStats || playerStats.CurrentHealth <= 0 || Time.time < nextAttackTime) return false;
+        Vector2 delta = (Vector2)player.position - rb.position;
+        if (delta.sqrMagnitude > attackRange * attackRange) return false;
 
-        if (IsStunned)
-            return;
+        ClawFacesLeft = Mathf.Abs(delta.x) > .04f ? delta.x < 0f : facing.x < 0f;
+        if (delta.sqrMagnitude > .0001f) facing = delta.normalized;
+        resolvedClaw = false;
+        attackStartedAt = Time.time;
+        nextAttackTime = attackStartedAt + attackCooldown;
+        return true;
+    }
 
-        if (playerStats == null ||
-            Time.time < nextAttackTime)
-        {
-            return;
-        }
-
-        if (Vector2.Distance(
-            rb.position,
-            player.position
-        ) > attackRange)
-        {
-            return;
-        }
-
-        nextAttackTime =
-            Time.time + attackCooldown;
-
+    private void UpdateClaw()
+    {
+        if (resolvedClaw || Time.time - attackStartedAt < ClawImpactDelay) return;
+        resolvedClaw = true;
+        if (AudioManager.Instance) AudioManager.Instance.PlaySFX(clawSound, .78f);
+        if (!playerStats || playerStats.CurrentHealth <= 0) return;
+        Vector2 delta = (Vector2)player.position - rb.position;
+        if (delta.sqrMagnitude > attackRange * attackRange ||
+            Vector2.Dot(delta, facing) < 0f ||
+            Physics2D.Linecast(rb.position, player.position, obstacleLayer).collider) return;
         playerStats.TakeDamage(attackDamage);
-
-        Debug.Log(
-            "Dracula ataco a Van Helsing."
-        );
     }
 
     private void ChangeState(DraculaState next)

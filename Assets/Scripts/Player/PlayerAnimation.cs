@@ -17,6 +17,8 @@ public class PlayerAnimation : MonoBehaviour
     private string locomotionState;
     private float actionEnds;
     private bool shield;
+    private float flashEnds;
+    private Color beforeFlash;
     private bool FacingSide => Mathf.Abs(facing.x) >= Mathf.Abs(facing.y);
 
     private void Awake()
@@ -87,7 +89,14 @@ public class PlayerAnimation : MonoBehaviour
         }
     }
 
-    private void Hurt(int amount) => OneShot("Dañado", .38f, facing.x < 0f);
+    private void Hurt(int amount)
+    {
+        OneShot("Dañado", .38f, facing.x < 0f);
+        if (flashEnds == 0f) beforeFlash = body.color;
+        flashEnds = Time.unscaledTime + .30f;
+        body.color = new Color(1f, .24f, .29f, beforeFlash.a);
+        animator.Update(0f);
+    }
 
     private void OneShot(string state, float duration, bool flip)
     {
@@ -100,6 +109,19 @@ public class PlayerAnimation : MonoBehaviour
 
     private void LateUpdate()
     {
+        if (flashEnds > 0f)
+        {
+            if (Time.unscaledTime >= flashEnds)
+            {
+                body.color = beforeFlash;
+                flashEnds = 0f;
+            }
+            else
+            {
+                float glow = Mathf.Clamp01((flashEnds - Time.unscaledTime) / .30f);
+                body.color = Color.Lerp(beforeFlash, new Color(1f, .24f, .29f, beforeFlash.a), glow);
+            }
+        }
         var audio = AudioManager.Instance;
         if (!audio) return;
 
@@ -111,6 +133,8 @@ public class PlayerAnimation : MonoBehaviour
 
     private void OnDisable()
     {
+        if (body && flashEnds > 0f) body.color = beforeFlash;
+        flashEnds = 0f;
         if (combat) combat.OnAttackFired -= Attack;
         if (stats) stats.Damaged -= Hurt;
         if (AudioManager.Instance) AudioManager.Instance.StopLoopSFX();

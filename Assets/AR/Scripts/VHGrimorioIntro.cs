@@ -14,9 +14,10 @@ public sealed class VHGrimorioIntro : MonoBehaviour
     private const string ScenePath = "Assets/AR/Scenes/Nivel3_GrimorioAR.unity";
     private const string ResourceRoot = "VHGrimorioIntro/";
     private const string Dialogue = "Este papel tiene tinta mágica...\nQuizá sus símbolos me ayuden a encontrar una salida.";
+    private const string PhotoHint = "Tómale una foto al pergamino con tu celular. Luego muestra esa foto a la cámara.";
     private VHSeisSimbolosController arController;
     private bool previousControllerState;
-    private CanvasGroup paperGroup, textGroup, buttonGroup, overallGroup;
+    private CanvasGroup paperGroup, textGroup, photoGroup, buttonGroup, overallGroup;
     private TMP_Text dialogueText;
     private Button continueButton;
     private GameObject ownEventSystem;
@@ -97,11 +98,18 @@ public sealed class VHGrimorioIntro : MonoBehaviour
         paperFit.aspectMode = AspectRatioFitter.AspectMode.FitInParent;
         paperFit.aspectRatio = (float)paper.width / paper.height;
 
-        var dialogueRect = NewRect("DialogoVanHelsing", frame, new Vector2(.14f,.105f), new Vector2(.86f,.255f));
+        var dialogueRect = NewRect("DialogoVanHelsing", frame, new Vector2(.14f,.17f), new Vector2(.86f,.28f));
         textGroup = dialogueRect.gameObject.AddComponent<CanvasGroup>();
         textGroup.alpha = 0; textGroup.blocksRaycasts = false;
         dialogueText = MakeText(dialogueRect, Dialogue, 43, true);
         dialogueText.maxVisibleCharacters = 0;
+
+        var photoRect = NewRect("InstruccionDeFoto", frame, new Vector2(.10f,.083f), new Vector2(.90f,.152f));
+        photoGroup = photoRect.gameObject.AddComponent<CanvasGroup>();
+        photoGroup.alpha = 0f;
+        photoGroup.blocksRaycasts = false;
+        var hint = MakeText(photoRect, PhotoHint, 33, false);
+        hint.fontStyle = FontStyles.Bold;
 
         var buttonRect = NewRect("ContinuarAlEscaneo", frame, new Vector2(.76f,.015f), new Vector2(.975f,.075f));
         buttonGroup = buttonRect.gameObject.AddComponent<CanvasGroup>();
@@ -111,7 +119,7 @@ public sealed class VHGrimorioIntro : MonoBehaviour
         continueButton = buttonRect.gameObject.AddComponent<Button>();
         continueButton.targetGraphic = buttonBg;
         var label = NewRect("Texto", buttonRect, Vector2.zero, Vector2.one);
-        MakeText(label, "CONTINUAR  >", 30, false);
+        MakeText(label, "IR AL ESCÁNER  >", 30, false);
         continueButton.onClick.AddListener(Continue);
         if (!EventSystem.current)
         {
@@ -138,9 +146,10 @@ public sealed class VHGrimorioIntro : MonoBehaviour
             yield return null;
         }
         textGroup.alpha = 1f; dialogueText.maxVisibleCharacters = int.MaxValue;
+        yield return Fade(photoGroup, 0f, 1f, .3f);
         yield return Fade(buttonGroup, 0f, 1f, .4f);
         buttonGroup.interactable = true; buttonGroup.blocksRaycasts = true;
-        // Se queda indefinidamente: permite escanear la hoja con el telefono antes de continuar.
+        // El papel permanece visible mientras el jugador toma la foto.
     }
 
     private void Continue()

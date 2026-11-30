@@ -275,7 +275,7 @@ namespace VHCinematics
                 continueButtonText.text = finalStep ? cutsceneId switch
                 {
                     VHCutsceneId.FinalEscape => "VOLVER AL MENÚ",
-                    VHCutsceneId.PapelMagicoEscape => "ESCANEAR >",
+                    VHCutsceneId.PapelMagicoEscape => "VER PERGAMINO >",
                     _ => "CONTINUAR >"
                 } : "CONTINUAR >";
             }
@@ -527,7 +527,6 @@ namespace VHCinematics
                 case VHCutsceneId.PapelMagicoEscape:
                     return new List<CutsceneStep>
                     {
-                        new CutsceneStep{ Title = "INTERLUDIO · LA TRAMPA", Speaker = "Van Helsing", Dialogue = "El pergamino que encontré en la torre tiene seis símbolos. Quizá me ayuden a salir de aquí.", Background = "Tower", RightAnim = "VH_Think", Music = "Music_Dracula", Ambience = "Ambience_Castle", Sfx = "SFX_MagicReveal", ShowPaper = true, PaperScale = 1f },
                         new CutsceneStep{ Title = "INTERLUDIO · LA TRAMPA", Speaker = "Drácula", Dialogue = "Van Helsing... has llegado demasiado lejos. Rompiste mi torre, pero ahora recorrerás mis salas desarmado... como una presa.", Background = "Ritual", LeftAnim = "DR_Talk", RightAnim = "VH_Shocked", Music = "Music_Dracula", Ambience = "Ambience_Castle", Hint = "Drácula cambia el tono narrativo hacia el escape." },
                         new CutsceneStep{ Title = "INTERLUDIO · LA TRAMPA", Speaker = "Narrador", Dialogue = "Un estallido de energía sacude la piedra. Tus armas son arrancadas de tus manos y el castillo se sella con un rugido de hierro.", Background = "Ritual", LeftAnim = "DR_Magic", RightAnim = "VH_Shocked", Sfx = "SFX_Curse", Hint = "" },
                         new CutsceneStep{ Title = "INTERLUDIO · LA TRAMPA", Speaker = "Van Helsing", Dialogue = "Mis armas... han desaparecido. Solo me quedan dos frascos de agua bendita. Tendré que encontrar otra salida.", Background = "Ritual", LeftAnim = "", RightAnim = "VH_Think", Sfx = "SFX_Weapons", Hint = "" },

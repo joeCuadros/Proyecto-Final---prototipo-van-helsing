@@ -35,11 +35,14 @@ public class UIManager : MonoBehaviour
     public GameObject restartButton;        // Boton "Reiniciar"
     public GameObject nextLevelButton;      // Boton "Siguiente Nivel"
     public GameObject menuButton;           // Boton "Salir al Menú"
+    private GameObject quitButton;
     private bool isProcessing = false;
 
     [Header("Estadísticas de partida")]
     public TextMeshProUGUI totalTimeText;
     public TextMeshProUGUI totalAttemptsText;
+    private VHGothicHUD gothic;
+    private bool usesStatCaptions;
 
     private void Awake()
     {
@@ -52,9 +55,14 @@ public class UIManager : MonoBehaviour
         if (modalPanel != null) modalPanel.SetActive(false);
 
         string scene = SceneManager.GetActiveScene().name;
-        int chapter = scene == "Nivel 2" ? 2 : scene == "Nivel 3" ? 3 : 0;
+        int chapter = scene == "Nivel 1" ? 1 : scene == "Nivel 2" ? 2 : scene == "Nivel 3" ? 3 : 0;
         if (chapter == 0 || !modalHUD) return;
         var combat = FindFirstObjectByType<PlayerCombat>();
+        StyleChapter(chapter);
+        if (combat)
+            RefreshWeaponsUI(combat.currentWeapon, combat.hasDagger, combat.woodenStakes,
+                combat.silverBullets, combat.holyWaterFlasks);
+        if (chapter == 1) return;
         if (!combat) return;
         if (armor1) armor1.gameObject.SetActive(chapter == 2);
         if (armor2) armor2.gameObject.SetActive(false);
@@ -64,6 +72,50 @@ public class UIManager : MonoBehaviour
         if (arrow.Length == 0) return;
         modalHUD.AddComponent<Nivel1HUD>().Initialize(Camera.main, combat, System.Array.Empty<Civilian>(),
             FindObjectsByType<AIBase>(FindObjectsSortMode.None), arrow[0], chapter);
+    }
+
+    private void StyleChapter(int chapter)
+    {
+        gothic = gameObject.AddComponent<VHGothicHUD>();
+        Transform hudRoot = modalHUD.transform;
+        usesStatCaptions = gothic.StyleStats(hudRoot, totalAttemptsText, totalTimeText);
+        if (modalPanel)
+        {
+            quitButton = new GameObject("Salir del juego", typeof(RectTransform), typeof(Image), typeof(Button));
+            quitButton.transform.SetParent(modalPanel.transform, false);
+            var quit = quitButton.GetComponent<Button>();
+            quit.targetGraphic = quitButton.GetComponent<Image>();
+            quit.onClick.AddListener(OnClickQuitGame);
+        }
+        VHGothicHUD.StyleModal(modalPanel, modalTitle,
+            (resumeButton, "Continuar"), (restartButton, "Reiniciar"), (nextLevelButton, "Siguiente nivel"),
+            (menuButton, "Volver al menú"), (quitButton, "Salir del juego"));
+        StyleWeapon(armor1, false);
+        StyleWeapon(armor2, true);
+        StyleWeapon(armor3, true);
+        StyleWeapon(armor4, true);
+
+        if (chapter == 1 && CivilRescueManager.Instance)
+        {
+            var rescue = CivilRescueManager.Instance;
+            VHGothicHUD.StyleObjectives(hudRoot, rescue.objectiveText, rescue.rescuedText, rescue.lostText, totalEnemiesText);
+        }
+        else if (chapter == 3)
+        {
+            var escape = FindFirstObjectByType<Level3HUD>();
+            if (escape) escape.StyleObjectives(hudRoot);
+        }
+        else
+        {
+            VHGothicHUD.StyleObjectives(hudRoot, totalEnemiesText);
+        }
+    }
+
+    private static void StyleWeapon(Transform slot, bool hasCount)
+    {
+        if (!slot) return;
+        VHGothicHUD.StyleWeapon(slot, slot.Find("Fondo")?.GetComponent<Image>(),
+            slot.Find("image")?.GetComponent<Image>(), slot.Find("Text (TMP)")?.GetComponent<TMP_Text>(), hasCount);
     }
 
     // Funciones generales del sistema de niveles
@@ -128,33 +180,31 @@ public class UIManager : MonoBehaviour
         if (modalPanel == null) return;
         if (modalHUD != null) modalHUD.SetActive(false);
         modalPanel.SetActive(true);
-        resumeButton.SetActive(false);
-        restartButton.SetActive(false);
-        nextLevelButton.SetActive(false);
-        menuButton.SetActive(type != ModalType.GameOver);
+        if (resumeButton) resumeButton.SetActive(type == ModalType.Pause);
+        if (restartButton) restartButton.SetActive(type != ModalType.Victory);
+        if (nextLevelButton) nextLevelButton.SetActive(type == ModalType.Victory);
+        if (menuButton) menuButton.SetActive(true);
+        if (quitButton) quitButton.SetActive(true);
+        if (gothic) VHGothicHUD.LayoutModal(resumeButton, restartButton, nextLevelButton, menuButton, quitButton);
 
         switch (type)
         {
             case ModalType.Pause:
                 modalTitle.text = "PAUSA";
-                modalTitle.color = Color.white;
+                modalTitle.color = gothic ? VHGothicHUD.Ivory : Color.white;
 
-                resumeButton.SetActive(true);
-                restartButton.SetActive(true); 
                 break;
 
             case ModalType.GameOver:
-                modalTitle.text = "VOLVIENDO A INTENTAR";
-                modalTitle.color = Color.red;
+                modalTitle.text = "DERROTA";
+                modalTitle.color = gothic ? new Color(1f, .48f, .51f) : Color.red;
 
-                restartButton.SetActive(true); // Solo reiniciar o salir
                 break;
 
             case ModalType.Victory:
                 modalTitle.text = "¡NIVEL COMPLETADO!";
-                modalTitle.color = Color.yellow;
+                modalTitle.color = gothic ? VHGothicHUD.Gold : Color.yellow;
 
-                nextLevelButton.SetActive(true); // Solo pasar al siguiente o salir
                 break;
         }
     }
@@ -167,52 +217,36 @@ public class UIManager : MonoBehaviour
             staminaBarFill.fillAmount = currentStamina / maxStamina;
         }
     }
+    private VHHealthFeedback healthFeedback;
+
     public void UpdateHealthUI(int currentHealth, int maxHealth, bool hasShield)
     {
-        if (heartsContainer == null)
-            return;
-
-        foreach (Transform child in heartsContainer)
-        {
-            Destroy(child.gameObject);
-        }
-
-        float startX = 0f;     // Pos X inicial
-        float startY = 0f;    // Pos Y inicial
-        float offsetX = 50f;    // Separación
-
-        for (int i = 0; i < maxHealth; i++)
-        {
-            GameObject newIcon = new GameObject("Heart_" + i);
-            newIcon.transform.SetParent(heartsContainer, false);
-            Image imgComponent = newIcon.AddComponent<Image>();
-            imgComponent.sprite = (i < currentHealth) ? heartFullSprite : heartBrokenSprite;
-
-            RectTransform rect = newIcon.GetComponent<RectTransform>();
-            rect.sizeDelta = new Vector2(100f, 100f);
-            rect.localScale = new Vector3(0.5f, 0.5f, 1f);
-            rect.anchoredPosition = new Vector2(startX + (offsetX * i), startY);
-        }
-
-        if (hasShield)
-        {
-            GameObject shieldIcon = new GameObject("Shield");
-            shieldIcon.transform.SetParent(heartsContainer, false);
-
-            Image imgComponent = shieldIcon.AddComponent<Image>();
-            imgComponent.sprite = shieldSprite;
-
-            RectTransform rect = shieldIcon.GetComponent<RectTransform>();
-            rect.sizeDelta = new Vector2(100f, 100f);
-            rect.localScale = new Vector3(0.5f, 0.5f, 1f);
-            rect.anchoredPosition = new Vector2(startX + (offsetX * maxHealth), startY);
-        }
+        if (!heartsContainer) return;
+        if (!healthFeedback) healthFeedback = gameObject.AddComponent<VHHealthFeedback>();
+        healthFeedback.Show(heartsContainer, heartFullSprite, heartBrokenSprite, shieldSprite,
+            currentHealth, maxHealth, hasShield);
     }
 
     public void UpdateGameStats(float levelTime, int attempts)
     {
         if (totalTimeText) totalTimeText.SetText(FormatLevelTime(levelTime));
-        if (totalAttemptsText) totalAttemptsText.SetText(attempts == 1 ? "1 intento" : $"{attempts} intentos");
+        if (totalAttemptsText)
+            totalAttemptsText.SetText(usesStatCaptions ? "{0}" : attempts == 1 ? "{0} intento" : "{0} intentos", attempts);
+    }
+
+    private Transform AmmoSlot(WeaponType type) => type == WeaponType.WoodenStake ? armor2 : armor3;
+
+    public Sprite AmmoIcon(WeaponType type)
+    {
+        Transform slot = AmmoSlot(type);
+        return slot ? slot.Find("image")?.GetComponent<Image>()?.sprite : null;
+    }
+
+    public void AnimateAmmoPickup(WeaponType type, int amount)
+    {
+        Transform slot = AmmoSlot(type);
+        if (gothic && slot)
+            gothic.AnimateAmmo(slot, slot.Find("Text (TMP)")?.GetComponent<TMP_Text>(), amount);
     }
     // Armas
     public void RefreshWeaponsUI(WeaponType activeWeapon, bool hasDagger, int stakes, int bullets, int holyWater)
@@ -230,6 +264,16 @@ public class UIManager : MonoBehaviour
         Image fondoDestacado = armorParent.Find("Fondo").GetComponent<Image>();
         Image iconoArma = armorParent.Find("image").GetComponent<Image>();
         TextMeshProUGUI textoMunicion = armorParent.Find("Text (TMP)").GetComponent<TextMeshProUGUI>();
+
+        if (gothic)
+        {
+            fondoDestacado.color = isSelected ? Color.white : VHGothicHUD.FrameNormal;
+            if (fondoDestacado.TryGetComponent<Outline>(out var border)) border.enabled = isSelected;
+            iconoArma.color = isAvailable ? Color.white : new Color(.62f, .48f, .53f);
+            textoMunicion.color = ammoCount == 0 ? new Color(1f, .62f, .64f) : VHGothicHUD.Ivory;
+            textoMunicion.text = ammoCount < 0 ? "" : ammoCount.ToString();
+            return;
+        }
 
         Color colorFondoActual = isSelected ? colorSeleccionado : colorNormal;
         fondoDestacado.color = colorFondoActual;
@@ -251,7 +295,7 @@ public class UIManager : MonoBehaviour
     // Enemigos 
     public void UpdateEnemyCounters(Dictionary<string, LevelManager.EnemyCountData> enemyData, int totalAlive)
     {
-        if (totalEnemiesText != null) totalEnemiesText.text = "Enemigos: " + totalAlive.ToString("D3");
+        if (totalEnemiesText != null) totalEnemiesText.SetText("Enemigos  <color=#FFD18A>{0}</color>", totalAlive);
         Debug.Log($"Total de enemigos vivos en la arena: {totalAlive}");
 
         foreach (var entry in enemyData)
@@ -291,5 +335,16 @@ public class UIManager : MonoBehaviour
         isProcessing = true;
 
         if (SystemManager.Instance != null) SystemManager.Instance.InitScene();
+    }
+
+    private void OnClickQuitGame()
+    {
+        if (isProcessing) return;
+        isProcessing = true;
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#else
+        Application.Quit();
+#endif
     }
 }

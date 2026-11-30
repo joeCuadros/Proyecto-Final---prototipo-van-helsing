@@ -38,7 +38,10 @@ public class CastleLever : MonoBehaviour
         activationLight.sortingOrder = 35;
         activationLight.color = new Color(.13f, .89f, 1f);
         if (AudioManager.Instance)
-            AudioManager.Instance.PlaySFX(Resources.Load<AudioClip>("Cinematics/Audio/SFX_Twinkle"), .52f);
+        {
+            AudioManager.Instance.PlaySFX(Resources.Load<AudioClip>("Cinematics/Audio/SFX_LeverMove"), .8f);
+            AudioManager.Instance.PlaySFX(Resources.Load<AudioClip>("Cinematics/Audio/SFX_Twinkle"), .40f);
+        }
 
         Debug.Log(name + ": ACTIVADA");
 

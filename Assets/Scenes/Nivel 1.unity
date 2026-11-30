@@ -4545,6 +4545,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Vampiro (5)
       objectReference: {fileID: 0}
+    - target: {fileID: 3184899078573407215, guid: 96da7003982d0264283d6866cb6452f4, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5382353031566227110, guid: 96da7003982d0264283d6866cb6452f4, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -4580,10 +4584,6 @@ PrefabInstance:
     - target: {fileID: 8877756712798489492, guid: 96da7003982d0264283d6866cb6452f4, type: 3}
       propertyPath: m_SortingOrder
       value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 3184899078573407215, guid: 96da7003982d0264283d6866cb6452f4, type: 3}
-      propertyPath: m_IsActive
-      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -36232,6 +36232,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Hombre lobo  (7)
       objectReference: {fileID: 0}
+    - target: {fileID: 5456783669391971648, guid: 5e4c498f0f0683647a3f4852cb0457b1, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6975250153642395857, guid: 5e4c498f0f0683647a3f4852cb0457b1, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -36286,10 +36290,6 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7711282815421739377, guid: 5e4c498f0f0683647a3f4852cb0457b1, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5456783669391971648, guid: 5e4c498f0f0683647a3f4852cb0457b1, type: 3}
-      propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
@@ -58210,6 +58210,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Hombre lobo  (6)
       objectReference: {fileID: 0}
+    - target: {fileID: 5456783669391971648, guid: 5e4c498f0f0683647a3f4852cb0457b1, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6975250153642395857, guid: 5e4c498f0f0683647a3f4852cb0457b1, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -58264,10 +58268,6 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7711282815421739377, guid: 5e4c498f0f0683647a3f4852cb0457b1, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5456783669391971648, guid: 5e4c498f0f0683647a3f4852cb0457b1, type: 3}
-      propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
@@ -62046,6 +62046,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2147008101
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2035799361}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 87de4b25a55853719f870d91aec26a0a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Nivel1Rescate
+  vampireAttack: {fileID: 8300000, guid: 40c00872e82cf8446afa878ddb2f2120, type: 3}
+  monsterDeath: {fileID: 8300000, guid: 39cf0e9df2369a14caad8656d048bc6f, type: 3}
 --- !u!1001 &6896168302363703902
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -62155,20 +62169,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 96da7003982d0264283d6866cb6452f4, type: 3}
---- !u!114 &2147008101
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2035799361}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 87de4b25a55853719f870d91aec26a0a, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::Nivel1Rescate
-  vampireAttack: {fileID: 8300000, guid: 40c00872e82cf8446afa878ddb2f2120, type: 3}
-  monsterDeath: {fileID: 8300000, guid: 39cf0e9df2369a14caad8656d048bc6f, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

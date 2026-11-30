@@ -332,7 +332,10 @@ public abstract class AIBase : EntityBase
             return;
         }
 
-        target.TakeDamage(attackDamage);
+        if (this is EnemyVampire && target is Civilian bitten)
+            bitten.TakeVampireBite(attackDamage);
+        else
+            target.TakeDamage(attackDamage);
         if (AudioManager.Instance != null)
             AudioManager.Instance.PlaySFX(attackClip, VHTowerInvestigationGrid.IsTower(this) ? .42f : 1f);
     }

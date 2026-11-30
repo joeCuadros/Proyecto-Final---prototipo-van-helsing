@@ -26,6 +26,11 @@ public class EnemyWerewolf : AIBase
     {
         enemyType = "Werewolf";
         base.Start();
+        if (VHTowerInvestigationGrid.IsTower(this))
+        {
+            var fall = Resources.Load<AudioClip>("Cinematics/Audio/SFX_WerewolfFall");
+            if (fall) deathClip = fall;
+        }
         animator = GetComponent<Animator>();
         spriteRenderer = GetComponent<SpriteRenderer>();
     }

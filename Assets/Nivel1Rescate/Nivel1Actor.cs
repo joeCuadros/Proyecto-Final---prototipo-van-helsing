@@ -12,6 +12,7 @@ public sealed class Nivel1Actor : MonoBehaviour
     private SpriteRenderer body;
     private Rigidbody2D physicsBody;
     private AudioClip hurtVoice;
+    public AudioClip HelpVoice { get; private set; }
     private Vector2 facing = Vector2.down;
     private string folder, strip;
     private Sprite[] frames;
@@ -52,6 +53,7 @@ public sealed class Nivel1Actor : MonoBehaviour
         {
             member = GetComponent<CivilRescueMember>();
             hurtVoice = civil.hurtClip;
+            HelpVoice = civil.helpClip ? civil.helpClip : hurtVoice;
             civil.hurtClip = null;
             civil.helpClip = null;
             var bar = transform.Find("HealthCanvas/FearBarBackground") as RectTransform;

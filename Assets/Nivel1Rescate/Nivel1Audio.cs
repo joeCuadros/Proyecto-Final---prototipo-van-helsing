@@ -10,8 +10,11 @@ public sealed class Nivel1Audio : MonoBehaviour
     private readonly Dictionary<string, AudioClip> extras = new();
     private AudioSource music, steps, voice;
     private Civilian speaker;
+    private (Civilian Civil, AudioClip Clip)[] callers = System.Array.Empty<(Civilian, AudioClip)>();
     private Transform player;
     private float nextCry;
+    private int nextCaller;
+    private const float HelpRadius = 12f;
 
     private void Awake()
     {
@@ -35,13 +38,23 @@ public sealed class Nivel1Audio : MonoBehaviour
 
     private void Start()
     {
-        player = FindFirstObjectByType<PlayerCombat>()?.transform;
         if (AudioManager.Instance != null)
         {
             AudioManager.Instance.StopBGM();
             AudioManager.Instance.StopLoopSFX();
         }
         PlayMusic(Resources.Load<AudioClip>("Cinematics/Audio/Music_Dracula"));
+    }
+
+    public void SetCivilians(Civilian[] civilians, Transform listener)
+    {
+        player = listener;
+        callers = new (Civilian, AudioClip)[civilians.Length];
+        for (int i = 0; i < civilians.Length; i++)
+        {
+            var visual = civilians[i].GetComponent<Nivel1Actor>();
+            callers[i] = (civilians[i], visual ? visual.HelpVoice : null);
+        }
     }
 
     public void PlayMusic(AudioClip clip) => Loop(music, clip, Gain(clip));
@@ -78,24 +91,47 @@ public sealed class Nivel1Audio : MonoBehaviour
         }
     }
 
-    private bool WithPlayer(Civilian civil) =>
-        player && ((Vector2)(civil.transform.position - player.position)).sqrMagnitude <= 2.5f * 2.5f;
+    private static bool NeedsHelp(Civilian civil) =>
+        civil && civil.isActiveAndEnabled && civil.CurrentHealth > 0 && !civil.isUnconscious &&
+        !civil.HasMetVanHelsing && !civil.HasReceivedHelp && civil.EscapeMode != Civilian.CivilEscapeMode.Rescued;
 
     private void LateUpdate()
     {
-        if (speaker && (speaker.HasReceivedHelp || WithPlayer(speaker) || !speaker.isActiveAndEnabled))
-            Quiet(speaker);
+        if (Time.timeScale <= 0f || !NeedsHelp(speaker))
+        {
+            if (voice.isPlaying) voice.Stop();
+            speaker = null;
+        }
+        if (Time.timeScale <= 0f || !player || voice.isPlaying || Time.time < nextCry) return;
+
+        for (int i = 0; i < callers.Length; i++)
+        {
+            int index = (nextCaller + i) % callers.Length;
+            var caller = callers[index];
+            if (!TryCry(caller.Civil, caller.Clip)) continue;
+            nextCaller = (index + 1) % callers.Length;
+            return;
+        }
+        nextCry = Time.time + .25f;
     }
 
-    public void Cry(Civilian civil, AudioClip clip)
+    public void Cry(Civilian civil, AudioClip clip) => TryCry(civil, clip);
+
+    private bool TryCry(Civilian civil, AudioClip clip)
     {
-        if (!clip || civil.HasReceivedHelp || civil.isUnconscious || WithPlayer(civil) ||
-            Time.time < nextCry || voice.isPlaying) return;
+        if (!clip || !player || !NeedsHelp(civil) || Time.timeScale <= 0f ||
+            Time.time < nextCry || voice.isPlaying) return false;
+        Vector2 offset = civil.transform.position - player.position;
+        float distance = offset.magnitude;
+        if (distance > HelpRadius) return false;
+
         speaker = civil;
         voice.clip = clip;
-        voice.volume = Gain(clip);
+        voice.panStereo = Mathf.Clamp(offset.x / HelpRadius, -.65f, .65f);
+        voice.volume = Gain(clip) * Mathf.Lerp(1f, .48f, distance / HelpRadius);
         voice.Play();
         nextCry = Time.time + 3.5f;
+        return true;
     }
 
     public void Quiet(Civilian civil)
@@ -139,6 +175,7 @@ public sealed class Nivel1Audio : MonoBehaviour
             "LoboImpacto" => 0.32734f,
             "Refugio" => 0.20654f,
             "VampiroImpacto" => 0.38459f,
+            "SFX_Twinkle" => 0.60f,
             _ => .10f
         };
     }

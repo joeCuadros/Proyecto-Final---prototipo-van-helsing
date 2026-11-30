@@ -31,7 +31,6 @@ public sealed class Level2EscapeObjective : MonoBehaviour
         paper.gameObject.SetActive(true);
         if (objectiveLabel)
         {
-            objectiveLabel.fontSize = 23f;
             objectiveLabel.text = "Haz clic en el pergamino";
         }
     }

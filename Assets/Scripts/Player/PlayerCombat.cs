@@ -319,6 +319,19 @@ public class PlayerCombat : MonoBehaviour
             AudioManager.Instance.PlaySFX(audioWater);
         }
     }
+    public void AddAmmo(WeaponType type, int amount)
+    {
+        if (amount <= 0) return;
+        switch (type)
+        {
+            case WeaponType.WoodenStake: woodenStakes += amount; break;
+            case WeaponType.SilverBullet: silverBullets += amount; break;
+            default: return;
+        }
+        UpdateWeaponsUI();
+        if (UIManager.Instance) UIManager.Instance.AnimateAmmoPickup(type, amount);
+    }
+
     private void UpdateWeaponsUI()
     {
         if (UIManager.Instance != null)

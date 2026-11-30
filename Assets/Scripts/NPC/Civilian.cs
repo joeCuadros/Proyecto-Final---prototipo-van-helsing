@@ -34,6 +34,7 @@ public class Civilian : AIBase
     [SerializeField] private CivilEscapeMode escapeMode = CivilEscapeMode.Unassisted;
     public CivilEscapeMode EscapeMode => escapeMode;
     public bool HasReceivedHelp => hasReceivedHelp;
+    public bool HasMetVanHelsing { get; private set; }
     private bool hasReceivedHelp;
 
     [Header("Van Helsing / seguimiento")]
@@ -70,6 +71,7 @@ public class Civilian : AIBase
     [Header("Condicion del Civil")]
     public bool isInjured = false; // Esta herido
     [Range(0, 100)] public int conversionProbability = 10; // Probabilidad
+    private Nivel1Rescate conversionScene;
 
     private float baseMaxSpeed;
     private FearState lastFearState = FearState.None;
@@ -158,7 +160,9 @@ public class Civilian : AIBase
         DetectTarget();
 
         // La proximidad de Van Helsing detiene el aumento, no lo reduce.
-        float rate = IsNearVanHelsing() ? 0f : CalculateEnemyFearRate();
+        bool nearVanHelsing = IsNearVanHelsing();
+        if (nearVanHelsing) HasMetVanHelsing = true;
+        float rate = nearVanHelsing ? 0f : CalculateEnemyFearRate();
         fearLevel = Mathf.Clamp(fearLevel + rate * Time.fixedDeltaTime, 0f, 100f);
 
         if (fearLevel >= 100f)
@@ -494,6 +498,27 @@ public class Civilian : AIBase
             Debug.Log("El civil se ha desmayado.");
         }
 
+    }
+
+    public void SetConversionScene(Nivel1Rescate scene) => conversionScene = scene;
+
+    public void TakeVampireBite(int damage)
+    {
+        if (!conversionScene || !isActiveAndEnabled || IsSaltProtected || CurrentHealth <= 0 ||
+            damage < CurrentHealth || Random.Range(0, 100) >= conversionProbability ||
+            !conversionScene.TryConvert(this))
+        {
+            TakeDamage(damage);
+            return;
+        }
+
+        currentHealth = 0;
+        currentState = EnemyState.Die;
+        StopMoving();
+        if (rb) rb.simulated = false;
+        foreach (var collider in GetComponentsInChildren<Collider2D>())
+            collider.enabled = false;
+        NotifyHealth();
     }
 
     public override void TakeDamage(int damage)

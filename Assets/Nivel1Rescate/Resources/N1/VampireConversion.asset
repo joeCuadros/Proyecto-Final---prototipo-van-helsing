@@ -1,0 +1,16 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e42ce375a1c46f0a5e94fa62f230903, type: 3}
+  m_Name: VampireConversion
+  m_EditorClassIdentifier: Assembly-CSharp::VHVampireConversionSettings
+  vampire: {fileID: 2897974329356846022, guid: 96da7003982d0264283d6866cb6452f4, type: 3}
+  sound: {fileID: 8300000, guid: 441368428155abd43880b830a6b711ab, type: 3}

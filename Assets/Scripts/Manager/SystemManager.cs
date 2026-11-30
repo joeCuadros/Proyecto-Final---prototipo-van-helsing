@@ -26,7 +26,7 @@ public class SystemManager : MonoBehaviour
         "CUT_01_EntreRescateYTorre",
         "CUT_02_PapelMagicoEscape"
     };
-    private Coroutine deathRetry;
+    private Coroutine defeatReveal;
     public int currentSceneKey { get; private set; } = 0;
     [System.Serializable]
     private class LevelStats
@@ -106,10 +106,10 @@ public class SystemManager : MonoBehaviour
                 Debug.LogError("[VH Story] Scene not enabled: " + destination);
                 return;
             }
-            if (deathRetry != null)
+            if (defeatReveal != null)
             {
-                StopCoroutine(deathRetry);
-                deathRetry = null;
+                StopCoroutine(defeatReveal);
+                defeatReveal = null;
             }
             if (reset)
             {
@@ -176,11 +176,11 @@ public class SystemManager : MonoBehaviour
         }
     }
 
-    private IEnumerator RetryAfterDeath()
+    private IEnumerator ShowDefeatAfterHeartDrain()
     {
-        yield return new WaitForSecondsRealtime(1.3f);
-        deathRetry = null;
-        RestartScene();
+        yield return new WaitForSecondsRealtime(VHHealthFeedback.DrainDuration);
+        defeatReveal = null;
+        if (UIManager.Instance) UIManager.Instance.RenderGameOver();
     }
 
     public void InitScene()
@@ -227,7 +227,9 @@ public class SystemManager : MonoBehaviour
         isGameEnded = true;
         Time.timeScale = 0f;
         playerInput.SwitchCurrentActionMap("System");
-        if (UIManager.Instance != null) UIManager.Instance.RenderGameOver();
+        bool showLastHeart = playerStats && playerStats.CurrentHealth == 0 &&
+            UIManager.Instance && UIManager.Instance.heartsContainer;
+        if (!showLastHeart && UIManager.Instance) UIManager.Instance.RenderGameOver();
 
         if (AudioManager.Instance != null)
         {
@@ -237,7 +239,7 @@ public class SystemManager : MonoBehaviour
         }
 
         StoreAttemptStats();
-        deathRetry = StartCoroutine(RetryAfterDeath());
+        if (showLastHeart) defeatReveal = StartCoroutine(ShowDefeatAfterHeartDrain());
     }
 
     public void Victory()

@@ -48,6 +48,8 @@ public class CastleLeverManager : MonoBehaviour
 
     public bool IsGateOpen => gateOpen;
 
+    public Transform OpenExit => gateOpen && exitGate ? exitGate.transform : null;
+
     private void Start()
     {
         remainingSeconds = countdownSeconds;

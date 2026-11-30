@@ -14,6 +14,7 @@ public sealed class Nivel1HUD : MonoBehaviour
     private PlayerInteract interaction;
     private CastleLever[] levers;
     private Level2EscapeObjective towerObjective;
+    private CastleLeverManager escapeObjective;
     private int chapter = 1;
     private Civilian[] civilians;
     private AIBase[] actors;
@@ -25,8 +26,7 @@ public sealed class Nivel1HUD : MonoBehaviour
     private readonly InputAction[] actions = new InputAction[5];
     private Nivel1SprintButton sprintButton;
     private InputAction pointerAttack;
-    private static readonly Color panelColor = new(.09f, .075f, .10f, .92f);
-    private static readonly Color pressedColor = new(.025f, .02f, .035f, 1f);
+    private static readonly Color pressedColor = new(.68f, .56f, .55f, 1f);
     private Image attackIcon;
     private TextMeshProUGUI attackLabel;
     private Sprite[] weaponIcons;
@@ -41,14 +41,30 @@ public sealed class Nivel1HUD : MonoBehaviour
         chapter = level;
         interaction = combat.GetComponent<PlayerInteract>();
         if (chapter == 2) towerObjective = FindFirstObjectByType<Level2EscapeObjective>();
-        if (chapter == 3) levers = FindObjectsByType<CastleLever>(FindObjectsSortMode.None);
+        if (chapter == 3)
+        {
+            levers = FindObjectsByType<CastleLever>(FindObjectsSortMode.None);
+            escapeObjective = FindFirstObjectByType<CastleLeverManager>();
+        }
         carry = combat.GetComponent<PlayerCarryCivilian>();
         civilians = targets;
         hud = (RectTransform)transform;
         actors = sceneActors;
         civilVisuals = System.Array.ConvertAll(targets, c => c.GetComponent<Nivel1Actor>());
-        arrow = Picture(chapter == 2 ? "Objetivo de la torre" : "Civil prioritario", hud, arrowSprite);
-        arrow.rectTransform.sizeDelta = new Vector2(34, 34);
+        string arrowName = chapter switch
+        {
+            2 => "Objetivo de la torre",
+            3 => "Salida del castillo",
+            _ => "Civil prioritario"
+        };
+        arrow = Picture(arrowName, hud, arrowSprite);
+        arrow.rectTransform.sizeDelta = Vector2.one * (chapter == 3 ? 42f : 34f);
+        if (chapter == 3)
+        {
+            var outline = arrow.gameObject.AddComponent<Outline>();
+            outline.effectColor = new Color(.02f, .10f, .035f, .9f);
+            outline.effectDistance = new Vector2(2f, -2f);
+        }
         arrow.enabled = false;
         var input = combat.GetComponent<PlayerInput>().actions;
         actions[0] = input.FindAction("Player/Attack", true);
@@ -78,7 +94,7 @@ public sealed class Nivel1HUD : MonoBehaviour
     private TextMeshProUGUI Card(int index, string art, string key, string action, out Image icon, int column = -1)
     {
         var panel = Picture(key, hud, null);
-        panel.color = panelColor;
+        VHGothicHUD.ApplyFrame(panel);
         var border = panel.gameObject.AddComponent<Outline>();
         border.effectColor = new Color(.36f, 1f, .87f, 1f);
         border.effectDistance = new Vector2(2, -2);
@@ -104,9 +120,9 @@ public sealed class Nivel1HUD : MonoBehaviour
         icon = Picture(art, rect, artSprite);
         icon.preserveAspect = true;
         Place(icon.rectTransform, 8, 8, 56, 56);
-        var keyText = Label(rect, key, 18, new Color(1,.79f,.48f), 37);
+        var keyText = Label(rect, key, 19, VHGothicHUD.Gold, 37);
         keyText.fontStyle = FontStyles.Bold;
-        return Label(rect, action, 17, Color.white, 10);
+        return Label(rect, action, 18, VHGothicHUD.Ivory, 10);
     }
 
     private static Image Picture(string name, Transform parent, Sprite sprite)
@@ -171,10 +187,13 @@ public sealed class Nivel1HUD : MonoBehaviour
             float pulse = i == 1 && leverNearby ? .5f + .5f * Mathf.Sin(Time.unscaledTime * 8f) : 0f;
             border.enabled = pressed || pulse > 0f;
             border.effectColor = new Color(.36f, 1f, .87f, pressed ? 1f : .24f + pulse * .68f);
-            panels[i].color = pressed ? pressedColor : Color.Lerp(panelColor, new Color(.10f, .29f, .29f, .98f), pulse * .8f);
+            panels[i].color = pressed ? pressedColor :
+                Color.Lerp(VHGothicHUD.FrameNormal, new Color(.75f, 1f, .88f), pulse * .78f);
         }
         if (chapter == 1) UpdateArrow();
         if (chapter == 2) UpdateTowerArrow();
+        if (chapter == 3)
+            PointArrow(escapeObjective ? escapeObjective.OpenExit : null, new Color(.38f, 1f, .48f));
     }
 
     private void UpdateArrow()
