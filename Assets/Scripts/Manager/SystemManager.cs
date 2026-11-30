@@ -75,6 +75,7 @@ public class SystemManager : MonoBehaviour
 
     public void RegisterPlayer(PlayerInput nuevoPlayerInput)
     {
+        Debug.Log("[DEBUG] registrar nuevo player");
         playerInput = nuevoPlayerInput;
         isGameEnded = false;
     }
@@ -118,6 +119,7 @@ public class SystemManager : MonoBehaviour
     // eventos externos 
     void OnPause(InputValue value)
     {
+        Debug.Log("[DEBUG] intentar pausar");
         if (value.isPressed)
         {
             TogglePause();
