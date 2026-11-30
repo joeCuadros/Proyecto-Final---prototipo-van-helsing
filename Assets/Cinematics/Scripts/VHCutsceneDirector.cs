@@ -1,0 +1,486 @@
+
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using TMPro;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+
+namespace VHCinematics
+{
+    public enum VHCutsceneId
+    {
+        IntroRescate,
+        EntreRescateYTorre,
+        PapelMagicoEscape,
+        FinalEscape
+    }
+
+    public class VHCutsceneDirector : MonoBehaviour
+    {
+        [Header("Scene Flow")]
+        public VHCutsceneId cutsceneId;
+        public string continueSceneName = "MainMenu";
+        public string skipSceneName = "MainMenu";
+
+        [Header("UI Refs")]
+        public Image backgroundImage;
+        public Image paperOverlayImage;
+        public CanvasGroup paperOverlayGroup;
+        public CanvasGroup leftCharacterGroup;
+        public CanvasGroup rightCharacterGroup;
+        public RectTransform leftCharacterRoot;
+        public RectTransform rightCharacterRoot;
+        public VHAnimatedSpritePlayer leftCharacterAnim;
+        public VHAnimatedSpritePlayer rightCharacterAnim;
+        public TMP_Text titleText;
+        public TMP_Text speakerText;
+        public VHTypewriterText dialogueText;
+        public Button continueButton;
+        public Button skipButton;
+        public TMP_Text continueButtonText;
+        public AudioSource musicSource;
+        public AudioSource ambienceSource;
+        public AudioSource sfxSource;
+        public AudioSource uiSource;
+        public CanvasGroup fadeOverlay;
+        public TMP_Text hintText;
+
+        private List<CutsceneStep> _steps;
+        private int _index;
+        private Dictionary<string, Sprite> _spriteCache = new Dictionary<string, Sprite>();
+        private Dictionary<string, AudioClip> _audioCache = new Dictionary<string, AudioClip>();
+        private bool _busy;
+        private Image _leftShadow, _rightShadow;
+        private Texture2D _shadowTexture;
+        private Sprite _shadowSprite;
+        private const float NativeFps = 6.858f;
+
+        private void ConfigureStaging()
+        {
+            // The normalized V2 sheets have their feet at approximately y=735/768.
+            // Anchor that baseline to the ground, not the middle of the screen.
+            PlaceActor(leftCharacterRoot, 0.32f);
+            PlaceActor(rightCharacterRoot, 0.68f);
+            _shadowTexture = new Texture2D(128, 64, TextureFormat.RGBA32, false);
+            _shadowTexture.name = "VH_ContactShadow";
+            _shadowTexture.wrapMode = TextureWrapMode.Clamp;
+            _shadowTexture.filterMode = FilterMode.Bilinear;
+            var pixels = new Color[128 * 64];
+            for (int y = 0; y < 64; y++)
+            for (int x = 0; x < 128; x++)
+            {
+                float dx = (x - 63.5f) / 63.5f;
+                float dy = (y - 31.5f) / 31.5f;
+                float r = Mathf.Sqrt(dx * dx + dy * dy);
+                float a = Mathf.Pow(Mathf.Clamp01(1f - r), 1.5f);
+                pixels[y * 128 + x] = new Color(0.025f, 0.018f, 0.024f, a);
+            }
+            _shadowTexture.SetPixels(pixels);
+            _shadowTexture.Apply();
+            _shadowSprite = Sprite.Create(_shadowTexture, new Rect(0, 0, 128, 64), new Vector2(0.5f, 0.5f));
+            _leftShadow = CreateContactShadow(leftCharacterRoot);
+            _rightShadow = CreateContactShadow(rightCharacterRoot);
+
+            // Keep the existing gothic skins, but free up ground space above the dialogue.
+            if (speakerText != null && speakerText.transform.parent is RectTransform panel)
+            {
+                panel.sizeDelta = new Vector2(1740f, 168f);
+                panel.anchoredPosition = new Vector2(0f, 82f);
+            }
+            if (dialogueText != null)
+            {
+                var text = dialogueText.GetComponent<TMP_Text>();
+                if (text != null)
+                {
+                    text.fontSize = 32f;
+                    text.rectTransform.offsetMin = new Vector2(55f, 14f);
+                    text.rectTransform.offsetMax = new Vector2(-55f, -53f);
+                }
+            }
+            if (speakerText != null) speakerText.fontSize = 30f;
+            if (continueButton != null) SetButtonBottom(continueButton);
+            if (skipButton != null) SetButtonBottom(skipButton);
+        }
+
+        private static void SetButtonBottom(Button button)
+        {
+            var rt = button.transform as RectTransform;
+            if (rt == null) return;
+            rt.anchorMin = new Vector2(rt.anchorMin.x, 0.035f);
+            rt.anchorMax = new Vector2(rt.anchorMax.x, 0.035f);
+        }
+
+        private static void PlaceActor(RectTransform root, float x)
+        {
+            if (root == null) return;
+            root.anchorMin = root.anchorMax = new Vector2(x, 0.242f);
+            root.pivot = new Vector2(0.5f, 33f / 768f);
+            root.sizeDelta = new Vector2(740f, 740f);
+            root.anchoredPosition = Vector2.zero;
+        }
+
+        private Image CreateContactShadow(RectTransform actor)
+        {
+            if (actor == null) return null;
+            var go = new GameObject(actor.name + "_ContactShadow", typeof(RectTransform), typeof(Image));
+            go.transform.SetParent(actor.parent, false);
+            go.transform.SetSiblingIndex(actor.GetSiblingIndex());
+            var image = go.GetComponent<Image>();
+            image.sprite = _shadowSprite;
+            image.raycastTarget = false;
+            var rt = image.rectTransform;
+            rt.anchorMin = rt.anchorMax = actor.anchorMin;
+            rt.sizeDelta = new Vector2(190f, 42f);
+            rt.anchoredPosition = new Vector2(0f, 1f);
+            image.color = new Color(1f, 1f, 1f, 0f);
+            return image;
+        }
+
+        private void LateUpdate()
+        {
+            UpdateShadow(_leftShadow, leftCharacterGroup);
+            UpdateShadow(_rightShadow, rightCharacterGroup);
+        }
+
+        private static void UpdateShadow(Image image, CanvasGroup group)
+        {
+            if (image == null || group == null) return;
+            image.color = new Color(1f, 1f, 1f, group.alpha * 0.8f);
+        }
+
+        private void OnDestroy()
+        {
+            if (_shadowSprite != null) Destroy(_shadowSprite);
+            if (_shadowTexture != null) Destroy(_shadowTexture);
+        }
+
+        [Serializable]
+        private class CutsceneStep
+        {
+            public string Title;
+            public string Speaker;
+            public string Dialogue;
+            public string Background;
+            public string LeftAnim;
+            public string RightAnim;
+            public bool ShowPaper;
+            public string Music;
+            public string Ambience;
+            public string Sfx;
+            public string Hint;
+            public float PaperScale = 1f;
+        }
+
+        private void Start()
+        {
+            ConfigureStaging();
+            if (continueButton != null) continueButton.onClick.AddListener(OnContinuePressed);
+            if (skipButton != null) skipButton.onClick.AddListener(OnSkipPressed);
+            _steps = BuildSteps(cutsceneId);
+            if (paperOverlayGroup != null) paperOverlayGroup.alpha = 0f;
+            if (fadeOverlay != null) fadeOverlay.alpha = 1f;
+            StartCoroutine(BeginSequence());
+        }
+
+        private IEnumerator BeginSequence()
+        {
+            _busy = true;
+            yield return ShowStep(0, true);
+            _busy = true;
+            yield return FadeCanvas(fadeOverlay, 1f, 0f, 0.6f);
+            _busy = false;
+        }
+
+        private void OnContinuePressed()
+        {
+            if (uiSource != null) uiSource.PlayOneShot(LoadAudio("Audio/SFX_Click"), 0.9f);
+            if (_busy) return;
+            if (dialogueText != null && dialogueText.IsPlaying)
+            {
+                dialogueText.CompleteNow();
+                return;
+            }
+            int next = _index + 1;
+            if (next >= _steps.Count)
+            {
+                StartCoroutine(LoadSceneRoutine(continueSceneName));
+            }
+            else
+            {
+                StartCoroutine(ShowStep(next, false));
+            }
+        }
+
+        private void OnSkipPressed()
+        {
+            if (_busy) return;
+            if (uiSource != null) uiSource.PlayOneShot(LoadAudio("Audio/SFX_Click"), 0.8f);
+            StartCoroutine(LoadSceneRoutine(string.IsNullOrEmpty(skipSceneName) ? continueSceneName : skipSceneName));
+        }
+
+        private IEnumerator LoadSceneRoutine(string sceneName)
+        {
+            if (string.IsNullOrEmpty(sceneName)) yield break;
+            _busy = true;
+            yield return FadeCanvas(fadeOverlay, 0f, 1f, 0.35f);
+            Time.timeScale = 1f;
+            if (Application.CanStreamedLevelBeLoaded(sceneName)) { SceneManager.LoadScene(sceneName); yield break; }
+#if UNITY_EDITOR
+            string path = sceneName == "Nivel3_GrimorioAR" ? "Assets/AR/Scenes/Nivel3_GrimorioAR.unity" : "Assets/Scenes/" + sceneName + ".unity";
+            if (UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEditor.SceneAsset>(path) != null)
+            {
+                UnityEditor.SceneManagement.EditorSceneManager.LoadSceneInPlayMode(path, new LoadSceneParameters(LoadSceneMode.Single));
+                yield break;
+            }
+#endif
+            Debug.LogError("[VH Cinematics] Scene not enabled: " + sceneName);
+            yield return FadeCanvas(fadeOverlay, 1f, 0f, 0.3f);
+            _busy = false;
+        }
+
+        private IEnumerator ShowStep(int stepIndex, bool instantBackground)
+        {
+            _busy = true;
+            _index = Mathf.Clamp(stepIndex, 0, _steps.Count - 1);
+            CutsceneStep step = _steps[_index];
+
+            if (titleText != null) titleText.text = step.Title;
+            if (speakerText != null) speakerText.text = step.Speaker;
+            if (hintText != null) hintText.text = step.Hint;
+            if (continueButtonText != null)
+            {
+                continueButtonText.text = (_index >= _steps.Count - 1) ? (cutsceneId == VHCutsceneId.FinalEscape ? "VOLVER AL MENÚ" : "CONTINUAR >") : "CONTINUAR >";
+            }
+
+            Sprite bg = LoadSprite("Backgrounds/" + step.Background);
+            if (bg != null && backgroundImage != null)
+            {
+                if (instantBackground) backgroundImage.sprite = bg;
+                else yield return CrossfadeImage(backgroundImage, bg, 0.35f);
+            }
+
+            ApplyAnimation(leftCharacterAnim, leftCharacterGroup, leftCharacterRoot, step.LeftAnim, true);
+            ApplyAnimation(rightCharacterAnim, rightCharacterGroup, rightCharacterRoot, step.RightAnim, false);
+
+            if (!string.IsNullOrEmpty(step.Music) && musicSource != null)
+            {
+                yield return SwapLoopClip(musicSource, LoadAudio("Audio/" + step.Music), 0.45f, 0.28f);
+            }
+            if (!string.IsNullOrEmpty(step.Ambience) && ambienceSource != null)
+            {
+                yield return SwapLoopClip(ambienceSource, LoadAudio("Audio/" + step.Ambience), 0.45f, 0.20f);
+            }
+            if (!string.IsNullOrEmpty(step.Sfx) && sfxSource != null)
+            {
+                AudioClip clip = LoadAudio("Audio/" + step.Sfx);
+                if (clip != null) sfxSource.PlayOneShot(clip, 0.95f);
+            }
+
+            if (paperOverlayGroup != null && paperOverlayImage != null)
+            {
+                if (step.ShowPaper)
+                {
+                    if (paperOverlayImage.sprite == null) paperOverlayImage.sprite = LoadSprite("Overlays/MagicPaper");
+                    paperOverlayImage.rectTransform.localScale = Vector3.one * 0.92f;
+                    yield return FadeAndScale(paperOverlayGroup, paperOverlayImage.rectTransform, 0f, 1f, 0.92f, step.PaperScale <= 0f ? 1f : step.PaperScale, 0.55f);
+                }
+                else
+                {
+                    yield return FadeCanvas(paperOverlayGroup, paperOverlayGroup.alpha, 0f, 0.25f);
+                }
+            }
+
+            if (dialogueText != null) dialogueText.Play(step.Dialogue);
+            _busy = false;
+        }
+
+        private void ApplyAnimation(VHAnimatedSpritePlayer player, CanvasGroup group, RectTransform root, string animName, bool left)
+        {
+            if (player == null || group == null || root == null) return;
+            if (string.IsNullOrEmpty(animName))
+            {
+                StartCoroutine(FadeCanvas(group, group.alpha, 0f, 0.2f));
+                return;
+            }
+
+            string path = ResolveAnimationPath(animName);
+            player.loop = !(animName == "VH_Shocked" || animName == "VH_Adjust" || animName == "DR_Magic");
+            player.fps = NativeFps;
+            player.SetAnimation(path, true);
+            StartCoroutine(FadeCanvas(group, group.alpha, 1f, 0.35f));
+            // All Van Helsing sheets face right in the source; mirror on the right.
+            // Civil and Dracula use their original right-facing or frontal artwork on the left.
+            float direction = left ? 1f : -1f;
+            Vector3 target = new Vector3(direction, 1f, 1f);
+            Vector3 from = new Vector3(direction * 0.98f, 0.98f, 1f);
+            root.localScale = from;
+            StartCoroutine(ScaleTransform(root, from, target, 0.25f));
+        }
+
+        private string ResolveAnimationPath(string animKey)
+        {
+            switch (animKey)
+            {
+                case "VH_Idle": return "Cinematics/Animations/VanHelsing/Idle";
+                case "VH_Talk": return "Cinematics/Animations/VanHelsing/Talk";
+                case "VH_Think": return "Cinematics/Animations/VanHelsing/Think";
+                case "VH_Adjust": return "Cinematics/Animations/VanHelsing/Adjust";
+                case "VH_Shocked": return "Cinematics/Animations/VanHelsing/Shocked";
+                case "CV_Nervous": return "Cinematics/Animations/Civil/Nervous";
+                case "CV_Talk": return "Cinematics/Animations/Civil/Talk";
+                case "CV_Beg": return "Cinematics/Animations/Civil/Beg";
+                case "DR_Talk": return "Cinematics/Animations/Dracula/Talk";
+                case "DR_Magic": return "Cinematics/Animations/Dracula/Magic";
+                default: return animKey;
+            }
+        }
+
+        private Sprite LoadSprite(string path)
+        {
+            if (_spriteCache.TryGetValue(path, out var cached)) return cached;
+            Texture2D tex = Resources.Load<Texture2D>("Cinematics/" + path);
+            if (tex == null)
+            {
+                Debug.LogWarning("[VH Cinematics] Missing sprite resource: Cinematics/" + path);
+                return null;
+            }
+            Sprite sp = Sprite.Create(tex, new Rect(0,0,tex.width,tex.height), new Vector2(0.5f,0.5f), 100f);
+            sp.name = tex.name;
+            _spriteCache[path] = sp;
+            return sp;
+        }
+
+        private AudioClip LoadAudio(string key)
+        {
+            if (_audioCache.TryGetValue(key, out var clip)) return clip;
+            clip = Resources.Load<AudioClip>("Cinematics/" + key);
+            if (clip != null) _audioCache[key] = clip;
+            return clip;
+        }
+
+        private IEnumerator CrossfadeImage(Image image, Sprite newSprite, float duration)
+        {
+            if (image == null) yield break;
+            Color color = image.color;
+            float t = 0f;
+            while (t < duration * 0.5f)
+            {
+                t += Time.unscaledDeltaTime;
+                color.a = Mathf.Lerp(1f, 0.2f, t / (duration * 0.5f));
+                image.color = color;
+                yield return null;
+            }
+            image.sprite = newSprite;
+            t = 0f;
+            while (t < duration * 0.5f)
+            {
+                t += Time.unscaledDeltaTime;
+                color.a = Mathf.Lerp(0.2f, 1f, t / (duration * 0.5f));
+                image.color = color;
+                yield return null;
+            }
+            color.a = 1f;
+            image.color = color;
+        }
+
+        private IEnumerator SwapLoopClip(AudioSource source, AudioClip nextClip, float fadeTime, float targetVolume)
+        {
+            if (source == null || nextClip == null) yield break;
+            if (source.clip == nextClip && source.isPlaying) yield break;
+            float start = source.volume;
+            for (float t = 0f; t < fadeTime; t += Time.unscaledDeltaTime)
+            {
+                source.volume = Mathf.Lerp(start, 0f, t / fadeTime);
+                yield return null;
+            }
+            source.volume = 0f;
+            source.clip = nextClip;
+            source.loop = true;
+            source.Play();
+            for (float t = 0f; t < fadeTime; t += Time.unscaledDeltaTime)
+            {
+                source.volume = Mathf.Lerp(0f, targetVolume, t / fadeTime);
+                yield return null;
+            }
+            source.volume = targetVolume;
+        }
+
+        private IEnumerator FadeCanvas(CanvasGroup group, float from, float to, float duration)
+        {
+            if (group == null) yield break;
+            group.alpha = from;
+            for (float t = 0f; t < duration; t += Time.unscaledDeltaTime)
+            {
+                group.alpha = Mathf.Lerp(from, to, t / duration);
+                yield return null;
+            }
+            group.alpha = to;
+        }
+
+        private IEnumerator ScaleTransform(RectTransform target, Vector3 from, Vector3 to, float duration)
+        {
+            if (target == null) yield break;
+            target.localScale = from;
+            for (float t = 0f; t < duration; t += Time.unscaledDeltaTime)
+            {
+                target.localScale = Vector3.Lerp(from, to, t / duration);
+                yield return null;
+            }
+            target.localScale = to;
+        }
+
+        private IEnumerator FadeAndScale(CanvasGroup group, RectTransform rt, float alphaFrom, float alphaTo, float scaleFrom, float scaleTo, float duration)
+        {
+            if (group == null || rt == null) yield break;
+            group.alpha = alphaFrom;
+            rt.localScale = Vector3.one * scaleFrom;
+            for (float t = 0f; t < duration; t += Time.unscaledDeltaTime)
+            {
+                float p = t / duration;
+                group.alpha = Mathf.Lerp(alphaFrom, alphaTo, p);
+                rt.localScale = Vector3.one * Mathf.Lerp(scaleFrom, scaleTo, p);
+                yield return null;
+            }
+            group.alpha = alphaTo;
+            rt.localScale = Vector3.one * scaleTo;
+        }
+
+        private List<CutsceneStep> BuildSteps(VHCutsceneId id)
+        {
+            switch (id)
+            {
+                case VHCutsceneId.IntroRescate:
+                    return new List<CutsceneStep>
+                    {
+                        new CutsceneStep{ Title = "PRÓLOGO · EL PUEBLO MALDITO", Speaker = "Narrador", Dialogue = "La noche volvió a caer sobre las afueras del castillo. En el pueblo cercano, los aldeanos desaparecen uno a uno bajo la sombra de Drácula.", Background = "Village", LeftAnim = "", RightAnim = "VH_Idle", Music = "Music_Dracula", Ambience = "Ambience_Wind", Sfx = "SFX_Bell", Hint = "Haz clic en CONTINUAR para avanzar." },
+                        new CutsceneStep{ Title = "PRÓLOGO · EL PUEBLO MALDITO", Speaker = "Aldeano", Dialogue = "¡Forastero! Si en verdad eres Van Helsing... ayúdanos. Hay civiles atrapados y las criaturas rondan cada callejón.", Background = "Village", LeftAnim = "CV_Beg", RightAnim = "VH_Shocked", Sfx = "SFX_Footsteps", Hint = "Objetivo del siguiente nivel: rescatar a los aldeanos." },
+                        new CutsceneStep{ Title = "PRÓLOGO · EL PUEBLO MALDITO", Speaker = "Van Helsing", Dialogue = "Manténganse con vida y busquen refugio. Entraré al pueblo, rescataré a los sobrevivientes y limpiaré el camino.", Background = "Village", LeftAnim = "CV_Nervous", RightAnim = "VH_Talk", Hint = "Al terminar, entrarás al nivel de rescate." },
+                    };
+                case VHCutsceneId.EntreRescateYTorre:
+                    return new List<CutsceneStep>
+                    {
+                        new CutsceneStep{ Title = "INTERLUDIO · RUMBO A LA TORRE", Speaker = "Aldeano", Dialogue = "Gracias... Los monstruos venían desde la torre oscura. Si destruyes su foco, quizá el pueblo sobreviva hasta el amanecer.", Background = "Tower", LeftAnim = "CV_Talk", RightAnim = "VH_Idle", Music = "Music_Dracula", Ambience = "Ambience_Village", Sfx = "SFX_Tower", Hint = "La historia conecta el rescate con la infiltración." },
+                        new CutsceneStep{ Title = "INTERLUDIO · RUMBO A LA TORRE", Speaker = "Van Helsing", Dialogue = "Entonces no basta con resistir. Debo infiltrarme en la torre, acabar con todo lo que la protege y apagar su oscuridad desde el corazón mismo.", Background = "Tower", LeftAnim = "CV_Nervous", RightAnim = "VH_Think", Hint = "Objetivo del siguiente nivel: eliminar a los enemigos y desactivar la torre." },
+                        new CutsceneStep{ Title = "INTERLUDIO · RUMBO A LA TORRE", Speaker = "Van Helsing", Dialogue = "Si Drácula quiere guerra, la tendrá. Esta vez entraré en su dominio... y no dejaré nada en pie.", Background = "Tower", LeftAnim = "", RightAnim = "VH_Adjust", Sfx = "SFX_IronGate", Hint = "Al terminar esta escena, entrarás al nivel de infiltración." },
+                    };
+                case VHCutsceneId.PapelMagicoEscape:
+                    return new List<CutsceneStep>
+                    {
+                        new CutsceneStep{ Title = "INTERLUDIO · LA TRAMPA", Speaker = "Drácula", Dialogue = "Van Helsing... has llegado demasiado lejos. Rompiste mi torre, pero ahora recorrerás mis salas desarmado... como una presa.", Background = "Ritual", LeftAnim = "DR_Talk", RightAnim = "VH_Shocked", Music = "Music_Dracula", Ambience = "Ambience_Castle", Hint = "Drácula cambia el tono narrativo hacia el escape." },
+                        new CutsceneStep{ Title = "INTERLUDIO · LA TRAMPA", Speaker = "Narrador", Dialogue = "Un estallido de energía sacude la piedra. Tus armas son arrancadas de tus manos y el castillo se sella con un rugido de hierro.", Background = "Ritual", LeftAnim = "DR_Magic", RightAnim = "VH_Shocked", Sfx = "SFX_Curse", Hint = "" },
+                        new CutsceneStep{ Title = "INTERLUDIO · LA TRAMPA", Speaker = "Van Helsing", Dialogue = "Mis armas... han desaparecido. Solo me quedan dos frascos de agua bendita. Tendré que encontrar otra salida.", Background = "Ritual", LeftAnim = "", RightAnim = "VH_Think", Sfx = "SFX_Weapons", Hint = "" },
+                    };
+                case VHCutsceneId.FinalEscape:
+                    return new List<CutsceneStep>
+                    {
+                        new CutsceneStep{ Title = "EPÍLOGO · UNA NOCHE MÁS", Speaker = "Narrador", Dialogue = "Contra todo pronóstico, Van Helsing cruzó los pasillos malditos y escapó del abrazo final del castillo.", Background = "Dawn", LeftAnim = "", RightAnim = "VH_Idle", Music = "Music_End", Ambience = "Ambience_Dawn", Sfx = "SFX_IronGate", Hint = "Última escena narrativa." },
+                        new CutsceneStep{ Title = "EPÍLOGO · UNA NOCHE MÁS", Speaker = "Van Helsing", Dialogue = "Esta victoria no es el final. Drácula sigue respirando entre sombras... y yo volveré cuando el amanecer me lo pida.", Background = "Dawn", LeftAnim = "", RightAnim = "VH_Talk", Hint = "Aquí puedes regresar al menú, créditos o una escena futura." },
+                    };
+                default:
+                    return new List<CutsceneStep>();
+            }
+        }
+    }
+}

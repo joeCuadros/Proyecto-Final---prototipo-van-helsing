@@ -1,0 +1,548 @@
+fileFormatVersion: 2
+guid: 854972803d5162b47b2771c634fa1d0e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3924190032742187860
+    second: Shocked_0
+  - first:
+      213: -2136812334399426949
+    second: Shocked_1
+  - first:
+      213: -226258658782013898
+    second: Shocked_2
+  - first:
+      213: -663227432319915761
+    second: Shocked_3
+  - first:
+      213: -7339186707431731797
+    second: Shocked_4
+  - first:
+      213: -4076697211935960605
+    second: Shocked_5
+  - first:
+      213: -6942238808541332391
+    second: Shocked_6
+  - first:
+      213: -8695989700626949843
+    second: Shocked_7
+  - first:
+      213: -8775202426898181889
+    second: Shocked_8
+  - first:
+      213: -8587678685986088473
+    second: Shocked_9
+  - first:
+      213: -6792010143887068516
+    second: Shocked_10
+  - first:
+      213: -3031022076360793135
+    second: Shocked_11
+  - first:
+      213: -3053996135012947851
+    second: Shocked_12
+  - first:
+      213: -3153964497192632151
+    second: Shocked_13
+  - first:
+      213: -2343920018488508982
+    second: Shocked_14
+  - first:
+      213: 8534167142441959380
+    second: Shocked_15
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Shocked_0
+      rect:
+        serializedVersion: 2
+        x: 202
+        y: 2332
+        width: 273
+        height: 687
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cacf54bd4f97a89c0800000000000000
+      internalID: -3924190032742187860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shocked_1
+      rect:
+        serializedVersion: 2
+        x: 970
+        y: 2332
+        width: 273
+        height: 687
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7ee270d0848852e0800000000000000
+      internalID: -2136812334399426949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shocked_2
+      rect:
+        serializedVersion: 2
+        x: 1736
+        y: 2331
+        width: 275
+        height: 688
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63611f7d2fa2cdcf0800000000000000
+      internalID: -226258658782013898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shocked_3
+      rect:
+        serializedVersion: 2
+        x: 2503
+        y: 2332
+        width: 276
+        height: 688
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f09e64b0a2ebbc6f0800000000000000
+      internalID: -663227432319915761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shocked_4
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 1564
+        width: 276
+        height: 688
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bad43430398f52a90800000000000000
+      internalID: -7339186707431731797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shocked_5
+      rect:
+        serializedVersion: 2
+        x: 965
+        y: 1566
+        width: 307
+        height: 682
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e15bb92c79ac67c0800000000000000
+      internalID: -4076697211935960605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shocked_6
+      rect:
+        serializedVersion: 2
+        x: 1727
+        y: 1561
+        width: 343
+        height: 676
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95c76fec59638af90800000000000000
+      internalID: -6942238808541332391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shocked_7
+      rect:
+        serializedVersion: 2
+        x: 2510
+        y: 1561
+        width: 317
+        height: 683
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d29dcabc073a15780800000000000000
+      internalID: -8695989700626949843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shocked_8
+      rect:
+        serializedVersion: 2
+        x: 223
+        y: 793
+        width: 297
+        height: 687
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff09690c2e7383680800000000000000
+      internalID: -8775202426898181889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shocked_9
+      rect:
+        serializedVersion: 2
+        x: 996
+        y: 793
+        width: 292
+        height: 686
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e91b9c0cbf62d880800000000000000
+      internalID: -8587678685986088473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shocked_10
+      rect:
+        serializedVersion: 2
+        x: 1742
+        y: 793
+        width: 314
+        height: 683
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c92f2ce72ceedb1a0800000000000000
+      internalID: -6792010143887068516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shocked_11
+      rect:
+        serializedVersion: 2
+        x: 2492
+        y: 793
+        width: 332
+        height: 683
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d3e5280b75afe5d0800000000000000
+      internalID: -3031022076360793135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shocked_12
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 26
+        width: 350
+        height: 682
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 578232b22b60e95d0800000000000000
+      internalID: -3053996135012947851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shocked_13
+      rect:
+        serializedVersion: 2
+        x: 932
+        y: 26
+        width: 357
+        height: 683
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a0c3ae000eda34d0800000000000000
+      internalID: -3153964497192632151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shocked_14
+      rect:
+        serializedVersion: 2
+        x: 1702
+        y: 25
+        width: 356
+        height: 685
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: acdb01c6929b87fd0800000000000000
+      internalID: -2343920018488508982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shocked_15
+      rect:
+        serializedVersion: 2
+        x: 2478
+        y: 25
+        width: 348
+        height: 685
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4df3013dcc37f6670800000000000000
+      internalID: 8534167142441959380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Shocked_0: -3924190032742187860
+      Shocked_1: -2136812334399426949
+      Shocked_10: -6792010143887068516
+      Shocked_11: -3031022076360793135
+      Shocked_12: -3053996135012947851
+      Shocked_13: -3153964497192632151
+      Shocked_14: -2343920018488508982
+      Shocked_15: 8534167142441959380
+      Shocked_2: -226258658782013898
+      Shocked_3: -663227432319915761
+      Shocked_4: -7339186707431731797
+      Shocked_5: -4076697211935960605
+      Shocked_6: -6942238808541332391
+      Shocked_7: -8695989700626949843
+      Shocked_8: -8775202426898181889
+      Shocked_9: -8587678685986088473
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
