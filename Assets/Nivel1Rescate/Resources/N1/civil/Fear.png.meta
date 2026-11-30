@@ -1,0 +1,769 @@
+fileFormatVersion: 2
+guid: c581d4f26dbc5bb290b764271ac8ef2e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 73731374852977972
+    second: Fear_00
+  - first:
+      213: 972736212505433373
+    second: Fear_01
+  - first:
+      213: 1030890183976842742
+    second: Fear_02
+  - first:
+      213: 293100604173473161
+    second: Fear_03
+  - first:
+      213: 72366785236817317
+    second: Fear_04
+  - first:
+      213: 359592167203382668
+    second: Fear_05
+  - first:
+      213: 1002706627404084717
+    second: Fear_06
+  - first:
+      213: 208327217896699372
+    second: Fear_07
+  - first:
+      213: 238457725077697963
+    second: Fear_08
+  - first:
+      213: 1091169446687167948
+    second: Fear_09
+  - first:
+      213: 955118942968014129
+    second: Fear_10
+  - first:
+      213: 252869336207947092
+    second: Fear_11
+  - first:
+      213: 182999842741318927
+    second: Fear_12
+  - first:
+      213: 213265087787783445
+    second: Fear_13
+  - first:
+      213: 733530958514464236
+    second: Fear_14
+  - first:
+      213: 676567964992964003
+    second: Fear_15
+  - first:
+      213: 604805327584359812
+    second: Fear_16
+  - first:
+      213: 211529361125201246
+    second: Fear_17
+  - first:
+      213: 277569852724573510
+    second: Fear_18
+  - first:
+      213: 489314328189670854
+    second: Fear_19
+  - first:
+      213: 88697711667201372
+    second: Fear_20
+  - first:
+      213: 395760366678226421
+    second: Fear_21
+  - first:
+      213: 782087421586990353
+    second: Fear_22
+  - first:
+      213: 446322252902954270
+    second: Fear_23
+  - first:
+      213: 155479239186134322
+    second: Fear_24
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 96.7948718
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Fear_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 620
+        width: 79
+        height: 155
+      alignment: 9
+      pivot: {x: 0.50632911, y: 0.50000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 105f24b76e9b534bb1373875dcf2cf90
+      internalID: 73731374852977972
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fear_01
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 620
+        width: 79
+        height: 155
+      alignment: 9
+      pivot: {x: 0.50632911, y: 0.50000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7fda6e768b951dea34be825d21e9ecb
+      internalID: 972736212505433373
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fear_02
+      rect:
+        serializedVersion: 2
+        x: 158
+        y: 620
+        width: 79
+        height: 155
+      alignment: 9
+      pivot: {x: 0.50632911, y: 0.50000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4e7529126075f638668f94f171c34f0
+      internalID: 1030890183976842742
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fear_03
+      rect:
+        serializedVersion: 2
+        x: 237
+        y: 620
+        width: 79
+        height: 155
+      alignment: 9
+      pivot: {x: 0.50632911, y: 0.50000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4114d7253365589f845c8622c33ef2c9
+      internalID: 293100604173473161
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fear_04
+      rect:
+        serializedVersion: 2
+        x: 316
+        y: 620
+        width: 79
+        height: 155
+      alignment: 9
+      pivot: {x: 0.50632911, y: 0.50000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10119352f93d5a56b7e20e9402bd9747
+      internalID: 72366785236817317
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fear_05
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 465
+        width: 79
+        height: 155
+      alignment: 9
+      pivot: {x: 0.50632911, y: 0.50000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4fd872bbe2ba58ceb1c03e9a2260a55a
+      internalID: 359592167203382668
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fear_06
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 465
+        width: 79
+        height: 155
+      alignment: 9
+      pivot: {x: 0.50632911, y: 0.50000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dea545d7459b5ed29724d442193effae
+      internalID: 1002706627404084717
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fear_07
+      rect:
+        serializedVersion: 2
+        x: 158
+        y: 465
+        width: 79
+        height: 155
+      alignment: 9
+      pivot: {x: 0.50632911, y: 0.50000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e420803bc735ec4a69dbe16ff969ce2
+      internalID: 208327217896699372
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fear_08
+      rect:
+        serializedVersion: 2
+        x: 237
+        y: 465
+        width: 79
+        height: 155
+      alignment: 9
+      pivot: {x: 0.50632911, y: 0.50000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34f2c099d3435ab9a518e85fcb185ad8
+      internalID: 238457725077697963
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fear_09
+      rect:
+        serializedVersion: 2
+        x: 316
+        y: 465
+        width: 79
+        height: 155
+      alignment: 9
+      pivot: {x: 0.50632911, y: 0.50000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f249cd49b8c55ccdb89a0d7cffb0d702
+      internalID: 1091169446687167948
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fear_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 310
+        width: 79
+        height: 155
+      alignment: 9
+      pivot: {x: 0.50632911, y: 0.50000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d41439e41dae5315b5ab423e1dc395a4
+      internalID: 955118942968014129
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fear_11
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 310
+        width: 79
+        height: 155
+      alignment: 9
+      pivot: {x: 0.50632911, y: 0.50000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3825f524f43755419b013ef41c392f41
+      internalID: 252869336207947092
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fear_12
+      rect:
+        serializedVersion: 2
+        x: 158
+        y: 310
+        width: 79
+        height: 155
+      alignment: 9
+      pivot: {x: 0.50632911, y: 0.50000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28a25632c8c750fbb7a9e5e8b5263c66
+      internalID: 182999842741318927
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fear_13
+      rect:
+        serializedVersion: 2
+        x: 237
+        y: 310
+        width: 79
+        height: 155
+      alignment: 9
+      pivot: {x: 0.50632911, y: 0.50000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f5ab77a895551589ef31fad77ea171d
+      internalID: 213265087787783445
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fear_14
+      rect:
+        serializedVersion: 2
+        x: 316
+        y: 310
+        width: 79
+        height: 155
+      alignment: 9
+      pivot: {x: 0.50632911, y: 0.50000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2e06853601a5ec7ba573c2be06a1f2d
+      internalID: 733530958514464236
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fear_15
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 155
+        width: 79
+        height: 155
+      alignment: 9
+      pivot: {x: 0.50632911, y: 0.50000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 963a6fac3d085a36aaf8c414e4250b08
+      internalID: 676567964992964003
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fear_16
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 155
+        width: 79
+        height: 155
+      alignment: 9
+      pivot: {x: 0.50632911, y: 0.50000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 864b33db4edf584ca69f57faa33b97e4
+      internalID: 604805327584359812
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fear_17
+      rect:
+        serializedVersion: 2
+        x: 158
+        y: 155
+        width: 79
+        height: 155
+      alignment: 9
+      pivot: {x: 0.50632911, y: 0.50000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ef80d54d6ed55e0aaf14c81dee2e563
+      internalID: 211529361125201246
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fear_18
+      rect:
+        serializedVersion: 2
+        x: 237
+        y: 155
+        width: 79
+        height: 155
+      alignment: 9
+      pivot: {x: 0.50632911, y: 0.50000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3da204f780175469bb5b4b8ddedf9859
+      internalID: 277569852724573510
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fear_19
+      rect:
+        serializedVersion: 2
+        x: 316
+        y: 155
+        width: 79
+        height: 155
+      alignment: 9
+      pivot: {x: 0.50632911, y: 0.50000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ca64c9fb4115c6ebc2c027d77c781f8
+      internalID: 489314328189670854
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fear_20
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 79
+        height: 155
+      alignment: 9
+      pivot: {x: 0.50632911, y: 0.50000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13b1e194c50455cca67068178bafb367
+      internalID: 88697711667201372
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fear_21
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 0
+        width: 79
+        height: 155
+      alignment: 9
+      pivot: {x: 0.50632911, y: 0.50000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57e05f4e808b5f5a8ba191e799b66387
+      internalID: 395760366678226421
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fear_22
+      rect:
+        serializedVersion: 2
+        x: 158
+        y: 0
+        width: 79
+        height: 155
+      alignment: 9
+      pivot: {x: 0.50632911, y: 0.50000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ada885dc2fe6511e96d0df078db9fd4e
+      internalID: 782087421586990353
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fear_23
+      rect:
+        serializedVersion: 2
+        x: 237
+        y: 0
+        width: 79
+        height: 155
+      alignment: 9
+      pivot: {x: 0.50632911, y: 0.50000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 631a7b96ba1f51efbc5f77cd076eb2f7
+      internalID: 446322252902954270
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fear_24
+      rect:
+        serializedVersion: 2
+        x: 316
+        y: 0
+        width: 79
+        height: 155
+      alignment: 9
+      pivot: {x: 0.50632911, y: 0.50000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2285f8b55a33532189afcae9d3f4f578
+      internalID: 155479239186134322
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 769063253b735aeabf7d8d0e6fed896f
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Fear_00: 73731374852977972
+      Fear_01: 972736212505433373
+      Fear_02: 1030890183976842742
+      Fear_03: 293100604173473161
+      Fear_04: 72366785236817317
+      Fear_05: 359592167203382668
+      Fear_06: 1002706627404084717
+      Fear_07: 208327217896699372
+      Fear_08: 238457725077697963
+      Fear_09: 1091169446687167948
+      Fear_10: 955118942968014129
+      Fear_11: 252869336207947092
+      Fear_12: 182999842741318927
+      Fear_13: 213265087787783445
+      Fear_14: 733530958514464236
+      Fear_15: 676567964992964003
+      Fear_16: 604805327584359812
+      Fear_17: 211529361125201246
+      Fear_18: 277569852724573510
+      Fear_19: 489314328189670854
+      Fear_20: 88697711667201372
+      Fear_21: 395760366678226421
+      Fear_22: 782087421586990353
+      Fear_23: 446322252902954270
+      Fear_24: 155479239186134322
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

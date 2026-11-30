@@ -7,6 +7,7 @@ public class PlayerAnimation : MonoBehaviour
     private Animator animator;
     private SpriteRenderer spriteRenderer;
     public AudioClip sprintClip;
+    public bool ExternalVisuals { private get; set; }
 
     void Awake()
     {
@@ -54,6 +55,7 @@ public class PlayerAnimation : MonoBehaviour
 
     private void UpdateMoveAnimation(Vector2 dir)
     {
+        if (ExternalVisuals) return;
         AnimatorStateInfo state = animator.GetCurrentAnimatorStateInfo(0); // animacion actual
                                                                            
         if (!(state.IsName("Beside") || state.IsName("Up") || state.IsName("Down"))) 
@@ -95,6 +97,7 @@ public class PlayerAnimation : MonoBehaviour
 
     private void TriggerAttackAnimation(WeaponType weaponUsed)
     {
+        if (ExternalVisuals) return;
         switch (weaponUsed)
         {
             case WeaponType.Dagger:

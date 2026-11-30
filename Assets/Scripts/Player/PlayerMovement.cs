@@ -15,6 +15,7 @@ public class PlayerMovement : MonoBehaviour
     private Rigidbody2D rb;
     private Vector2 moveInput;
     private bool isSprinting = false;
+    public bool HudSprintHeld { get; set; }
     private PlayerStats stats;
     private PlayerCarryCivilian carry;
 
@@ -47,7 +48,7 @@ public class PlayerMovement : MonoBehaviour
     {
         float staminaCostThisFrame = staminaCostPerSecond * Time.fixedDeltaTime;
         IsActuallySprinting =
-            isSprinting &&
+            (isSprinting || HudSprintHeld) &&
             moveInput != Vector2.zero &&
             stats.HasEnoughStamina(staminaCostThisFrame);
         // 1. Corriendo
