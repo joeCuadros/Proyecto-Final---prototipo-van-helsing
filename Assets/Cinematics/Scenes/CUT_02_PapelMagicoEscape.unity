@@ -2147,8 +2147,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VHCinematics.VHCutsceneDirector
   cutsceneId: 2
-  continueSceneName: Nivel3_GrimorioAR
-  skipSceneName: Nivel3_GrimorioAR
+  continueSceneName: Nivel 3
+  skipSceneName: Nivel 3
   backgroundImage: {fileID: 144606271}
   paperOverlayImage: {fileID: 1943406427}
   paperOverlayGroup: {fileID: 1943406426}
@@ -2263,9 +2263,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: -4997212398812997812, guid: 06fd379101de7814aa3621f863e3f9df, type: 3}
   m_Type: 0
-  m_PreserveAspect: 0
+  m_PreserveAspect: 1
   m_FillCenter: 1
   m_FillMethod: 4
   m_FillAmount: 1

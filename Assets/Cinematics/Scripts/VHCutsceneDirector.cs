@@ -52,6 +52,7 @@ namespace VHCinematics
         private Dictionary<string, Sprite> _spriteCache = new Dictionary<string, Sprite>();
         private Dictionary<string, AudioClip> _audioCache = new Dictionary<string, AudioClip>();
         private bool _busy;
+        private bool _leaving;
         private Image _leftShadow, _rightShadow;
         private Texture2D _shadowTexture;
         private Sprite _shadowSprite;
@@ -177,7 +178,11 @@ namespace VHCinematics
         {
             ConfigureStaging();
             if (continueButton != null) continueButton.onClick.AddListener(OnContinuePressed);
-            if (skipButton != null) skipButton.onClick.AddListener(OnSkipPressed);
+            if (skipButton != null)
+            {
+                skipButton.gameObject.SetActive(true);
+                skipButton.onClick.AddListener(OnSkipPressed);
+            }
             _steps = BuildSteps(cutsceneId);
             if (paperOverlayGroup != null) paperOverlayGroup.alpha = 0f;
             if (fadeOverlay != null) fadeOverlay.alpha = 1f;
@@ -215,7 +220,9 @@ namespace VHCinematics
 
         private void OnSkipPressed()
         {
-            if (_busy) return;
+            if (_leaving) return;
+            StopAllCoroutines();
+            if (dialogueText != null) dialogueText.CompleteNow();
             if (uiSource != null) uiSource.PlayOneShot(LoadAudio("Audio/SFX_Click"), 0.8f);
             StartCoroutine(LoadSceneRoutine(string.IsNullOrEmpty(skipSceneName) ? continueSceneName : skipSceneName));
         }
@@ -223,8 +230,8 @@ namespace VHCinematics
         private IEnumerator LoadSceneRoutine(string sceneName)
         {
             if (string.IsNullOrEmpty(sceneName)) yield break;
-            _busy = true;
-            yield return FadeCanvas(fadeOverlay, 0f, 1f, 0.35f);
+            _busy = _leaving = true;
+            yield return FadeCanvas(fadeOverlay, fadeOverlay != null ? fadeOverlay.alpha : 0f, 1f, 0.35f);
             Time.timeScale = 1f;
             if (Application.CanStreamedLevelBeLoaded(sceneName))
             {
@@ -246,7 +253,7 @@ namespace VHCinematics
 #endif
             Debug.LogError("[VH Cinematics] Scene not enabled: " + sceneName);
             yield return FadeCanvas(fadeOverlay, 1f, 0f, 0.3f);
-            _busy = false;
+            _busy = _leaving = false;
         }
 
         private IEnumerator ShowStep(int stepIndex, bool instantBackground)
@@ -291,7 +298,12 @@ namespace VHCinematics
             {
                 if (step.ShowPaper)
                 {
-                    if (paperOverlayImage.sprite == null) paperOverlayImage.sprite = LoadSprite("Overlays/MagicPaper");
+                    if (paperOverlayImage.sprite == null)
+                    {
+                        var paperSprites = Resources.LoadAll<Sprite>("VHGrimorioIntro/PapelSeisSimbolos");
+                        paperOverlayImage.sprite = paperSprites.Length > 0 ? paperSprites[0] : LoadSprite("Overlays/MagicPaper");
+                    }
+                    paperOverlayImage.preserveAspect = true;
                     paperOverlayImage.rectTransform.localScale = Vector3.one * 0.92f;
                     yield return FadeAndScale(paperOverlayGroup, paperOverlayImage.rectTransform, 0f, 1f, 0.92f, step.PaperScale <= 0f ? 1f : step.PaperScale, 0.55f);
                 }
@@ -471,12 +483,13 @@ namespace VHCinematics
                     return new List<CutsceneStep>
                     {
                         new CutsceneStep{ Title = "INTERLUDIO · RUMBO A LA TORRE", Speaker = "Aldeano", Dialogue = "Gracias... Los monstruos venían desde la torre oscura. Si destruyes su foco, quizá el pueblo sobreviva hasta el amanecer.", Background = "Tower", LeftAnim = "CV_Talk", RightAnim = "VH_Idle", Music = "Music_Dracula", Ambience = "Ambience_Village", Sfx = "SFX_Tower", Hint = "La historia conecta el rescate con la infiltración." },
-                        new CutsceneStep{ Title = "INTERLUDIO · RUMBO A LA TORRE", Speaker = "Van Helsing", Dialogue = "Entonces no basta con resistir. Debo infiltrarme en la torre, acabar con todo lo que la protege y apagar su oscuridad desde el corazón mismo.", Background = "Tower", LeftAnim = "CV_Nervous", RightAnim = "VH_Think", Hint = "Objetivo del siguiente nivel: eliminar a los enemigos y desactivar la torre." },
+                        new CutsceneStep{ Title = "INTERLUDIO · RUMBO A LA TORRE", Speaker = "Van Helsing", Dialogue = "Entonces no basta con resistir. Debo infiltrarme en la torre, acabar con todo lo que la protege y apagar su oscuridad desde el corazón mismo.", Background = "Tower", LeftAnim = "CV_Nervous", RightAnim = "VH_Think", Hint = "Objetivo del siguiente nivel: elimina a los enemigos, recoge el pergamino y cruza la salida." },
                         new CutsceneStep{ Title = "INTERLUDIO · RUMBO A LA TORRE", Speaker = "Van Helsing", Dialogue = "Si Drácula quiere guerra, la tendrá. Esta vez entraré en su dominio... y no dejaré nada en pie.", Background = "Tower", LeftAnim = "", RightAnim = "VH_Adjust", Sfx = "SFX_IronGate", Hint = "Al terminar esta escena, entrarás al nivel de infiltración." },
                     };
                 case VHCutsceneId.PapelMagicoEscape:
                     return new List<CutsceneStep>
                     {
+                        new CutsceneStep{ Title = "INTERLUDIO · LA TRAMPA", Speaker = "Van Helsing", Dialogue = "El pergamino que encontré en la torre tiene seis símbolos. Quizá me ayuden a salir de aquí.", Background = "Tower", RightAnim = "VH_Think", Music = "Music_Dracula", Ambience = "Ambience_Castle", Sfx = "SFX_MagicReveal", ShowPaper = true, PaperScale = 1f },
                         new CutsceneStep{ Title = "INTERLUDIO · LA TRAMPA", Speaker = "Drácula", Dialogue = "Van Helsing... has llegado demasiado lejos. Rompiste mi torre, pero ahora recorrerás mis salas desarmado... como una presa.", Background = "Ritual", LeftAnim = "DR_Talk", RightAnim = "VH_Shocked", Music = "Music_Dracula", Ambience = "Ambience_Castle", Hint = "Drácula cambia el tono narrativo hacia el escape." },
                         new CutsceneStep{ Title = "INTERLUDIO · LA TRAMPA", Speaker = "Narrador", Dialogue = "Un estallido de energía sacude la piedra. Tus armas son arrancadas de tus manos y el castillo se sella con un rugido de hierro.", Background = "Ritual", LeftAnim = "DR_Magic", RightAnim = "VH_Shocked", Sfx = "SFX_Curse", Hint = "" },
                         new CutsceneStep{ Title = "INTERLUDIO · LA TRAMPA", Speaker = "Van Helsing", Dialogue = "Mis armas... han desaparecido. Solo me quedan dos frascos de agua bendita. Tendré que encontrar otra salida.", Background = "Ritual", LeftAnim = "", RightAnim = "VH_Think", Sfx = "SFX_Weapons", Hint = "" },

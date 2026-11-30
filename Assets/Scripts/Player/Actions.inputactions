@@ -37,6 +37,16 @@
                     "priority": 0
                 },
                 {
+                    "name": "PointerAttack",
+                    "type": "Button",
+                    "id": "328704ca-79c6-4b7d-b28c-2cf536eddda9",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
                     "name": "Interact",
                     "type": "Button",
                     "id": "ad0a0161-9ec8-44ec-a998-0a5782cbe22f",
@@ -248,7 +258,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "Attack",
+                    "action": "PointerAttack",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },

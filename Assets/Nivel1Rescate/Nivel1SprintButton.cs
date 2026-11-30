@@ -22,8 +22,7 @@ public sealed class Nivel1SprintButton : MonoBehaviour, IPointerDownHandler, IPo
         RectTransformUtility.RectangleContainsScreenPoint(rect, Mouse.current.position.ReadValue());
 
     public static bool ConsumesAttackClick() => active && active.ContainsMouse() &&
-        Mouse.current.leftButton.wasPressedThisFrame &&
-        !(Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame);
+        Mouse.current.leftButton.wasPressedThisFrame;
 
     public void OnPointerDown(PointerEventData e)
     {

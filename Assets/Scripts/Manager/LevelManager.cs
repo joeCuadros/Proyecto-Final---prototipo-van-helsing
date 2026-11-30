@@ -16,6 +16,7 @@ public class LevelManager : MonoBehaviour
     private Dictionary<string, EnemyCountData> enemyRegistry = new Dictionary<string, EnemyCountData>();
     private List<AIBase> enemies = new List<AIBase>();
     private int totalEnemiesAlive = 0;
+    public bool AllEnemiesDefeated => enemyRegistry.Count > 0 && totalEnemiesAlive == 0;
 
     private void Awake()
     {

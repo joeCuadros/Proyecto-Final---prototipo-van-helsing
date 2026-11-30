@@ -40,7 +40,7 @@ public static class VHCinematicsBuilder
         ConfigureTextures();
         CreateScene("Assets/Cinematics/Scenes/CUT_00_IntroRescate.unity", VHCutsceneId.IntroRescate, "Nivel 1", "Nivel 1");
         CreateScene("Assets/Cinematics/Scenes/CUT_01_EntreRescateYTorre.unity", VHCutsceneId.EntreRescateYTorre, "Nivel 2", "Nivel 2");
-        CreateScene("Assets/Cinematics/Scenes/CUT_02_PapelMagicoEscape.unity", VHCutsceneId.PapelMagicoEscape, "Nivel3_GrimorioAR", "Nivel3_GrimorioAR");
+        CreateScene("Assets/Cinematics/Scenes/CUT_02_PapelMagicoEscape.unity", VHCutsceneId.PapelMagicoEscape, "Nivel 3", "Nivel 3");
         CreateScene("Assets/Cinematics/Scenes/CUT_03_FinalEscape.unity", VHCutsceneId.FinalEscape, "MainMenu", "MainMenu");
         EditorSceneManager.OpenScene("Assets/Cinematics/Scenes/CUT_00_IntroRescate.unity");
         AssetDatabase.SaveAssets();

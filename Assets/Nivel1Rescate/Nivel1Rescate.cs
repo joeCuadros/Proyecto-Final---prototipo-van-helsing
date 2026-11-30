@@ -25,7 +25,7 @@ public sealed class Nivel1Rescate : MonoBehaviour
                 if (!ai.attackClip) ai.attackClip = vampireAttack;
                 if (!ai.deathClip) ai.deathClip = monsterDeath;
             }
-            if (ai is Civilian || ai is EnemyVampire || ai is EnemyWerewolf)
+            if (ai is Civilian)
                 ai.gameObject.AddComponent<Nivel1Actor>();
         }
     }

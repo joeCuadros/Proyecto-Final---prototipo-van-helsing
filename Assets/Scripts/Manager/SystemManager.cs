@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -19,6 +20,13 @@ public class SystemManager : MonoBehaviour
         { 2, "Nivel 2" }, //Level_02
         { 3, "Nivel 3" }, //Level_03
     };
+    private static readonly string[] chapterIntros =
+    {
+        "CUT_00_IntroRescate",
+        "CUT_01_EntreRescateYTorre",
+        "CUT_02_PapelMagicoEscape"
+    };
+    private Coroutine deathRetry;
     public int currentSceneKey { get; private set; } = 0;
     [System.Serializable]
     private class LevelStats
@@ -81,7 +89,21 @@ public class SystemManager : MonoBehaviour
 
     public void StartStory()
     {
-        LoadSceneInternal(1, true, "CUT_00_IntroRescate");
+        LoadChapter(1, true);
+    }
+
+    public void LoadChapter(int chapter, bool reset = false)
+    {
+        if (chapter < 1 || chapter > chapterIntros.Length) return;
+        LoadSceneInternal(chapter, reset, chapterIntros[chapter - 1]);
+    }
+
+    private int ActiveChapter()
+    {
+        string scene = SceneManager.GetActiveScene().name;
+        for (int chapter = 1; chapter <= chapterIntros.Length; chapter++)
+            if (sceneRoutes[chapter] == scene) return chapter;
+        return 0;
     }
 
     private void LoadSceneInternal(int sceneKey, bool reset, string narrativeScene)
@@ -93,6 +115,11 @@ public class SystemManager : MonoBehaviour
             {
                 Debug.LogError("[VH Story] Scene not enabled: " + destination);
                 return;
+            }
+            if (deathRetry != null)
+            {
+                StopCoroutine(deathRetry);
+                deathRetry = null;
             }
             if (reset)
             {
@@ -128,57 +155,41 @@ public class SystemManager : MonoBehaviour
 
     public void NextScene()
     {
-        string activeScene = SceneManager.GetActiveScene().name;
+        int chapter = ActiveChapter();
+        if (chapter == 0) return;
 
-        switch (activeScene)
-        {
-            case "Nivel 1":
-                currentSceneKey = 1;
-                break;
+        StoreAttemptStats();
+        if (chapter < chapterIntros.Length)
+            LoadChapter(chapter + 1);
+        else
+            LoadSceneInternal(0, false, "CUT_03_FinalEscape");
+    }
 
-            case "Nivel 2":
-                currentSceneKey = 2;
-                break;
-
-            case "Nivel 3":
-                currentSceneKey = 3;
-                break;
-        }
-
-        if (levelStats.TryGetValue(activeScene, out LevelStats stats))
-        {
-            stats.tiempo_usado = currentLevelTime;
-
-            if (playerStats != null)
-                stats.vidas_perdidas = Mathf.Max(
-                    0, initialHealth - playerStats.CurrentHealth
-                );
-        }
-
-        switch (activeScene)
-        {
-            case "Nivel 1":
-                LoadSceneInternal(2, false, "CUT_01_EntreRescateYTorre");
-                break;
-
-            case "Nivel 2":
-                LoadSceneInternal(3, false, "CUT_02_PapelMagicoEscape");
-                break;
-
-            case "Nivel 3":
-                LoadSceneInternal(0, false, "CUT_03_FinalEscape");
-                break;
-
-            default:
-                Debug.LogWarning("Escena no reconocida: " + activeScene);
-                break;
-        }
+    private void StoreAttemptStats()
+    {
+        if (!levelStats.TryGetValue(SceneManager.GetActiveScene().name, out LevelStats stats)) return;
+        stats.tiempo_usado += currentLevelTime;
+        currentLevelTime = 0f;
+        if (playerStats != null)
+            stats.vidas_perdidas += Mathf.Max(0, initialHealth - playerStats.CurrentHealth);
     }
 
     public void RestartScene()
     {
-        LoadScene(currentSceneKey);
+        int chapter = ActiveChapter();
+        if (chapter == 0) return;
+
+        if (isGameEnded) LoadChapter(chapter);
+        else LoadScene(chapter);
     }
+
+    private IEnumerator RetryAfterDeath()
+    {
+        yield return new WaitForSecondsRealtime(1.3f);
+        deathRetry = null;
+        RestartScene();
+    }
+
     public void InitScene()
     {
         LoadScene(0);
@@ -192,6 +203,7 @@ public class SystemManager : MonoBehaviour
         playerStats = nuevoPlayerStats;
         isGameEnded = false;
 
+        currentSceneKey = ActiveChapter();
         if (currentSceneKey == 0) return;
 
         currentLevelName = SceneManager.GetActiveScene().name;
@@ -202,9 +214,6 @@ public class SystemManager : MonoBehaviour
         stats.intento++;
 
         initialHealth = playerStats.CurrentHealth;
-        stats.tiempo_usado = 0f;
-        stats.vidas_perdidas = 0;
-
         currentLevelTime = 0f;
     }
 
@@ -233,11 +242,14 @@ public class SystemManager : MonoBehaviour
             AudioManager.Instance.StopBGM();
             AudioManager.Instance.PlaySFX(gameOverClip);
         }
+
+        StoreAttemptStats();
+        deathRetry = StartCoroutine(RetryAfterDeath());
     }
 
     public void Victory()
     {
-        if (playerInput == null) return;
+        if (playerInput == null || isGameEnded) return;
         isGameEnded = true;
         Time.timeScale = 0f;
         playerInput.SwitchCurrentActionMap("System");

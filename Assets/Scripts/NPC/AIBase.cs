@@ -80,6 +80,8 @@ public abstract class AIBase : EntityBase
 
         rb = GetComponent<Rigidbody2D>();
         col = GetComponent<Collider2D>();
+        if (this is EnemyVampire || this is EnemyWerewolf)
+            gameObject.AddComponent<Nivel1Actor>();
         if (!(this is Civilian) && LevelManager.Instance != null)
         {
             LevelManager.Instance.RegisterEnemy(enemyType, this);

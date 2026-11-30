@@ -80,7 +80,7 @@ public class UIManager : MonoBehaviour
         resumeButton.SetActive(false);
         restartButton.SetActive(false);
         nextLevelButton.SetActive(false);
-        menuButton.SetActive(true);
+        menuButton.SetActive(type != ModalType.GameOver);
 
         switch (type)
         {
@@ -93,7 +93,7 @@ public class UIManager : MonoBehaviour
                 break;
 
             case ModalType.GameOver:
-                modalTitle.text = "FIN DEL JUEGO";
+                modalTitle.text = "VOLVIENDO A INTENTAR";
                 modalTitle.color = Color.red;
 
                 restartButton.SetActive(true); // Solo reiniciar o salir
@@ -220,9 +220,6 @@ public class UIManager : MonoBehaviour
     // Evento de botones
     public void OnClickResume()
     {
-        if (isProcessing) return;
-        isProcessing = true; 
-        
         if (SystemManager.Instance != null) SystemManager.Instance.TogglePause();
     }
 
@@ -237,17 +234,10 @@ public class UIManager : MonoBehaviour
 
     public void OnClickNextLevel()
     {
-        if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "Nivel 2")
-        {
-            Time.timeScale = 1f;
-            UnityEngine.SceneManagement.SceneManager.LoadScene("CUT_02_PapelMagicoEscape");
-            return;
-        }
-
-        if (SystemManager.Instance != null)
-            SystemManager.Instance.NextScene();
+        if (isProcessing || SystemManager.Instance == null) return;
+        isProcessing = true;
+        SystemManager.Instance.NextScene();
     }
-
 
     public void OnClickMainMenu()
     {

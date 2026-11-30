@@ -20,6 +20,7 @@ public sealed class Nivel1HUD : MonoBehaviour
     private readonly Outline[] borders = new Outline[3];
     private readonly InputAction[] actions = new InputAction[3];
     private Nivel1SprintButton sprintButton;
+    private InputAction pointerAttack;
     private static readonly Color panelColor = new(.09f, .075f, .10f, .92f);
     private static readonly Color pressedColor = new(.025f, .02f, .035f, 1f);
     private Image attackIcon;
@@ -43,6 +44,7 @@ public sealed class Nivel1HUD : MonoBehaviour
         arrow.enabled = false;
         var input = combat.GetComponent<PlayerInput>().actions;
         actions[0] = input.FindAction("Player/Attack", true);
+        pointerAttack = input.FindAction("Player/PointerAttack", true);
         actions[1] = input.FindAction("Player/Interact", true);
         actions[2] = input.FindAction("Player/Sprint", true);
         attackLabel = Card(0, "Attack", "CLIC IZQ.", "Atacar", out attackIcon);
@@ -136,8 +138,7 @@ public sealed class Nivel1HUD : MonoBehaviour
         for (int i = 0; i < borders.Length; i++)
         {
             bool pressed = actions[i].IsPressed();
-            if (i == 0 && sprintButton.ContainsMouse() && Mouse.current.leftButton.isPressed)
-                pressed = Keyboard.current != null && Keyboard.current.spaceKey.isPressed;
+            if (i == 0) pressed |= pointerAttack.IsPressed() && !sprintButton.ContainsMouse();
             if (i == 2) pressed |= sprintButton.Held;
             var border = borders[i];
             if (pressed == border.enabled) continue;

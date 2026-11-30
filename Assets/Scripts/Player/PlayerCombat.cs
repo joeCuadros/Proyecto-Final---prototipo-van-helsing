@@ -1,8 +1,10 @@
 using System;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public enum WeaponType { Dagger, WoodenStake, SilverBullet, HolyWater }
 
+[DefaultExecutionOrder(-20)]
 public class PlayerCombat : MonoBehaviour
 {
 
@@ -46,6 +48,10 @@ public class PlayerCombat : MonoBehaviour
 
     private PlayerMovement movement;
     private PlayerCarryCivilian carry;
+    private InputAction pointerAttack;
+    private PlayerAimGuide aimGuide;
+    public bool IsAiming { get; private set; }
+    public Vector2 AttackDirection => attackDirection;
     private Vector2 attackDirection = Vector2.down;
     public event Action<WeaponType> OnAttackFired;
 
@@ -56,6 +62,9 @@ public class PlayerCombat : MonoBehaviour
     }
     void Start()
     {
+        var playerInput = GetComponent<PlayerInput>();
+        if (playerInput)
+            pointerAttack = playerInput.actions.FindAction("Player/PointerAttack", true);
         VHTowerInvestigationGrid.ConfigureSword(this);
 
         UpdateWeaponsUI();
@@ -68,12 +77,13 @@ public class PlayerCombat : MonoBehaviour
 
     void OnDisable()
     {
+        CancelAim();
         if (movement != null)
             movement.OnDirectionChanged -= UpdateAttackDirection;
     }
     void UpdateAttackDirection(Vector2 direction)
     {
-        if (direction != Vector2.zero)
+        if (!IsAiming && direction != Vector2.zero)
             attackDirection = direction.normalized;
     }
 
@@ -88,6 +98,7 @@ public class PlayerCombat : MonoBehaviour
         // TowerLockSwordSlot
         if (VHTowerInvestigationGrid.IsTower(this)) weaponToEquip = WeaponType.Dagger;
 
+        if (currentWeapon != weaponToEquip) CancelAim();
         currentWeapon = weaponToEquip;
         Debug.Log($"Combat: Has equipado -> {currentWeapon}"); // Mandar a UI
         UpdateWeaponsUI();
@@ -96,9 +107,80 @@ public class PlayerCombat : MonoBehaviour
     // LOGICA DE ATAQUE
     void OnAttack()
     {
-        if (Nivel1SprintButton.ConsumesAttackClick()) return;
-        if (carry != null && carry.IsCarrying)
+        if (IsAiming || !CanAttack()) return;
+        if (currentWeapon == WeaponType.SilverBullet) UpdateMouseDirection();
+        Fire();
+    }
+
+    private void Update()
+    {
+        if (pointerAttack == null || !pointerAttack.enabled || !CanAttack() || Mouse.current == null)
+        {
+            CancelAim();
             return;
+        }
+
+        if (pointerAttack.WasPressedThisFrame() && !Nivel1SprintButton.ConsumesAttackClick())
+        {
+            if (currentWeapon != WeaponType.SilverBullet)
+            {
+                Fire();
+                return;
+            }
+
+            IsAiming = silverBullets > 0 && bulletPrefab && Camera.main;
+        }
+
+        if (!IsAiming) return;
+        if (currentWeapon != WeaponType.SilverBullet || silverBullets <= 0 || !bulletPrefab)
+        {
+            CancelAim();
+            return;
+        }
+
+        UpdateMouseDirection();
+        if (pointerAttack.WasReleasedThisFrame())
+        {
+            CancelAim();
+            Fire();
+        }
+        else if (pointerAttack.IsPressed())
+        {
+            if (!aimGuide) aimGuide = gameObject.AddComponent<PlayerAimGuide>();
+            aimGuide.Show(attackDirection, bulletPrefab.maxDistance, bulletPrefab.obstacleLayer);
+        }
+        else
+        {
+            CancelAim();
+        }
+    }
+
+    private bool CanAttack() => Time.timeScale > 0f && (!carry || !carry.IsCarrying);
+
+    private void UpdateMouseDirection()
+    {
+        var camera = Camera.main;
+        if (!camera || Mouse.current == null) return;
+        Ray ray = camera.ScreenPointToRay(Mouse.current.position.ReadValue());
+        var plane = new Plane(Vector3.forward, transform.position);
+        if (!plane.Raycast(ray, out float distance)) return;
+        Vector2 delta = ray.GetPoint(distance) - transform.position;
+        if (delta.sqrMagnitude > .0001f) attackDirection = delta.normalized;
+    }
+
+    private void CancelAim()
+    {
+        IsAiming = false;
+        if (aimGuide) aimGuide.Hide();
+    }
+
+    private void OnApplicationFocus(bool focused)
+    {
+        if (!focused) CancelAim();
+    }
+
+    private void Fire()
+    {
         if (VHTowerInvestigationGrid.IsTower(this))
         {
             if (Time.timeScale <= 0f || Time.time < nextActionTime) return;
@@ -124,7 +206,7 @@ public class PlayerCombat : MonoBehaviour
                 UseWoodenStake();
                 break;
             case WeaponType.SilverBullet:
-                if (silverBullets <= 0) return;
+                if (silverBullets <= 0 || !bulletPrefab) return;
                 UseSilverBullet();
                 break;
             case WeaponType.HolyWater:

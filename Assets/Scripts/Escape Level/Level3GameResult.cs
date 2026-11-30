@@ -78,7 +78,14 @@ public class Level3GameResult : MonoBehaviour
                 : "NIVEL 3 TERMINADO: GAME OVER"
         );
 
-        // Detener la partida.
+        if (SystemManager.Instance != null)
+        {
+            if (victory) SystemManager.Instance.Victory();
+            else SystemManager.Instance.GameOver();
+            return;
+        }
+
+        // Respaldo para una escena de prueba sin SystemManager.
         Time.timeScale = 0f;
 
         PlayerInput input =
@@ -108,6 +115,11 @@ public class Level3GameResult : MonoBehaviour
 
     public void RestartLevel()
     {
+        if (SystemManager.Instance != null)
+        {
+            SystemManager.Instance.RestartScene();
+            return;
+        }
         Time.timeScale = 1f;
 
         SceneManager.LoadScene(

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 
-// Only attached by the Nivel 1 scene. The atlas imports carry the old body height and pivot.
+// Shared visual rig for vampires and werewolves, and the rescue civilians of Nivel 1.
 public sealed class Nivel1Actor : MonoBehaviour
 {
     private static readonly Dictionary<string, Sprite[]> strips = new();
@@ -21,6 +21,7 @@ public sealed class Nivel1Actor : MonoBehaviour
     private CivilRescueMember member;
     private SpriteRenderer pose;
     private bool windingUp;
+    private bool interruptsAttack;
     private float attackStarted;
     public static void ReleaseSheets() => strips.Clear();
     private float attackTail;
@@ -37,8 +38,13 @@ public sealed class Nivel1Actor : MonoBehaviour
         if (oldAnimator) oldAnimator.enabled = false;
         if (ai is EnemyVampire)
         {
-            body.enabled = false;
-            body = transform.Find("Cuerpo").GetComponent<SpriteRenderer>();
+            var child = transform.Find("Cuerpo");
+            var childRenderer = child ? child.GetComponent<SpriteRenderer>() : null;
+            if (childRenderer)
+            {
+                if (body) body.enabled = false;
+                body = childRenderer;
+            }
         }
         normal = body.color;
         folder = civil ? "civil" : ai is EnemyVampire ? "vampiro_comun" : "werewolf";
@@ -96,9 +102,13 @@ public sealed class Nivel1Actor : MonoBehaviour
         staggered = true;
         windingUp = false;
         attackTail = 0;
-        ai.currentState = AIBase.EnemyState.Stun;
-        ai.enabled = false;
-        physicsBody.linearVelocity = Vector2.zero;
+        interruptsAttack = Nivel1Audio.Active;
+        if (interruptsAttack)
+        {
+            ai.currentState = AIBase.EnemyState.Stun;
+            ai.enabled = false;
+            physicsBody.linearVelocity = Vector2.zero;
+        }
         pose.sprite = body.sprite;
         pose.flipX = body.flipX;
         pose.enabled = true;
@@ -121,8 +131,11 @@ public sealed class Nivel1Actor : MonoBehaviour
             pose.enabled = false;
             body.forceRenderingOff = false;
             strip = null;
-            ai.currentState = AIBase.EnemyState.Seek; // Re-enter approach and wind-up after every interruption.
-            ai.enabled = true;
+            if (interruptsAttack)
+            {
+                ai.currentState = AIBase.EnemyState.Seek;
+                ai.enabled = true;
+            }
         }
 
         if (ai.currentState == AIBase.EnemyState.Die) return;

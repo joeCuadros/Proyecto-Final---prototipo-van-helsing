@@ -44,7 +44,8 @@ public class PlayerAnimation : MonoBehaviour
     {
         if (Time.timeScale <= 0f) return;
         Vector2 input = move.ReadValue<Vector2>();
-        if (input != Vector2.zero) facing = input;
+        if (combat.IsAiming) facing = combat.AttackDirection;
+        else if (input != Vector2.zero) facing = input;
         if (stats.hasShield && !shield) OneShot("Praying", .7f, false);
         shield = stats.hasShield;
         if (Time.time >= actionEnds) AnimateLocomotion(input);
@@ -69,8 +70,7 @@ public class PlayerAnimation : MonoBehaviour
 
     private void Attack(WeaponType weapon)
     {
-        Vector2 input = move.ReadValue<Vector2>();
-        if (input != Vector2.zero) facing = input;
+        facing = combat.AttackDirection;
         bool left = facing.x < 0f;
         switch (weapon)
         {
