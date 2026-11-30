@@ -1,0 +1,548 @@
+fileFormatVersion: 2
+guid: 2df9bd20574a04a4698ebd233bcacf07
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7402867544696682284
+    second: Adjust_0
+  - first:
+      213: 1542411857683188052
+    second: Adjust_1
+  - first:
+      213: 4609508059225322198
+    second: Adjust_2
+  - first:
+      213: 597969819632750257
+    second: Adjust_3
+  - first:
+      213: 6394519172420217103
+    second: Adjust_4
+  - first:
+      213: 3720035632434788426
+    second: Adjust_5
+  - first:
+      213: -6462839912205027100
+    second: Adjust_6
+  - first:
+      213: 243368904860419772
+    second: Adjust_7
+  - first:
+      213: -433735247135134205
+    second: Adjust_8
+  - first:
+      213: 3822172224568190745
+    second: Adjust_9
+  - first:
+      213: -4668936500818462943
+    second: Adjust_10
+  - first:
+      213: 1938975816592092143
+    second: Adjust_11
+  - first:
+      213: -1317300386875971626
+    second: Adjust_12
+  - first:
+      213: -2683040413465817319
+    second: Adjust_13
+  - first:
+      213: 8089886386164086168
+    second: Adjust_14
+  - first:
+      213: 8380187588447538505
+    second: Adjust_15
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Adjust_0
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 2328
+        width: 284
+        height: 713
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c27f9e05fc44cb660800000000000000
+      internalID: 7402867544696682284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Adjust_1
+      rect:
+        serializedVersion: 2
+        x: 962
+        y: 2327
+        width: 286
+        height: 713
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4598e8a996fb76510800000000000000
+      internalID: 1542411857683188052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Adjust_2
+      rect:
+        serializedVersion: 2
+        x: 1724
+        y: 2327
+        width: 311
+        height: 711
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d2fc6b582348ff30800000000000000
+      internalID: 4609508059225322198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Adjust_3
+      rect:
+        serializedVersion: 2
+        x: 2483
+        y: 2327
+        width: 316
+        height: 709
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1be4d9df16a6c4800800000000000000
+      internalID: 597969819632750257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Adjust_4
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 1559
+        width: 305
+        height: 709
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f092885ce45edb850800000000000000
+      internalID: 6394519172420217103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Adjust_5
+      rect:
+        serializedVersion: 2
+        x: 945
+        y: 1559
+        width: 304
+        height: 709
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a483217b2b830a330800000000000000
+      internalID: 3720035632434788426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Adjust_6
+      rect:
+        serializedVersion: 2
+        x: 1718
+        y: 1559
+        width: 297
+        height: 709
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e87dc867516f46a0800000000000000
+      internalID: -6462839912205027100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Adjust_7
+      rect:
+        serializedVersion: 2
+        x: 2494
+        y: 1559
+        width: 289
+        height: 709
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb6c493cabe906300800000000000000
+      internalID: 243368904860419772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Adjust_8
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 791
+        width: 283
+        height: 709
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30ea1fb37101bf9f0800000000000000
+      internalID: -433735247135134205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Adjust_9
+      rect:
+        serializedVersion: 2
+        x: 964
+        y: 790
+        width: 283
+        height: 710
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91760c333651b0530800000000000000
+      internalID: 3822172224568190745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Adjust_10
+      rect:
+        serializedVersion: 2
+        x: 1727
+        y: 790
+        width: 310
+        height: 711
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1273cd55dfa943fb0800000000000000
+      internalID: -4668936500818462943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Adjust_11
+      rect:
+        serializedVersion: 2
+        x: 2488
+        y: 791
+        width: 324
+        height: 712
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: feb6b086b30a8ea10800000000000000
+      internalID: 1938975816592092143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Adjust_12
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 23
+        width: 305
+        height: 713
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d7e5c9074208bde0800000000000000
+      internalID: -1317300386875971626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Adjust_13
+      rect:
+        serializedVersion: 2
+        x: 942
+        y: 24
+        width: 305
+        height: 712
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91f4a5595fce3cad0800000000000000
+      internalID: -2683040413465817319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Adjust_14
+      rect:
+        serializedVersion: 2
+        x: 1717
+        y: 23
+        width: 298
+        height: 713
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89534906ecc054070800000000000000
+      internalID: 8089886386164086168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Adjust_15
+      rect:
+        serializedVersion: 2
+        x: 2496
+        y: 23
+        width: 287
+        height: 713
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94d8d8826386c4470800000000000000
+      internalID: 8380187588447538505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Adjust_0: 7402867544696682284
+      Adjust_1: 1542411857683188052
+      Adjust_10: -4668936500818462943
+      Adjust_11: 1938975816592092143
+      Adjust_12: -1317300386875971626
+      Adjust_13: -2683040413465817319
+      Adjust_14: 8089886386164086168
+      Adjust_15: 8380187588447538505
+      Adjust_2: 4609508059225322198
+      Adjust_3: 597969819632750257
+      Adjust_4: 6394519172420217103
+      Adjust_5: 3720035632434788426
+      Adjust_6: -6462839912205027100
+      Adjust_7: 243368904860419772
+      Adjust_8: -433735247135134205
+      Adjust_9: 3822172224568190745
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
