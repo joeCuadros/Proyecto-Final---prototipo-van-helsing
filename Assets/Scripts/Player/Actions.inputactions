@@ -211,7 +211,18 @@
                 {
                     "name": "",
                     "id": "3042c092-d058-4f97-8482-d87d52cc0518",
-                    "path": "<Keyboard>/shift",
+                    "path": "<Keyboard>/leftShift",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Sprint",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "11ce843c-de39-537e-b69c-35de13555a5d",
+                    "path": "<Keyboard>/rightShift",
                     "interactions": "",
                     "processors": "",
                     "groups": "",

@@ -1,120 +1,116 @@
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class PlayerAnimation : MonoBehaviour
 {
-    private PlayerMovement movement;
-    private PlayerCombat combat;
     private Animator animator;
-    private SpriteRenderer spriteRenderer;
+    private SpriteRenderer body;
+    private PlayerCombat combat;
+    private PlayerStats stats;
+    private PlayerMovement movement;
+    private InputAction move;
     public AudioClip sprintClip;
-    public bool ExternalVisuals { private get; set; }
 
-    void Awake()
+    private Vector2 facing = Vector2.down;
+    private readonly Dictionary<string, float> lengths = new();
+    private string locomotionState;
+    private float actionEnds;
+    private bool shield;
+    private bool FacingSide => Mathf.Abs(facing.x) >= Mathf.Abs(facing.y);
+
+    private void Awake()
     {
-        movement = GetComponent<PlayerMovement>();
-        combat = GetComponent<PlayerCombat>();
         animator = GetComponent<Animator>();
-        spriteRenderer = GetComponent<SpriteRenderer>();
+        body = GetComponent<SpriteRenderer>();
+        combat = GetComponent<PlayerCombat>();
+        stats = GetComponent<PlayerStats>();
+        movement = GetComponent<PlayerMovement>();
+        move = GetComponent<PlayerInput>().actions.FindAction("Player/Move", true);
+        foreach (var clip in animator.runtimeAnimatorController.animationClips)
+            lengths[clip.name] = clip.length;
     }
 
-    void OnEnable()
+    private void OnEnable()
     {
-        if (movement != null)
+        locomotionState = null;
+        actionEnds = 0f;
+        shield = stats.hasShield;
+        combat.OnAttackFired += Attack;
+        stats.Damaged += Hurt;
+    }
+
+    private void Update()
+    {
+        if (Time.timeScale <= 0f) return;
+        Vector2 input = move.ReadValue<Vector2>();
+        if (input != Vector2.zero) facing = input;
+        if (stats.hasShield && !shield) OneShot("Praying", .7f, false);
+        shield = stats.hasShield;
+        if (Time.time >= actionEnds) AnimateLocomotion(input);
+    }
+
+    private void AnimateLocomotion(Vector2 input)
+    {
+        bool side = FacingSide;
+        body.flipX = side && facing.x < 0f;
+        bool moving = input.sqrMagnitude > .001f;
+        bool running = moving && movement.IsActuallySprinting;
+        string direction = side ? "Side" : facing.y > 0f ? "Up" : "Down";
+        string state = (running ? "Run" : "Walk") + direction;
+        bool resetCycle = locomotionState != state || (!moving && animator.speed > 0f);
+        animator.speed = moving ? 1f : 0f;
+        if (!resetCycle) return;
+
+        animator.Play(state, 0, 0f);
+        if (!moving) animator.Update(0f);
+        locomotionState = state;
+    }
+
+    private void Attack(WeaponType weapon)
+    {
+        Vector2 input = move.ReadValue<Vector2>();
+        if (input != Vector2.zero) facing = input;
+        bool left = facing.x < 0f;
+        switch (weapon)
         {
-            movement.OnDirectionChanged += UpdateMoveAnimation;
-        }
-        if (combat != null)
-        {
-            combat.OnAttackFired += TriggerAttackAnimation;
+            case WeaponType.Dagger: OneShot("Dagger", .38f, left); break;
+            case WeaponType.SilverBullet: OneShot("Shoot", .38f, left); break;
+            case WeaponType.HolyWater: OneShot("AguaBendita", .55f, left); break;
+            case WeaponType.WoodenStake:
+                string aim = FacingSide ? left ? "BallestaIzquierda" : "BallestaDerecha" :
+                    facing.y > 0f ? "BallestaArriba" : "BallestaAbajo";
+                OneShot(aim, .52f, false);
+                break;
         }
     }
 
-    void OnDisable()
+    private void Hurt(int amount) => OneShot("Dañado", .38f, facing.x < 0f);
+
+    private void OneShot(string state, float duration, bool flip)
     {
-        if (movement != null)
-        {
-            movement.OnDirectionChanged -= UpdateMoveAnimation;
-        }
-        if (combat != null)
-        {
-            combat.OnAttackFired -= TriggerAttackAnimation;
-        }
-        if (AudioManager.Instance != null)
-            AudioManager.Instance.StopLoopSFX();
+        body.flipX = flip;
+        locomotionState = null;
+        actionEnds = Time.time + duration;
+        animator.speed = lengths[state] / duration;
+        animator.Play(state, 0, 0f);
     }
 
     private void LateUpdate()
-        {
-            bool shouldPlay =
-                movement != null &&
-                movement.IsActuallySprinting &&
-                Time.timeScale > 0f;
-
-            UpdateSprintAnimation(shouldPlay);
-        }
-
-    private void UpdateMoveAnimation(Vector2 dir)
     {
-        if (ExternalVisuals) return;
-        AnimatorStateInfo state = animator.GetCurrentAnimatorStateInfo(0); // animacion actual
-                                                                           
-        if (!(state.IsName("Beside") || state.IsName("Up") || state.IsName("Down"))) 
-            return; // Solo cambiar estados de movimiento
+        var audio = AudioManager.Instance;
+        if (!audio) return;
 
-        
-        // Ariba o abajo
-        if (dir.x != 0)
-        {
-            if (!state.IsName("Beside")) animator.Play("Beside");
-
-            if (spriteRenderer != null)
-                spriteRenderer.flipX = dir.x < 0;
-            return;
-        }
-
-
-        // Segun direccion
-        if (dir.y > 0)
-        {
-            if (!state.IsName("Down")) animator.Play("Down");
-        }
+        if (movement.IsActuallySprinting && Time.timeScale > 0f && sprintClip)
+            audio.PlayLoopSFX(sprintClip);
         else
-        {
-            if (!state.IsName("Up")) animator.Play("Up");
-        }
+            audio.StopLoopSFX();
     }
 
-    private void UpdateSprintAnimation(bool isSprinting)
-        {
-            if (AudioManager.Instance == null)
-                return;
-
-            if (isSprinting && sprintClip != null)
-                AudioManager.Instance.PlayLoopSFX(sprintClip);
-            else
-                AudioManager.Instance.StopLoopSFX();
-        }
-
-    private void TriggerAttackAnimation(WeaponType weaponUsed)
+    private void OnDisable()
     {
-        if (ExternalVisuals) return;
-        switch (weaponUsed)
-        {
-            case WeaponType.Dagger:
-                animator.Play("Daga");
-                break;
-
-            case WeaponType.SilverBullet:
-                animator.Play("Shoot");
-                break;
-
-            case WeaponType.WoodenStake:
-                animator.Play("Shoot");
-                break;
-
-            default:
-                Debug.Log($"Atacando con {weaponUsed}");
-                break;
-        }
+        if (combat) combat.OnAttackFired -= Attack;
+        if (stats) stats.Damaged -= Hurt;
+        if (AudioManager.Instance) AudioManager.Instance.StopLoopSFX();
     }
 }

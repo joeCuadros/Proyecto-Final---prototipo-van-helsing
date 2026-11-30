@@ -11,7 +11,6 @@ public sealed class Nivel1Rescate : MonoBehaviour
     private float zoom, zoomVelocity, originalZoom;
     private PlayerCombat player;
     private Civilian[] civilians;
-    [SerializeField] private RuntimeAnimatorController playerController;
 
     private void Awake()
     {
@@ -38,7 +37,6 @@ public sealed class Nivel1Rescate : MonoBehaviour
         player = FindFirstObjectByType<PlayerCombat>();
         civilians = FindObjectsByType<Civilian>(FindObjectsSortMode.None);
         Array.Sort(civilians, (a,b) => string.CompareOrdinal(a.name,b.name));
-        player.gameObject.AddComponent<Nivel1PlayerVisual>().Initialize(playerController);
         var arrow = Resources.LoadAll<Sprite>("N1/UI/Arrow")[0];
         var hud = UIManager.Instance.modalHUD;
         hud.AddComponent<Nivel1HUD>().Initialize(view, player, civilians, FindObjectsByType<AIBase>(FindObjectsSortMode.None), arrow);

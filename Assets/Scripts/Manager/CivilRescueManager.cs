@@ -10,6 +10,8 @@ public class CivilRescueManager : MonoBehaviour
     [Header("Objetivo de rescate")]
     [Range(0f, 1f)]
     public float requiredRescueRatio = 0.70f;
+    [SerializeField, Min(0), Tooltip("Cantidad fija para ganar. Cero usa el porcentaje de rescate.")]
+    private int requiredRescueCount;
 
     [Header("Interfaz")]
     public TextMeshProUGUI rescuedText;
@@ -60,9 +62,9 @@ public class CivilRescueManager : MonoBehaviour
 
         totalCivilians = registered.Count;
 
-        requiredCivilians = Mathf.CeilToInt(
-            totalCivilians * requiredRescueRatio
-        );
+        requiredCivilians = requiredRescueCount > 0
+            ? requiredRescueCount
+            : Mathf.CeilToInt(totalCivilians * requiredRescueRatio);
 
         initialized = true;
 
@@ -151,7 +153,7 @@ public class CivilRescueManager : MonoBehaviour
         {
             finished = true;
 
-            Debug.Log("Ya no es posible rescatar al 70 %.");
+            Debug.Log($"Ya no es posible rescatar a {requiredCivilians} civiles.");
 
             if (SystemManager.Instance != null)
                 SystemManager.Instance.GameOver();
