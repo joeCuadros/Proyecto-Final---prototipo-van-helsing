@@ -57,6 +57,9 @@ namespace VHCinematics
         private Texture2D _shadowTexture;
         private Sprite _shadowSprite;
         private VHPrayerSequence _prayer;
+        private bool _showingMotherMemory;
+        private Coroutine _motherMemoryFade;
+        private const float MotherMemoryFadeDuration = 2f;
         private const float NativeFps = 6.858f;
 
         private void ConfigureStaging()
@@ -169,6 +172,7 @@ namespace VHCinematics
             public string RightAnim;
             public bool ShowPaper;
             public bool Pray;
+            public bool ShowMotherMemory;
             public string Music;
             public string Ambience;
             public string Sfx;
@@ -224,6 +228,7 @@ namespace VHCinematics
         {
             if (_leaving) return;
             StopAllCoroutines();
+            _motherMemoryFade = null;
             ClosePrayer();
             if (dialogueText != null) dialogueText.CompleteNow();
             if (uiSource != null) uiSource.PlayOneShot(LoadAudio("Audio/SFX_Click"), 0.8f);
@@ -262,6 +267,18 @@ namespace VHCinematics
         private IEnumerator ShowStep(int stepIndex, bool instantBackground)
         {
             _busy = true;
+            if (_showingMotherMemory)
+            {
+                if (_motherMemoryFade != null)
+                {
+                    StopCoroutine(_motherMemoryFade);
+                    _motherMemoryFade = null;
+                }
+                yield return FadeCanvas(paperOverlayGroup, paperOverlayGroup.alpha, 0f, MotherMemoryFadeDuration,
+                    smooth: true);
+                _showingMotherMemory = false;
+            }
+
             _index = Mathf.Clamp(stepIndex, 0, _steps.Count - 1);
             CutsceneStep step = _steps[_index];
 
@@ -284,7 +301,7 @@ namespace VHCinematics
             if (bg != null && backgroundImage != null)
             {
                 if (instantBackground) backgroundImage.sprite = bg;
-                else yield return CrossfadeImage(backgroundImage, bg, 0.35f);
+                else if (backgroundImage.sprite != bg) yield return CrossfadeImage(backgroundImage, bg, 0.35f);
             }
 
             float heroScale = step.Background == "DungeonEntrance" ? .8f : 1f;
@@ -318,12 +335,13 @@ namespace VHCinematics
                     paperOverlayImage.rectTransform.localScale = Vector3.one * 0.92f;
                     yield return FadeAndScale(paperOverlayGroup, paperOverlayImage.rectTransform, 0f, 1f, 0.92f, step.PaperScale <= 0f ? 1f : step.PaperScale, 0.55f);
                 }
-                else
+                else if (paperOverlayGroup.alpha > 0f)
                 {
                     yield return FadeCanvas(paperOverlayGroup, paperOverlayGroup.alpha, 0f, 0.25f);
                 }
             }
 
+            if (step.ShowMotherMemory) ShowMotherMemory();
             if (dialogueText != null) dialogueText.Play(step.Dialogue);
             if (step.Pray)
             {
@@ -333,6 +351,31 @@ namespace VHCinematics
                 _prayer.Begin(titleText != null ? titleText.font : null, OnPrayerComplete);
             }
             _busy = false;
+        }
+
+        private void ShowMotherMemory()
+        {
+            if (paperOverlayImage == null || paperOverlayGroup == null) return;
+            Sprite portrait = LoadSprite("Overlays/MotherMemory");
+            if (portrait == null) return;
+
+            // Keep the portrait inside the upper gap between the two actors.
+            RectTransform rect = paperOverlayImage.rectTransform;
+            rect.anchorMin = new Vector2(.408f, .64f);
+            rect.anchorMax = new Vector2(.592f, .89f);
+            rect.offsetMin = rect.offsetMax = Vector2.zero;
+            rect.localScale = Vector3.one;
+            paperOverlayImage.sprite = portrait;
+            paperOverlayImage.overrideSprite = null;
+            paperOverlayImage.type = Image.Type.Simple;
+            paperOverlayImage.preserveAspect = true;
+            paperOverlayImage.color = Color.white;
+            paperOverlayImage.raycastTarget = false;
+            paperOverlayGroup.blocksRaycasts = false;
+            paperOverlayGroup.interactable = false;
+            _showingMotherMemory = true;
+            _motherMemoryFade = StartCoroutine(FadeCanvas(paperOverlayGroup, 0f, .52f, MotherMemoryFadeDuration,
+                smooth: true));
         }
 
         private void OnPrayerComplete()
@@ -464,13 +507,14 @@ namespace VHCinematics
             source.volume = targetVolume;
         }
 
-        private IEnumerator FadeCanvas(CanvasGroup group, float from, float to, float duration)
+        private IEnumerator FadeCanvas(CanvasGroup group, float from, float to, float duration, bool smooth = false)
         {
             if (group == null) yield break;
             group.alpha = from;
             for (float t = 0f; t < duration; t += Time.unscaledDeltaTime)
             {
-                group.alpha = Mathf.Lerp(from, to, t / duration);
+                float progress = t / duration;
+                group.alpha = smooth ? Mathf.SmoothStep(from, to, progress) : Mathf.Lerp(from, to, progress);
                 yield return null;
             }
             group.alpha = to;
@@ -518,7 +562,13 @@ namespace VHCinematics
                 case VHCutsceneId.EntreRescateYTorre:
                     return new List<CutsceneStep>
                     {
-                        new CutsceneStep{ Title = "INTERLUDIO · RUMBO A LA TORRE", Speaker = "Aldeano", Dialogue = "Gracias por salvarnos. Cuando entres en la mazmorra, haz un rezo.", Background = "Tower", LeftAnim = "CV_Talk", RightAnim = "VH_Idle", Music = "Music_Dracula", Ambience = "Ambience_Village", Sfx = "SFX_Tower" },
+                        new CutsceneStep { Title = "INTERLUDIO · RUMBO A LA TORRE", Speaker = "Aldeano", Dialogue = "Gracias por sacarnos de allí. Mi madre siempre rezaba en el umbral de la mazmorra por los que no volvieron. Si va a bajar, deténgase allí un momento.", Background = "Tower", LeftAnim = "CV_Talk", RightAnim = "VH_Idle", Music = "Music_Dracula", Ambience = "Ambience_Village", Sfx = "SFX_Tower" },
+                        new CutsceneStep { Title = "INTERLUDIO · RUMBO A LA TORRE", Speaker = "Van Helsing", Dialogue = "¿Para qué? Dudo que un rezo me abra la puerta.", Background = "Tower", LeftAnim = "CV_Nervous", RightAnim = "VH_Talk" },
+                        new CutsceneStep { Title = "INTERLUDIO · RUMBO A LA TORRE", Speaker = "Aldeano", Dialogue = "Ella decía que alguien escucha del otro lado. Y que quien reza por los demás recibe un don para el camino. Nunca me dijo cuál.", Background = "Tower", LeftAnim = "CV_Talk", RightAnim = "VH_Think", ShowMotherMemory = true },
+                        new CutsceneStep { Title = "INTERLUDIO · RUMBO A LA TORRE", Speaker = "Van Helsing", Dialogue = "Entonces rezaré por ellos. Gracias por contármelo.", Background = "Tower", LeftAnim = "CV_Nervous", RightAnim = "VH_Talk" },
+                        new CutsceneStep { Title = "INTERLUDIO · RUMBO A LA TORRE", Speaker = "Van Helsing", Dialogue = "Por cierto, ¿cómo te llamas?", Background = "Tower", LeftAnim = "CV_Nervous", RightAnim = "VH_Talk" },
+                        new CutsceneStep { Title = "INTERLUDIO · RUMBO A LA TORRE", Speaker = "Aldeano", Dialogue = "Elliott. Me llamo Elliott.", Background = "Tower", LeftAnim = "CV_Talk", RightAnim = "VH_Idle" },
+                        new CutsceneStep { Title = "INTERLUDIO · RUMBO A LA TORRE", Speaker = "Van Helsing", Dialogue = "Gracias, Elliott. Nos vemos.", Background = "Tower", LeftAnim = "CV_Nervous", RightAnim = "VH_Talk" },
                         new CutsceneStep{ Title = "ENTRADA DE LA MAZMORRA", Speaker = "Narrador", Dialogue = "Van Helsing se arrodilló sobre la piedra fría y juntó las manos.", Background = "DungeonEntrance", LeftAnim = "VH_Prayer", Pray = true, Music = "VH_Rezo_Loop", Ambience = "Ambience_Castle" },
                         new CutsceneStep{ Title = "ENTRADA DE LA MAZMORRA", Speaker = "Narrador", Dialogue = "Al terminar el rezo, una figura alada surgió entre las sombras. En su mano brillaba la espada de plata.", Background = "DungeonEntrance", LeftAnim = "VH_Shocked", RightAnim = "Angel_Idle", Music = "Music_Dracula", Sfx = "SFX_MagicReveal" },
                         new CutsceneStep{ Title = "ENTRADA DE LA MAZMORRA", Speaker = "Ángel", Dialogue = "Toma la espada. La plata abrirá tu camino por la torre. Úsala para que el pueblo pueda ver otro amanecer.", Background = "DungeonEntrance", LeftAnim = "VH_Idle", RightAnim = "Angel_Sword", Sfx = "SFX_Twinkle" },
