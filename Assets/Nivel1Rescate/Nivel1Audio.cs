@@ -134,6 +134,11 @@ public sealed class Nivel1Audio : MonoBehaviour
             "vampiro_comun" => 0.16088f,
             "aullido_hombre_lobo_de_fondo" => 0.19253f,
             "Music_Dracula" => 0.28000f,
+            "CirculoSal" => 1.00000f,
+            "CivilEntendido" => 1.00000f,
+            "LoboImpacto" => 0.32734f,
+            "Refugio" => 0.20654f,
+            "VampiroImpacto" => 0.38459f,
             _ => .10f
         };
     }

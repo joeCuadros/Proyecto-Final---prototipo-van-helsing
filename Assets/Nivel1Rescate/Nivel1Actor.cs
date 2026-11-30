@@ -24,6 +24,8 @@ public sealed class Nivel1Actor : MonoBehaviour
     private float attackStarted;
     public static void ReleaseSheets() => strips.Clear();
     private float attackTail;
+    private float lastCivilHit = float.NegativeInfinity;
+    public bool ShowingCivilHit => Time.time - lastCivilHit < .35f;
 
     private void Awake()
     {
@@ -83,6 +85,7 @@ public sealed class Nivel1Actor : MonoBehaviour
     {
         if (civil)
         {
+            lastCivilHit = Time.time;
             if (Nivel1Audio.Active && ai.CurrentHealth > 0)
                 Nivel1Audio.Active.Cry(civil, hurtVoice);
             return;

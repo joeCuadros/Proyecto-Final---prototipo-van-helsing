@@ -11,10 +11,7 @@ public sealed class Nivel1Rescate : MonoBehaviour
     private float zoom, zoomVelocity, originalZoom;
     private PlayerCombat player;
     private Civilian[] civilians;
-    private DijkstraGrid2D grid;
-    private readonly SpriteRenderer[] trail = new SpriteRenderer[7];
-    private float nextTrailUpdate;
-    private int visibleTrail;
+    [SerializeField] private RuntimeAnimatorController playerController;
 
     private void Awake()
     {
@@ -41,21 +38,10 @@ public sealed class Nivel1Rescate : MonoBehaviour
         player = FindFirstObjectByType<PlayerCombat>();
         civilians = FindObjectsByType<Civilian>(FindObjectsSortMode.None);
         Array.Sort(civilians, (a,b) => string.CompareOrdinal(a.name,b.name));
-        grid = GetComponent<DijkstraGrid2D>();
+        player.gameObject.AddComponent<Nivel1PlayerVisual>().Initialize(playerController);
         var arrow = Resources.LoadAll<Sprite>("N1/UI/Arrow")[0];
-        for (int i = 0; i < trail.Length; i++)
-        {
-            var go = new GameObject("Camino al refugio " + (i + 1));
-            go.transform.SetParent(transform, false);
-            go.transform.localScale = Vector3.one * .78f;
-            var sr = go.AddComponent<SpriteRenderer>();
-            sr.sprite = arrow;
-            sr.sortingOrder = 1;
-            sr.enabled = false;
-            trail[i] = sr;
-        }
         var hud = UIManager.Instance.modalHUD;
-        hud.AddComponent<Nivel1HUD>().Initialize(view, player, civilians, arrow);
+        hud.AddComponent<Nivel1HUD>().Initialize(view, player, civilians, FindObjectsByType<AIBase>(FindObjectsSortMode.None), arrow);
     }
 
     private void LateUpdate()
@@ -68,45 +54,7 @@ public sealed class Nivel1Rescate : MonoBehaviour
                 zoom = Mathf.Clamp(zoom - .65f * Mathf.Sign(wheel), originalZoom * .60f, originalZoom * 1.8f);
         }
         view.orthographicSize = Mathf.SmoothDamp(view.orthographicSize, zoom, ref zoomVelocity, .11f);
-        if (Time.time >= nextTrailUpdate)
-        {
-            nextTrailUpdate = Time.time + .18f;
-            UpdateTrail();
-        }
-        for (int i = 0; i < visibleTrail; i++)
-        {
-            float distance = Vector2.Distance(player.transform.position, trail[i].transform.position);
-            float pulse = Mathf.SmoothStep(0, 1, .5f + .5f * Mathf.Sin(Time.time * 3.4f - i * .8f));
-            float alpha = .75f * pulse * (1 - Mathf.InverseLerp(2.8f, 5, distance));
-            trail[i].color = new Color(.48f, .96f, .81f, alpha);
-        }
     }
 
     private void OnDestroy() => Nivel1Actor.ReleaseSheets();
-
-    private void UpdateTrail()
-    {
-        int count = 0;
-        Vector2 origin = player.transform.position;
-        Vector2 cell = origin;
-        float travelled = 0;
-        for (int step = 0; grid.IsReady && step < 24 && count < trail.Length; step++)
-        {
-            if (!grid.TryGetNextWaypoint(cell, out var next)) break;
-            Vector2 delta = next - cell;
-            if (delta.sqrMagnitude < .0001f || (cell - origin).sqrMagnitude >= 25f) break;
-            if (travelled >= .95f)
-            {
-                var marker = trail[count++];
-                marker.transform.position = cell;
-                marker.transform.rotation = Quaternion.Euler(0, 0, Vector2.SignedAngle(Vector2.up, delta));
-                marker.enabled = true;
-                travelled = 0;
-            }
-            travelled += delta.magnitude;
-            cell = next;
-        }
-        for (int i = count; i < visibleTrail; i++) trail[i].enabled = false;
-        visibleTrail = count;
-    }
 }

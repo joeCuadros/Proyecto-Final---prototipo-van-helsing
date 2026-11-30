@@ -61797,6 +61797,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Nivel1Rescate
   vampireAttack: {fileID: 8300000, guid: 40c00872e82cf8446afa878ddb2f2120, type: 3}
   monsterDeath: {fileID: 8300000, guid: 39cf0e9df2369a14caad8656d048bc6f, type: 3}
+  playerController: {fileID: 9100000, guid: 09962be2ced2d0141840290e1c9e61af, type: 2}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
