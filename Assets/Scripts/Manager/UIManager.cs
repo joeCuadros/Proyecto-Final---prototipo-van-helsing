@@ -36,6 +36,10 @@ public class UIManager : MonoBehaviour
     public GameObject menuButton;           // Boton "Salir al Menú"
     private bool isProcessing = false;
 
+    [Header("Estadísticas de partida")]
+    public TextMeshProUGUI totalTimeText;
+    public TextMeshProUGUI totalAttemptsText;
+
     private void Awake()
     {
         if (Instance == null) Instance = this;
@@ -152,6 +156,17 @@ public class UIManager : MonoBehaviour
             rect.localScale = new Vector3(0.5f, 0.5f, 1f);
             rect.anchoredPosition = new Vector2(startX + (offsetX * maxHealth), startY);
         }
+    }
+
+    public void UpdateGameStats(float totalTime, int totalAttempts)
+    {
+        int minutes = Mathf.FloorToInt(totalTime / 60f);
+        int seconds = Mathf.FloorToInt(totalTime % 60f);
+
+        if (totalTimeText != null) totalTimeText.text = $"{minutes:00}:{seconds:00}";
+        if (totalAttemptsText != null) totalAttemptsText.text = $"{totalAttempts.ToString()} intento";
+
+        Debug.Log($"{minutes:00}:{seconds:00} y {totalAttempts.ToString()} intento");
     }
     // Armas
     public void RefreshWeaponsUI(WeaponType activeWeapon, bool hasDagger, int stakes, int bullets, int holyWater)

@@ -20,6 +20,24 @@ public class SystemManager : MonoBehaviour
         { 3, "Nivel 3" }, //Level_03
     };
     public int currentSceneKey { get; private set; } = 0;
+    [System.Serializable]
+    private class LevelStats
+    {
+        public float tiempo_usado;
+        public int vidas_perdidas;
+        public int intento;
+    }
+
+    private Dictionary<string, LevelStats> levelStats = new Dictionary<string, LevelStats>()
+    {
+        { "Nivel 1", new LevelStats() },
+        { "Nivel 2", new LevelStats() },
+        { "Nivel 3", new LevelStats() }
+    };
+    private PlayerStats playerStats;
+    private string currentLevelName;
+    private float currentLevelTime;
+    private int initialHealth;
 
     private void Awake()
     {
@@ -34,19 +52,53 @@ public class SystemManager : MonoBehaviour
         }
     }
 
-    public void LoadScene(int sceneKey)
+    private void Update()
+    {
+        if (!isGameEnded && currentSceneKey != 0 && Time.timeScale > 0f)
+        {
+            currentLevelTime += Time.deltaTime;
+        }
+
+        if (UIManager.Instance != null)
+        {
+            float totalTime = currentLevelTime;
+            int totalAttempts = 0;
+
+            foreach (LevelStats stats in levelStats.Values)
+            {
+                totalTime += stats.tiempo_usado;
+                totalAttempts += stats.intento;
+            }
+
+            UIManager.Instance.UpdateGameStats(totalTime, totalAttempts);
+        }
+    }
+
+    public void LoadScene(int sceneKey, bool reset = false)
     {
         if (sceneRoutes.TryGetValue(sceneKey, out string exactSceneName))
         {
+            if (reset)
+            {
+                foreach (LevelStats stats in levelStats.Values)
+                {
+                    stats.tiempo_usado = 0f;
+                    stats.vidas_perdidas = 0;
+                    stats.intento = 0;
+                }
+            }
+
             Time.timeScale = 1f;
-            isPaused = false; 
+            isPaused = false;
             currentSceneKey = sceneKey;
-            //hasta que se registre el jugador
             isGameEnded = true;
+            currentLevelTime = 0f;
+
             if (playerInput != null)
             {
                 playerInput.SwitchCurrentActionMap("System");
                 playerInput = null;
+                playerStats = null;
             }
 
             SceneManager.LoadScene(exactSceneName);
@@ -73,11 +125,28 @@ public class SystemManager : MonoBehaviour
         LoadScene(0);
     }
 
-    public void RegisterPlayer(PlayerInput nuevoPlayerInput)
+    public void RegisterPlayer(PlayerInput nuevoPlayerInput, PlayerStats nuevoPlayerStats)
     {
         Debug.Log("[DEBUG] registrar nuevo player");
+
         playerInput = nuevoPlayerInput;
+        playerStats = nuevoPlayerStats;
         isGameEnded = false;
+
+        if (currentSceneKey == 0) return;
+
+        currentLevelName = SceneManager.GetActiveScene().name;
+
+        if (!levelStats.ContainsKey(currentLevelName)) levelStats[currentLevelName] = new LevelStats();
+
+        LevelStats stats = levelStats[currentLevelName];
+        stats.intento++;
+
+        initialHealth = playerStats.CurrentHealth;
+        stats.tiempo_usado = 0f;
+        stats.vidas_perdidas = 0;
+
+        currentLevelTime = 0f;
     }
 
     public void TogglePause()

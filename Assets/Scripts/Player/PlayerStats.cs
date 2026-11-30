@@ -14,11 +14,13 @@ public class PlayerStats : EntityBase
     [Header("Audio")]
     public AudioClip shieldClip;
 
+    public int CurrentHealth => currentHealth;
+
     protected override void Start()
     {
         base.Start();
         currentStamina = maxStamina;
-        if (SystemManager.Instance != null) SystemManager.Instance.RegisterPlayer(GetComponent<PlayerInput>());
+        if (SystemManager.Instance != null) SystemManager.Instance.RegisterPlayer(GetComponent<PlayerInput>(), this);
         if (UIManager.Instance != null) UIManager.Instance.UpdateHealthUI(currentHealth, maxHealth, hasShield);
     }
 
