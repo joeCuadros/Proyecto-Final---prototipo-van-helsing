@@ -1,0 +1,769 @@
+fileFormatVersion: 2
+guid: 22612002d3e059678734ed5f675bad11
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 27588553335452999
+    second: Faint_00
+  - first:
+      213: 18360779545982421
+    second: Faint_01
+  - first:
+      213: 760340587126306246
+    second: Faint_02
+  - first:
+      213: 475670925406958902
+    second: Faint_03
+  - first:
+      213: 32813834618795360
+    second: Faint_04
+  - first:
+      213: 187466894655878447
+    second: Faint_05
+  - first:
+      213: 962473883801572863
+    second: Faint_06
+  - first:
+      213: 45001644451386698
+    second: Faint_07
+  - first:
+      213: 851748349741823344
+    second: Faint_08
+  - first:
+      213: 428393941746967982
+    second: Faint_09
+  - first:
+      213: 1043764366494221751
+    second: Faint_10
+  - first:
+      213: 870073858567624149
+    second: Faint_11
+  - first:
+      213: 187932311270626613
+    second: Faint_12
+  - first:
+      213: 932240149594158546
+    second: Faint_13
+  - first:
+      213: 529951712933197211
+    second: Faint_14
+  - first:
+      213: 276051166659327478
+    second: Faint_15
+  - first:
+      213: 38181560273962310
+    second: Faint_16
+  - first:
+      213: 400744944852542924
+    second: Faint_17
+  - first:
+      213: 1111440474493900060
+    second: Faint_18
+  - first:
+      213: 396663233015358892
+    second: Faint_19
+  - first:
+      213: 423092867820836278
+    second: Faint_20
+  - first:
+      213: 698383409866921468
+    second: Faint_21
+  - first:
+      213: 490558454324401653
+    second: Faint_22
+  - first:
+      213: 296025268494943727
+    second: Faint_23
+  - first:
+      213: 879584633449714969
+    second: Faint_24
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 80.7692308
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Faint_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 524
+        width: 137
+        height: 131
+      alignment: 9
+      pivot: {x: 0.65693431, y: 0.50381679}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06203a4a16d35474a419ef51c9db14f0
+      internalID: 27588553335452999
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Faint_01
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 524
+        width: 137
+        height: 131
+      alignment: 9
+      pivot: {x: 0.65693431, y: 0.50381679}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0413b081ea335d50b6a3cc1c8a11b55a
+      internalID: 18360779545982421
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Faint_02
+      rect:
+        serializedVersion: 2
+        x: 274
+        y: 524
+        width: 137
+        height: 131
+      alignment: 9
+      pivot: {x: 0.65693431, y: 0.50381679}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8d45bc4bf9b5c6b8b869689e647dfee
+      internalID: 760340587126306246
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Faint_03
+      rect:
+        serializedVersion: 2
+        x: 411
+        y: 524
+        width: 137
+        height: 131
+      alignment: 9
+      pivot: {x: 0.65693431, y: 0.50381679}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 699ec2fbadcf5365aeace95b22c2ab13
+      internalID: 475670925406958902
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Faint_04
+      rect:
+        serializedVersion: 2
+        x: 548
+        y: 524
+        width: 137
+        height: 131
+      alignment: 9
+      pivot: {x: 0.65693431, y: 0.50381679}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07494023c2bf560697de634d3a771f17
+      internalID: 32813834618795360
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Faint_05
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 393
+        width: 137
+        height: 131
+      alignment: 9
+      pivot: {x: 0.65693431, y: 0.50381679}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29a0425bf1bf52fc943797104b4cd1c0
+      internalID: 187466894655878447
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Faint_06
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 393
+        width: 137
+        height: 131
+      alignment: 9
+      pivot: {x: 0.65693431, y: 0.50381679}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5b64e5dd9555ff28ff4bbe86a0e8295
+      internalID: 962473883801572863
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Faint_07
+      rect:
+        serializedVersion: 2
+        x: 274
+        y: 393
+        width: 137
+        height: 131
+      alignment: 9
+      pivot: {x: 0.65693431, y: 0.50381679}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09fe0c1d7d5554a4a7569ffe52d114c5
+      internalID: 45001644451386698
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Faint_08
+      rect:
+        serializedVersion: 2
+        x: 411
+        y: 393
+        width: 137
+        height: 131
+      alignment: 9
+      pivot: {x: 0.65693431, y: 0.50381679}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd2049c8062f5707a405f4ce6a850ed0
+      internalID: 851748349741823344
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Faint_09
+      rect:
+        serializedVersion: 2
+        x: 548
+        y: 393
+        width: 137
+        height: 131
+      alignment: 9
+      pivot: {x: 0.65693431, y: 0.49618321}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f1f60531c1e5ae899f53230c57024cf
+      internalID: 428393941746967982
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Faint_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 262
+        width: 137
+        height: 131
+      alignment: 9
+      pivot: {x: 0.65693431, y: 0.49618321}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7c3229461945b7882a27a38dc85b566
+      internalID: 1043764366494221751
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Faint_11
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 262
+        width: 137
+        height: 131
+      alignment: 9
+      pivot: {x: 0.65693431, y: 0.49618321}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c131f908446d5d57ba180b39916cd266
+      internalID: 870073858567624149
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Faint_12
+      rect:
+        serializedVersion: 2
+        x: 274
+        y: 262
+        width: 137
+        height: 131
+      alignment: 9
+      pivot: {x: 0.65693431, y: 0.49618321}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29bab70ff1a9535584f8dadc4b4fca69
+      internalID: 187932311270626613
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Faint_13
+      rect:
+        serializedVersion: 2
+        x: 411
+        y: 262
+        width: 137
+        height: 131
+      alignment: 9
+      pivot: {x: 0.65693431, y: 0.50381679}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ceffb7a11eab5d289c573ff93aa1f56d
+      internalID: 932240149594158546
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Faint_14
+      rect:
+        serializedVersion: 2
+        x: 548
+        y: 262
+        width: 137
+        height: 131
+      alignment: 9
+      pivot: {x: 0.65693431, y: 0.51145038}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75ac4466d7e359bba5efb5188c7bf030
+      internalID: 529951712933197211
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Faint_15
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 131
+        width: 137
+        height: 131
+      alignment: 9
+      pivot: {x: 0.65693431, y: 0.52671756}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d4bb12d08fb5f60a3864d53a2ee23ca
+      internalID: 276051166659327478
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Faint_16
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 131
+        width: 137
+        height: 131
+      alignment: 9
+      pivot: {x: 0.65693431, y: 0.56488550}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 087a5ed41198546d807cc6445726fa6f
+      internalID: 38181560273962310
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Faint_17
+      rect:
+        serializedVersion: 2
+        x: 274
+        y: 131
+        width: 137
+        height: 131
+      alignment: 9
+      pivot: {x: 0.65693431, y: 0.55725191}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58fbb67737825cc8ac1f8203e1010540
+      internalID: 400744944852542924
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Faint_18
+      rect:
+        serializedVersion: 2
+        x: 411
+        y: 131
+        width: 137
+        height: 131
+      alignment: 9
+      pivot: {x: 0.65693431, y: 0.54961832}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6ca1390f33551ca964d6560bdf23ce2
+      internalID: 1111440474493900060
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Faint_19
+      rect:
+        serializedVersion: 2
+        x: 548
+        y: 131
+        width: 137
+        height: 131
+      alignment: 9
+      pivot: {x: 0.65693431, y: 0.54961832}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5813b1bdb56a5ac5ba4a2bd9ef5d8ac7
+      internalID: 396663233015358892
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Faint_20
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 137
+        height: 131
+      alignment: 9
+      pivot: {x: 0.65693431, y: 0.54961832}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5df20b8bd7655b618ce93ab26c7d29ca
+      internalID: 423092867820836278
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Faint_21
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 0
+        width: 137
+        height: 131
+      alignment: 9
+      pivot: {x: 0.65693431, y: 0.55725191}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b12802d624d5fc495c8b1cdcd505c4b
+      internalID: 698383409866921468
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Faint_22
+      rect:
+        serializedVersion: 2
+        x: 274
+        y: 0
+        width: 137
+        height: 131
+      alignment: 9
+      pivot: {x: 0.65693431, y: 0.54961832}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ced050ab9215f599c51a9f209b07ca4
+      internalID: 490558454324401653
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Faint_23
+      rect:
+        serializedVersion: 2
+        x: 411
+        y: 0
+        width: 137
+        height: 131
+      alignment: 9
+      pivot: {x: 0.65693431, y: 0.55725191}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41bb169cd2e45ef6a5f3e9ce6e33c516
+      internalID: 296025268494943727
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Faint_24
+      rect:
+        serializedVersion: 2
+        x: 548
+        y: 0
+        width: 137
+        height: 131
+      alignment: 9
+      pivot: {x: 0.65693431, y: 0.55725191}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c34e9905aa99519fbddcd55fd591e7a2
+      internalID: 879584633449714969
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 80cf75b88a1653498250f82361111481
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Faint_00: 27588553335452999
+      Faint_01: 18360779545982421
+      Faint_02: 760340587126306246
+      Faint_03: 475670925406958902
+      Faint_04: 32813834618795360
+      Faint_05: 187466894655878447
+      Faint_06: 962473883801572863
+      Faint_07: 45001644451386698
+      Faint_08: 851748349741823344
+      Faint_09: 428393941746967982
+      Faint_10: 1043764366494221751
+      Faint_11: 870073858567624149
+      Faint_12: 187932311270626613
+      Faint_13: 932240149594158546
+      Faint_14: 529951712933197211
+      Faint_15: 276051166659327478
+      Faint_16: 38181560273962310
+      Faint_17: 400744944852542924
+      Faint_18: 1111440474493900060
+      Faint_19: 396663233015358892
+      Faint_20: 423092867820836278
+      Faint_21: 698383409866921468
+      Faint_22: 490558454324401653
+      Faint_23: 296025268494943727
+      Faint_24: 879584633449714969
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

@@ -60,6 +60,7 @@ public abstract class AIBase : EntityBase
     public LayerMask enemyLayer;
     public TargetPriority targetPriority;
     public bool changeTarget = true;
+    public EntityBase CurrentTarget => target;
     protected EntityBase target; // no publico
 
     [Header("Investigar")]
@@ -75,8 +76,12 @@ public abstract class AIBase : EntityBase
     protected override void Start()
     {
         base.Start();
+        VHTowerInvestigationGrid.ConfigureEnemy(this);
+
         rb = GetComponent<Rigidbody2D>();
         col = GetComponent<Collider2D>();
+        if (this is EnemyVampire || this is EnemyWerewolf)
+            gameObject.AddComponent<Nivel1Actor>();
         if (!(this is Civilian) && LevelManager.Instance != null)
         {
             LevelManager.Instance.RegisterEnemy(enemyType, this);
@@ -102,9 +107,24 @@ public abstract class AIBase : EntityBase
     }
 
     // Metodos a sobre escribir
-    protected virtual void UpdateIdle() { /* AGREGAR O SOBRE ESCRIBIR */ }
+    protected virtual void UpdateIdle() {
+        // TowerIdleDetection
+        if (VHTowerInvestigationGrid.IsTower(this) && !(this is Civilian) && DetectTarget())
+            currentState = EnemyState.Seek;
+ /* AGREGAR O SOBRE ESCRIBIR */ }
     protected virtual void UpdateSeek() 
     {
+        // TowerSight_UpdateSeek
+
+        if (VHTowerInvestigationGrid.RedirectIfLost(this, target))
+        {
+            target = null;
+            avoidSide = 0;
+            velocity = Vector2.zero;
+            if (rb != null) rb.linearVelocity = Vector2.zero;
+            return;
+        }
+
         // Si no hay un objetivo o fuera de rango (Seek -> Patrol)
         if (target == null ||
         Vector2.Distance(transform.position, target.transform.position) > detectionRadius + 1f)
@@ -202,6 +222,17 @@ public abstract class AIBase : EntityBase
     }
     protected virtual void UpdateArrive() 
     {
+        // TowerSight_UpdateArrive
+
+        if (VHTowerInvestigationGrid.RedirectIfLost(this, target))
+        {
+            target = null;
+            avoidSide = 0;
+            velocity = Vector2.zero;
+            if (rb != null) rb.linearVelocity = Vector2.zero;
+            return;
+        }
+
         // Si no hay objetivo (Arrive -> Patrol)
         if (target == null)
         {
@@ -222,6 +253,17 @@ public abstract class AIBase : EntityBase
     }
     protected virtual void UpdateAttack() 
     {
+        // TowerSight_UpdateAttack
+
+        if (VHTowerInvestigationGrid.RedirectIfLost(this, target))
+        {
+            target = null;
+            avoidSide = 0;
+            velocity = Vector2.zero;
+            if (rb != null) rb.linearVelocity = Vector2.zero;
+            return;
+        }
+
         // Si no hay objetivo [fallo ataque] (Attack -> Cooldown)
         if (target == null)
         {
@@ -247,9 +289,21 @@ public abstract class AIBase : EntityBase
         // Si hay un objetivo (Investigate -> Seek)
         if (DetectTarget())
         {
+            VHTowerInvestigationGrid.Cancel(this);
             currentState = EnemyState.Seek;
             return;
         }
+        // Tower AI is opt-in; the civilian level keeps the original behavior.
+        if (VHTowerInvestigationGrid.TryDrive(this, out Vector2 towerVelocity, out bool towerFinished))
+        {
+            target = null;
+            avoidSide = 0;
+            velocity = towerVelocity;
+            rb.linearVelocity = towerVelocity;
+            if (towerFinished) currentState = EnemyState.Patrol;
+            return;
+        }
+
         // Si llego al punto (Investigate -> Patrol)
         if (Vector2.Distance(transform.position, investigatePoint) <= waypointDistance)
         {
@@ -278,19 +332,24 @@ public abstract class AIBase : EntityBase
             return;
         }
 
-        target.TakeDamage(attackDamage);
+        if (this is EnemyVampire && target is Civilian bitten)
+            bitten.TakeVampireBite(attackDamage);
+        else
+            target.TakeDamage(attackDamage);
         if (AudioManager.Instance != null)
-            AudioManager.Instance.PlaySFX(attackClip);
+            AudioManager.Instance.PlaySFX(attackClip, VHTowerInvestigationGrid.IsTower(this) ? .42f : 1f);
     }
 
     protected override void Die()
     {
         currentState = EnemyState.Die;
+        VHTowerInvestigationGrid.Cancel(this);
+        VHTowerInvestigationGrid.NotifyDeath(this);
         if (rb != null)
             rb.linearVelocity = Vector2.zero;
 
         if (AudioManager.Instance != null)
-            AudioManager.Instance.PlaySFX(deathClip);
+            AudioManager.Instance.PlaySFX(deathClip, VHTowerInvestigationGrid.IsTower(this) ? .16f : 1f);
 
             
         if (!(this is Civilian) && LevelManager.Instance != null)
@@ -504,6 +563,8 @@ public abstract class AIBase : EntityBase
 
         if (target == null || changeTarget || priorityTarget)
             target = selectedTarget;
+        VHTowerInvestigationGrid.NotifySight(this, selectedTarget);
+
 
         return true;
     }

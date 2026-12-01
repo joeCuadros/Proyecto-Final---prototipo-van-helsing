@@ -16,6 +16,9 @@ public class LevelManager : MonoBehaviour
     private Dictionary<string, EnemyCountData> enemyRegistry = new Dictionary<string, EnemyCountData>();
     private List<AIBase> enemies = new List<AIBase>();
     private int totalEnemiesAlive = 0;
+    public event System.Action<AIBase> EnemyDefeated;
+    public int DefeatedCount { get; private set; }
+    public bool AllEnemiesDefeated => enemyRegistry.Count > 0 && totalEnemiesAlive == 0;
 
     private void Awake()
     {
@@ -48,6 +51,7 @@ public class LevelManager : MonoBehaviour
             {
                 enemyRegistry[enemyId].cantidad_viva--;
                 totalEnemiesAlive--;
+                DefeatedCount++;
                 if (UIManager.Instance != null) UIManager.Instance.UpdateEnemyCounters(enemyRegistry, totalEnemiesAlive);
                 if (totalEnemiesAlive <= 0 && victoryWhenEnemiesDefeated)
                 {
@@ -55,6 +59,7 @@ public class LevelManager : MonoBehaviour
                 }
             }
         }
+        EnemyDefeated?.Invoke(enemy);
     }
 
     private void TriggerVictory()

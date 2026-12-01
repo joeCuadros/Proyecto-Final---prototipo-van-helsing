@@ -208,6 +208,37 @@ public class DijkstraGrid2D : MonoBehaviour
     }
 
 
+    public bool TryFindReachableCell(Vector2 preferred, IReadOnlyList<Vector2> occupied, float spacing,
+        out Vector2 position)
+    {
+        position = preferred;
+        if (!ready) return false;
+
+        float requiredDistance = spacing * spacing;
+        float bestDistance = float.PositiveInfinity;
+        for (int i = 0; i < blocked.Length; i++)
+        {
+            if (blocked[i] || float.IsPositiveInfinity(distance[i])) continue;
+
+            Vector2 center = CellCenter(i);
+            float distanceToPreference = (preferred - center).sqrMagnitude;
+            if (distanceToPreference >= bestDistance) continue;
+
+            bool hasSpace = true;
+            foreach (Vector2 used in occupied)
+            {
+                if ((center - used).sqrMagnitude >= requiredDistance) continue;
+                hasSpace = false;
+                break;
+            }
+            if (!hasSpace) continue;
+
+            position = center;
+            bestDistance = distanceToPreference;
+        }
+        return !float.IsPositiveInfinity(bestDistance);
+    }
+
     public bool TryGetNextWaypoint(
         Vector2 currentPosition,
         out Vector2 waypoint)

@@ -28,6 +28,9 @@ public class Level3HUD : MonoBehaviour
     [SerializeField]
     private Color openColor = Color.green;
 
+    internal void StyleObjectives(Transform root) =>
+        VHGothicHUD.StyleObjectives(root, leversText, countdownText);
+
     private void Update()
     {
         if (leverManager == null)

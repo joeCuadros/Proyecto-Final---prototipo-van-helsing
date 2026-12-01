@@ -411,6 +411,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CastleLever
   manager: {fileID: 1930292915}
   visual: {fileID: 0}
+  mapArtwork: {fileID: 1464460887}
+  mapLeverCrop:
+    serializedVersion: 2
+    x: 1306
+    y: 387
+    width: 38
+    height: 45
   activatedColor: {r: 0, g: 1, b: 0, a: 1}
 --- !u!1 &178658275
 GameObject:
@@ -2840,6 +2847,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CastleLever
   manager: {fileID: 1930292915}
   visual: {fileID: 0}
+  mapArtwork: {fileID: 1464460887}
+  mapLeverCrop:
+    serializedVersion: 2
+    x: 1419
+    y: 203
+    width: 38
+    height: 45
   activatedColor: {r: 0, g: 1, b: 0, a: 1}
 --- !u!1 &1030372760
 GameObject:
@@ -3759,6 +3773,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CastleLever
   manager: {fileID: 1930292915}
   visual: {fileID: 0}
+  mapArtwork: {fileID: 1464460887}
+  mapLeverCrop:
+    serializedVersion: 2
+    x: 210
+    y: 111
+    width: 38
+    height: 45
   activatedColor: {r: 0, g: 1, b: 0, a: 1}
 --- !u!1 &1311135948
 GameObject:
@@ -5096,6 +5117,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CastleLever
   manager: {fileID: 1930292915}
   visual: {fileID: 0}
+  mapArtwork: {fileID: 1464460887}
+  mapLeverCrop:
+    serializedVersion: 2
+    x: 865
+    y: 650
+    width: 38
+    height: 48
   activatedColor: {r: 0, g: 1, b: 0, a: 1}
 --- !u!1 &1667838551
 GameObject:
@@ -5110,6 +5138,8 @@ GameObject:
   - component: {fileID: 1667838554}
   - component: {fileID: 1667838553}
   - component: {fileID: 1667838556}
+  - component: {fileID: 6202140068403001}
+  - component: {fileID: 6202140068403002}
   m_Layer: 0
   m_Name: Dracula
   m_TagString: Untagged
@@ -75777,6 +75807,80 @@ Transform:
   m_Children: []
   m_Father: {fileID: 564484076}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6202140068403001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1667838551}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86088a20eb9f5efc96ff75746ab2336b, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::DraculaWalkVisual
+  front:
+  - {fileID: 1033546088692610453, guid: 83996814108659f08e12f872886b79df, type: 3}
+  - {fileID: 1123017918613439768, guid: 83996814108659f08e12f872886b79df, type: 3}
+  - {fileID: 794478500750312949, guid: 83996814108659f08e12f872886b79df, type: 3}
+  - {fileID: 942073256727250332, guid: 83996814108659f08e12f872886b79df, type: 3}
+  - {fileID: 197333275166811647, guid: 83996814108659f08e12f872886b79df, type: 3}
+  - {fileID: 629536568629380390, guid: 83996814108659f08e12f872886b79df, type: 3}
+  - {fileID: 373598681156207995, guid: 83996814108659f08e12f872886b79df, type: 3}
+  - {fileID: 568348044594038205, guid: 83996814108659f08e12f872886b79df, type: 3}
+  - {fileID: 218982725452666178, guid: 83996814108659f08e12f872886b79df, type: 3}
+  - {fileID: 1095814562317702446, guid: 83996814108659f08e12f872886b79df, type: 3}
+  - {fileID: 907308236003612004, guid: 83996814108659f08e12f872886b79df, type: 3}
+  - {fileID: 921981086353249563, guid: 83996814108659f08e12f872886b79df, type: 3}
+  - {fileID: 756798579024295187, guid: 83996814108659f08e12f872886b79df, type: 3}
+  - {fileID: 475311833816728886, guid: 83996814108659f08e12f872886b79df, type: 3}
+  back:
+  - {fileID: 283446653167904173, guid: 713b909c667750b684906a51dc6cec59, type: 3}
+  - {fileID: 1125995273337804276, guid: 713b909c667750b684906a51dc6cec59, type: 3}
+  - {fileID: 21758941362632086, guid: 713b909c667750b684906a51dc6cec59, type: 3}
+  - {fileID: 757509711458780652, guid: 713b909c667750b684906a51dc6cec59, type: 3}
+  - {fileID: 423391273369630198, guid: 713b909c667750b684906a51dc6cec59, type: 3}
+  - {fileID: 1019658928157775272, guid: 713b909c667750b684906a51dc6cec59, type: 3}
+  - {fileID: 122171900756370928, guid: 713b909c667750b684906a51dc6cec59, type: 3}
+  - {fileID: 1057472905139525091, guid: 713b909c667750b684906a51dc6cec59, type: 3}
+  - {fileID: 268362991826781510, guid: 713b909c667750b684906a51dc6cec59, type: 3}
+  - {fileID: 38177021478413731, guid: 713b909c667750b684906a51dc6cec59, type: 3}
+  - {fileID: 1046597789618640128, guid: 713b909c667750b684906a51dc6cec59, type: 3}
+  - {fileID: 237295482786637161, guid: 713b909c667750b684906a51dc6cec59, type: 3}
+  - {fileID: 458003661499704754, guid: 713b909c667750b684906a51dc6cec59, type: 3}
+  - {fileID: 524641412373120387, guid: 713b909c667750b684906a51dc6cec59, type: 3}
+  - {fileID: 180927045445789134, guid: 713b909c667750b684906a51dc6cec59, type: 3}
+  side:
+  - {fileID: 93800383478748468, guid: acc4be063cc55176a0f373bf2e49d56c, type: 3}
+  - {fileID: 582171374074082650, guid: acc4be063cc55176a0f373bf2e49d56c, type: 3}
+  - {fileID: 932238192706614738, guid: acc4be063cc55176a0f373bf2e49d56c, type: 3}
+  - {fileID: 1053771762320565555, guid: acc4be063cc55176a0f373bf2e49d56c, type: 3}
+  - {fileID: 1068201293730538905, guid: acc4be063cc55176a0f373bf2e49d56c, type: 3}
+  - {fileID: 201546889086354848, guid: acc4be063cc55176a0f373bf2e49d56c, type: 3}
+  - {fileID: 134183189469951258, guid: acc4be063cc55176a0f373bf2e49d56c, type: 3}
+  - {fileID: 1004381077890098527, guid: acc4be063cc55176a0f373bf2e49d56c, type: 3}
+  - {fileID: 295001934081705466, guid: acc4be063cc55176a0f373bf2e49d56c, type: 3}
+  - {fileID: 101374850615633166, guid: acc4be063cc55176a0f373bf2e49d56c, type: 3}
+  - {fileID: 520654799413568919, guid: acc4be063cc55176a0f373bf2e49d56c, type: 3}
+  - {fileID: 1055557530239497496, guid: acc4be063cc55176a0f373bf2e49d56c, type: 3}
+  - {fileID: 10471343457449312, guid: acc4be063cc55176a0f373bf2e49d56c, type: 3}
+  - {fileID: 889819879177131433, guid: acc4be063cc55176a0f373bf2e49d56c, type: 3}
+--- !u!114 &6202140068403002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1667838551}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ab773a9ec05f5251ab599271e3aabc89, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::DraculaEscapePresentation
+  player: {fileID: 585583309}
+  flocks:
+  - {fileID: 380755099}
+  - {fileID: 564484077}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

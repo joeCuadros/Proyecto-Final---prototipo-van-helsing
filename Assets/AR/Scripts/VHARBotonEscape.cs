@@ -10,7 +10,7 @@ using UnityEngine.InputSystem.UI;
 public sealed class VHARBotonEscape : MonoBehaviour
 {
     private const string ARScene = "Assets/AR/Scenes/Nivel3_GrimorioAR.unity";
-    private const string EscapeScene = "Escape";
+    private const string EscapeScene = "Nivel 3";
     private VHSeisSimbolosController controller;
     private Camera arCamera;
     private CanvasGroup buttonGroup;
@@ -135,7 +135,10 @@ public sealed class VHARBotonEscape : MonoBehaviour
         }
         curtain.color = Color.black;
         // Carga Single: descarga la escena AR y deja que Vuforia limpie su camara.
-        SceneManager.LoadSceneAsync(EscapeScene, LoadSceneMode.Single);
+        if (SystemManager.Instance != null)
+            SystemManager.Instance.LoadScene(3);
+        else
+            SceneManager.LoadSceneAsync(EscapeScene, LoadSceneMode.Single);
     }
 
     private static RectTransform Rect(string name, Transform parent, Vector2 min, Vector2 max)

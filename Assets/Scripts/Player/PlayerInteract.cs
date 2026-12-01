@@ -17,6 +17,12 @@ public class PlayerInteract : MonoBehaviour
     }
 
 
+    private void OnPause(InputValue value)
+    {
+        if (value.isPressed && SystemManager.Instance)
+            SystemManager.Instance.TogglePause();
+    }
+
     private void OnInteract(InputValue value)
     {
         if (!value.isPressed)
@@ -124,39 +130,22 @@ public class PlayerInteract : MonoBehaviour
 
     private bool TryActivateLever()
     {
-        CastleLever[] levers =
-            FindObjectsByType<CastleLever>(
-                FindObjectsSortMode.None
-            );
+        CastleLever closest = FindAvailableLever(FindObjectsByType<CastleLever>(FindObjectsSortMode.None));
+        return closest && closest.Activate();
+    }
 
+    public CastleLever FindAvailableLever(CastleLever[] levers)
+    {
         CastleLever closest = null;
-        float closestDistance = interactionRadius;
-
+        float closestDistance = interactionRadius * interactionRadius;
         foreach (CastleLever lever in levers)
         {
-            if (lever == null || !lever.isActiveAndEnabled)
-                continue;
-
-            if (lever.IsActivated)
-                continue;
-
-            float distance = Vector2.Distance(
-                transform.position,
-                lever.transform.position
-            );
-
-            if (distance > closestDistance)
-                continue;
-
+            if (!lever || !lever.isActiveAndEnabled || lever.IsActivated) continue;
+            float distance = ((Vector2)(lever.transform.position - transform.position)).sqrMagnitude;
+            if (distance > closestDistance) continue;
             closest = lever;
             closestDistance = distance;
         }
-
-        if (closest == null)
-            return false;
-
-        return closest.Activate();
+        return closest;
     }
-
-
 }

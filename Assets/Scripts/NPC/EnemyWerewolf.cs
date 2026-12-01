@@ -26,6 +26,11 @@ public class EnemyWerewolf : AIBase
     {
         enemyType = "Werewolf";
         base.Start();
+        if (VHTowerInvestigationGrid.IsTower(this))
+        {
+            var fall = Resources.Load<AudioClip>("Cinematics/Audio/SFX_WerewolfFall");
+            if (fall) deathClip = fall;
+        }
         animator = GetComponent<Animator>();
         spriteRenderer = GetComponent<SpriteRenderer>();
     }
@@ -33,14 +38,13 @@ public class EnemyWerewolf : AIBase
     protected override void FixedUpdate()
     {
         base.FixedUpdate();
-        UpdateMoveAnimation(velocity);
+        if (animator != null && animator.isActiveAndEnabled) UpdateMoveAnimation(velocity);
     }
 
     public override void AttackTarget(EntityBase target)
     {
         base.AttackTarget(target);
-        Vector2 direction = target.transform.position - transform.position;
-        animator.Play("AttackDer"); //Attack Izquierda 
+        if (animator != null && animator.isActiveAndEnabled) animator.Play("AttackDer");
    
     }
 

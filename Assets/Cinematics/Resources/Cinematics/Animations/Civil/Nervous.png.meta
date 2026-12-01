@@ -1,0 +1,548 @@
+fileFormatVersion: 2
+guid: 1e50a45788a0cdb4480047894876e396
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2263164560756889242
+    second: Nervous_0
+  - first:
+      213: 7456589007567733439
+    second: Nervous_1
+  - first:
+      213: -3279836574826224328
+    second: Nervous_2
+  - first:
+      213: 5176678611756710946
+    second: Nervous_3
+  - first:
+      213: 4928264372318017897
+    second: Nervous_4
+  - first:
+      213: -2729320231808248903
+    second: Nervous_5
+  - first:
+      213: 8712897349315063371
+    second: Nervous_6
+  - first:
+      213: -4111467862956319017
+    second: Nervous_7
+  - first:
+      213: 218660673842022231
+    second: Nervous_8
+  - first:
+      213: 495371334334774441
+    second: Nervous_9
+  - first:
+      213: -561233232311197909
+    second: Nervous_10
+  - first:
+      213: -3210005950733238976
+    second: Nervous_11
+  - first:
+      213: -3916166528753966020
+    second: Nervous_12
+  - first:
+      213: -6865627919765503454
+    second: Nervous_13
+  - first:
+      213: -4072009219842638241
+    second: Nervous_14
+  - first:
+      213: 4228340178032544185
+    second: Nervous_15
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Nervous_0
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 2326
+        width: 138
+        height: 707
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66925df92df9790e0800000000000000
+      internalID: -2263164560756889242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nervous_1
+      rect:
+        serializedVersion: 2
+        x: 1080
+        y: 2326
+        width: 138
+        height: 707
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb2482812302b7760800000000000000
+      internalID: 7456589007567733439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nervous_2
+      rect:
+        serializedVersion: 2
+        x: 1848
+        y: 2326
+        width: 137
+        height: 707
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8352624330eab72d0800000000000000
+      internalID: -3279836574826224328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nervous_3
+      rect:
+        serializedVersion: 2
+        x: 2616
+        y: 2327
+        width: 138
+        height: 707
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22cfe1a25c147d740800000000000000
+      internalID: 5176678611756710946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nervous_4
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 1558
+        width: 138
+        height: 708
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9699a37e556b46440800000000000000
+      internalID: 4928264372318017897
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nervous_5
+      rect:
+        serializedVersion: 2
+        x: 1080
+        y: 1559
+        width: 137
+        height: 707
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b358c0b5b18f1ad0800000000000000
+      internalID: -2729320231808248903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nervous_6
+      rect:
+        serializedVersion: 2
+        x: 1850
+        y: 1559
+        width: 136
+        height: 706
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4eed5ee9fd6ae870800000000000000
+      internalID: 8712897349315063371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nervous_7
+      rect:
+        serializedVersion: 2
+        x: 2619
+        y: 1558
+        width: 135
+        height: 707
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7dedd0b13c121f6c0800000000000000
+      internalID: -4111467862956319017
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nervous_8
+      rect:
+        serializedVersion: 2
+        x: 315
+        y: 790
+        width: 135
+        height: 706
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75783be69b6d80300800000000000000
+      internalID: 218660673842022231
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nervous_9
+      rect:
+        serializedVersion: 2
+        x: 1082
+        y: 791
+        width: 136
+        height: 704
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ac7fee9a99efd600800000000000000
+      internalID: 495371334334774441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nervous_10
+      rect:
+        serializedVersion: 2
+        x: 1847
+        y: 791
+        width: 139
+        height: 704
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2f52f749591638f0800000000000000
+      internalID: -561233232311197909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nervous_11
+      rect:
+        serializedVersion: 2
+        x: 2615
+        y: 790
+        width: 138
+        height: 705
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04db7ab5894c373d0800000000000000
+      internalID: -3210005950733238976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nervous_12
+      rect:
+        serializedVersion: 2
+        x: 310
+        y: 22
+        width: 140
+        height: 706
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3468547a4bf6a9c0800000000000000
+      internalID: -3916166528753966020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nervous_13
+      rect:
+        serializedVersion: 2
+        x: 1078
+        y: 23
+        width: 140
+        height: 705
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2228f5a58c368b0a0800000000000000
+      internalID: -6865627919765503454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nervous_14
+      rect:
+        serializedVersion: 2
+        x: 1847
+        y: 23
+        width: 138
+        height: 705
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5ef92160315d77c0800000000000000
+      internalID: -4072009219842638241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nervous_15
+      rect:
+        serializedVersion: 2
+        x: 2616
+        y: 23
+        width: 138
+        height: 706
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b9442d3df41eaa30800000000000000
+      internalID: 4228340178032544185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Nervous_0: -2263164560756889242
+      Nervous_1: 7456589007567733439
+      Nervous_10: -561233232311197909
+      Nervous_11: -3210005950733238976
+      Nervous_12: -3916166528753966020
+      Nervous_13: -6865627919765503454
+      Nervous_14: -4072009219842638241
+      Nervous_15: 4228340178032544185
+      Nervous_2: -3279836574826224328
+      Nervous_3: 5176678611756710946
+      Nervous_4: 4928264372318017897
+      Nervous_5: -2729320231808248903
+      Nervous_6: 8712897349315063371
+      Nervous_7: -4111467862956319017
+      Nervous_8: 218660673842022231
+      Nervous_9: 495371334334774441
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

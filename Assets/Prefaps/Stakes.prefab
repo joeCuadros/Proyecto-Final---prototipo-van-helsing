@@ -116,7 +116,7 @@ MonoBehaviour:
   weapon: 1
   obstacleLayer:
     serializedVersion: 2
-    m_Bits: 1024
+    m_Bits: 1152
 --- !u!212 &1758013711481979515
 SpriteRenderer:
   serializedVersion: 3

@@ -1,0 +1,548 @@
+fileFormatVersion: 2
+guid: 8eed40aeb56f18b4cafb142115b5927c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2540755513240725366
+    second: Beg_0
+  - first:
+      213: 876315591176667183
+    second: Beg_1
+  - first:
+      213: -3077746670415969522
+    second: Beg_2
+  - first:
+      213: -6975072774376580375
+    second: Beg_3
+  - first:
+      213: 1178605807858897092
+    second: Beg_4
+  - first:
+      213: -6852683256451521915
+    second: Beg_5
+  - first:
+      213: -8074458636336721170
+    second: Beg_6
+  - first:
+      213: -6505107734910528966
+    second: Beg_7
+  - first:
+      213: 5574211840460883767
+    second: Beg_8
+  - first:
+      213: -1600969255388248518
+    second: Beg_9
+  - first:
+      213: -7723349212730957596
+    second: Beg_10
+  - first:
+      213: 2982714597595865977
+    second: Beg_11
+  - first:
+      213: 5481906332574913859
+    second: Beg_12
+  - first:
+      213: -5034647986335733683
+    second: Beg_13
+  - first:
+      213: -4852191933014618100
+    second: Beg_14
+  - first:
+      213: -2506278300521579540
+    second: Beg_15
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Beg_0
+      rect:
+        serializedVersion: 2
+        x: 308
+        y: 2344
+        width: 124
+        height: 675
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67724d38da3924320800000000000000
+      internalID: 2540755513240725366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Beg_1
+      rect:
+        serializedVersion: 2
+        x: 1076
+        y: 2344
+        width: 125
+        height: 676
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f20c833236c492c00800000000000000
+      internalID: 876315591176667183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Beg_2
+      rect:
+        serializedVersion: 2
+        x: 1845
+        y: 2343
+        width: 149
+        height: 679
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e030739b5b5a945d0800000000000000
+      internalID: -3077746670415969522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Beg_3
+      rect:
+        serializedVersion: 2
+        x: 2615
+        y: 2343
+        width: 188
+        height: 678
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ea19c86440933f90800000000000000
+      internalID: -6975072774376580375
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Beg_4
+      rect:
+        serializedVersion: 2
+        x: 315
+        y: 1576
+        width: 183
+        height: 674
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c054abdcbf3b5010800000000000000
+      internalID: 1178605807858897092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Beg_5
+      rect:
+        serializedVersion: 2
+        x: 1082
+        y: 1576
+        width: 167
+        height: 667
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 582a0f4a2e066e0a0800000000000000
+      internalID: -6852683256451521915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Beg_6
+      rect:
+        serializedVersion: 2
+        x: 1847
+        y: 1576
+        width: 158
+        height: 662
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee2909b86a2c1ff80800000000000000
+      internalID: -8074458636336721170
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Beg_7
+      rect:
+        serializedVersion: 2
+        x: 2615
+        y: 1576
+        width: 159
+        height: 661
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a32130b0bf639b5a0800000000000000
+      internalID: -6505107734910528966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Beg_8
+      rect:
+        serializedVersion: 2
+        x: 310
+        y: 808
+        width: 160
+        height: 662
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 737827da2249b5d40800000000000000
+      internalID: 5574211840460883767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Beg_9
+      rect:
+        serializedVersion: 2
+        x: 1078
+        y: 808
+        width: 158
+        height: 664
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a36034cc1f638c9e0800000000000000
+      internalID: -1600969255388248518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Beg_10
+      rect:
+        serializedVersion: 2
+        x: 1846
+        y: 809
+        width: 157
+        height: 662
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e0e0e2afc621d490800000000000000
+      internalID: -7723349212730957596
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Beg_11
+      rect:
+        serializedVersion: 2
+        x: 2614
+        y: 808
+        width: 159
+        height: 662
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 973e2189f1bb46920800000000000000
+      internalID: 2982714597595865977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Beg_12
+      rect:
+        serializedVersion: 2
+        x: 310
+        y: 41
+        width: 160
+        height: 659
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 345971dd3c4a31c40800000000000000
+      internalID: 5481906332574913859
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Beg_13
+      rect:
+        serializedVersion: 2
+        x: 1078
+        y: 40
+        width: 160
+        height: 661
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d48a255c456512ab0800000000000000
+      internalID: -5034647986335733683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Beg_14
+      rect:
+        serializedVersion: 2
+        x: 1846
+        y: 40
+        width: 159
+        height: 662
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c00d5aa152d89acb0800000000000000
+      internalID: -4852191933014618100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Beg_15
+      rect:
+        serializedVersion: 2
+        x: 2614
+        y: 40
+        width: 158
+        height: 663
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ceb342d1a29e73dd0800000000000000
+      internalID: -2506278300521579540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Beg_0: 2540755513240725366
+      Beg_1: 876315591176667183
+      Beg_10: -7723349212730957596
+      Beg_11: 2982714597595865977
+      Beg_12: 5481906332574913859
+      Beg_13: -5034647986335733683
+      Beg_14: -4852191933014618100
+      Beg_15: -2506278300521579540
+      Beg_2: -3077746670415969522
+      Beg_3: -6975072774376580375
+      Beg_4: 1178605807858897092
+      Beg_5: -6852683256451521915
+      Beg_6: -8074458636336721170
+      Beg_7: -6505107734910528966
+      Beg_8: 5574211840460883767
+      Beg_9: -1600969255388248518
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

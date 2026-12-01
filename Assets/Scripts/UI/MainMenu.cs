@@ -22,7 +22,7 @@ public class MainMenu : MonoBehaviour
 
     public void PlayGame()
     {
-        if (SystemManager.Instance != null) SystemManager.Instance.LoadScene(1, true);
+        if (SystemManager.Instance != null) SystemManager.Instance.StartStory();
     }
 
     public void ShowLevels()
@@ -39,7 +39,7 @@ public class MainMenu : MonoBehaviour
 
     public void LoadLevel(int sceneIndex)
     {
-        if (SystemManager.Instance != null) SystemManager.Instance.LoadScene(sceneIndex, true);
+        if (SystemManager.Instance != null) SystemManager.Instance.LoadChapter(sceneIndex, true);
     }
 
     public void QuitGame()

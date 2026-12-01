@@ -23,7 +23,10 @@ public class Projectile : MonoBehaviour
         if (rb == null) rb = GetComponent<Rigidbody2D>();
         damage = projectileDamage;
         startPosition = rb.position;
-        rb.linearVelocity = direction.normalized * speed;
+        direction = direction.normalized;
+        if (weapon == WeaponType.SilverBullet || weapon == WeaponType.WoodenStake)
+            rb.rotation = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+        rb.linearVelocity = direction * speed;
     }
 
     void FixedUpdate()
@@ -34,7 +37,7 @@ public class Projectile : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.CompareTag("Enemy"))
+        if (other.CompareTag("Enemy") && other.GetComponentInParent<Civilian>() == null)
         {
             EntityBase enemy = other.GetComponentInParent<EntityBase>();
             if (enemy != null) enemy.TakeDamage(damage, weapon);

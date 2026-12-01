@@ -9,13 +9,28 @@ EditorBuildSettings:
     path: Assets/Scenes/MainMenu.unity
     guid: 2c09a2cca80a12642b24041405705e0b
   - enabled: 1
+    path: Assets/Cinematics/Scenes/CUT_00_IntroRescate.unity
+    guid: 1069c0e736f1655499036453b9adf493
+  - enabled: 1
     path: Assets/Scenes/Nivel 1.unity
     guid: 9e0ee2a6dc67f89479ddc9a47f4706bf
   - enabled: 1
+    path: Assets/Cinematics/Scenes/CUT_01_EntreRescateYTorre.unity
+    guid: d79e7ee4198c15f4da91fc3ddf1eae25
+  - enabled: 1
     path: Assets/Scenes/Nivel 2.unity
-    guid: 3e14d07f8beeeea4caeacb0ba364c371
+    guid: 0c6fbe67497c295419af04e4d81345a2
+  - enabled: 1
+    path: Assets/Cinematics/Scenes/CUT_02_PapelMagicoEscape.unity
+    guid: 989e317ad1b7a7f4092abd25722b45dd
   - enabled: 1
     path: Assets/Scenes/Nivel 3.unity
     guid: 671dd0c2c10586a4ba42d96d74a7bfba
+  - enabled: 1
+    path: Assets/Cinematics/Scenes/CUT_03_FinalEscape.unity
+    guid: 2f160878e00ead14f9b6ca9b5fb53d71
+  - enabled: 1
+    path: Assets/AR/Scenes/Nivel3_GrimorioAR.unity
+    guid: 544989d9fd5ea4d47ad67e9635517e65
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

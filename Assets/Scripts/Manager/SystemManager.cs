@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -19,6 +20,13 @@ public class SystemManager : MonoBehaviour
         { 2, "Nivel 2" }, //Level_02
         { 3, "Nivel 3" }, //Level_03
     };
+    private static readonly string[] chapterIntros =
+    {
+        "CUT_00_IntroRescate",
+        "CUT_01_EntreRescateYTorre",
+        "CUT_02_PapelMagicoEscape"
+    };
+    private Coroutine defeatReveal;
     public int currentSceneKey { get; private set; } = 0;
     [System.Serializable]
     private class LevelStats
@@ -59,25 +67,50 @@ public class SystemManager : MonoBehaviour
             currentLevelTime += Time.deltaTime;
         }
 
-        if (UIManager.Instance != null)
-        {
-            float totalTime = currentLevelTime;
-            int totalAttempts = 0;
-
-            foreach (LevelStats stats in levelStats.Values)
-            {
-                totalTime += stats.tiempo_usado;
-                totalAttempts += stats.intento;
-            }
-
-            UIManager.Instance.UpdateGameStats(totalTime, totalAttempts);
-        }
+        if (UIManager.Instance && currentSceneKey != 0 &&
+            levelStats.TryGetValue(currentLevelName ?? string.Empty, out LevelStats level))
+            UIManager.Instance.UpdateGameStats(level.tiempo_usado + currentLevelTime, level.intento);
     }
 
     public void LoadScene(int sceneKey, bool reset = false)
     {
+        LoadSceneInternal(sceneKey, reset, null);
+    }
+
+    public void StartStory()
+    {
+        LoadChapter(1, true);
+    }
+
+    public void LoadChapter(int chapter, bool reset = false)
+    {
+        if (chapter < 1 || chapter > chapterIntros.Length) return;
+        LoadSceneInternal(chapter, reset, chapterIntros[chapter - 1]);
+    }
+
+    private int ActiveChapter()
+    {
+        string scene = SceneManager.GetActiveScene().name;
+        for (int chapter = 1; chapter <= chapterIntros.Length; chapter++)
+            if (sceneRoutes[chapter] == scene) return chapter;
+        return 0;
+    }
+
+    private void LoadSceneInternal(int sceneKey, bool reset, string narrativeScene)
+    {
         if (sceneRoutes.TryGetValue(sceneKey, out string exactSceneName))
         {
+            string destination = string.IsNullOrEmpty(narrativeScene) ? exactSceneName : narrativeScene;
+            if (!Application.CanStreamedLevelBeLoaded(destination))
+            {
+                Debug.LogError("[VH Story] Scene not enabled: " + destination);
+                return;
+            }
+            if (defeatReveal != null)
+            {
+                StopCoroutine(defeatReveal);
+                defeatReveal = null;
+            }
             if (reset)
             {
                 foreach (LevelStats stats in levelStats.Values)
@@ -101,25 +134,55 @@ public class SystemManager : MonoBehaviour
                 playerStats = null;
             }
 
-            SceneManager.LoadScene(exactSceneName);
+            if (!string.IsNullOrEmpty(narrativeScene) && AudioManager.Instance != null)
+            {
+                AudioManager.Instance.StopBGM();
+                AudioManager.Instance.StopLoopSFX();
+            }
+            SceneManager.LoadScene(destination);
         }
     }
+
     public void NextScene()
     {
-        int nextKey = currentSceneKey + 1;
-        if (sceneRoutes.ContainsKey(nextKey))
-        {
-            LoadScene(nextKey);
-        }
+        int chapter = ActiveChapter();
+        if (chapter == 0) return;
+
+        if (chapter < chapterIntros.Length)
+            LoadChapter(chapter + 1);
         else
-        {
-            LoadScene(currentSceneKey);
-        }
+            LoadSceneInternal(0, false, "CUT_03_FinalEscape");
     }
+
+    private void StoreAttemptStats()
+    {
+        if (!levelStats.TryGetValue(SceneManager.GetActiveScene().name, out LevelStats stats)) return;
+        stats.tiempo_usado += currentLevelTime;
+        currentLevelTime = 0f;
+        if (playerStats != null)
+            stats.vidas_perdidas += Mathf.Max(0, initialHealth - playerStats.CurrentHealth);
+    }
+
     public void RestartScene()
     {
-        LoadScene(currentSceneKey);
+        int chapter = ActiveChapter();
+        if (chapter == 0) return;
+
+        if (isGameEnded) LoadChapter(chapter);
+        else
+        {
+            StoreAttemptStats();
+            LoadScene(chapter);
+        }
     }
+
+    private IEnumerator ShowDefeatAfterHeartDrain()
+    {
+        yield return new WaitForSecondsRealtime(VHHealthFeedback.DrainDuration);
+        defeatReveal = null;
+        if (UIManager.Instance) UIManager.Instance.RenderGameOver();
+    }
+
     public void InitScene()
     {
         LoadScene(0);
@@ -133,6 +196,7 @@ public class SystemManager : MonoBehaviour
         playerStats = nuevoPlayerStats;
         isGameEnded = false;
 
+        currentSceneKey = ActiveChapter();
         if (currentSceneKey == 0) return;
 
         currentLevelName = SceneManager.GetActiveScene().name;
@@ -143,9 +207,6 @@ public class SystemManager : MonoBehaviour
         stats.intento++;
 
         initialHealth = playerStats.CurrentHealth;
-        stats.tiempo_usado = 0f;
-        stats.vidas_perdidas = 0;
-
         currentLevelTime = 0f;
     }
 
@@ -166,23 +227,46 @@ public class SystemManager : MonoBehaviour
         isGameEnded = true;
         Time.timeScale = 0f;
         playerInput.SwitchCurrentActionMap("System");
-        if (UIManager.Instance != null) UIManager.Instance.RenderGameOver();
+        bool showLastHeart = playerStats && playerStats.CurrentHealth == 0 &&
+            UIManager.Instance && UIManager.Instance.heartsContainer;
+        if (!showLastHeart && UIManager.Instance) UIManager.Instance.RenderGameOver();
 
         if (AudioManager.Instance != null)
         {
             AudioManager.Instance.StopLoopSFX();
             AudioManager.Instance.StopBGM();
-            AudioManager.Instance.PlaySFX(gameOverClip);
+            AudioManager.Instance.PlaySFX(gameOverClip, currentSceneKey == 2 ? .24f : 1f);
         }
+
+        StoreAttemptStats();
+        if (showLastHeart) defeatReveal = StartCoroutine(ShowDefeatAfterHeartDrain());
     }
 
     public void Victory()
     {
-        if (playerInput == null) return;
+        if (playerInput == null || isGameEnded) return;
         isGameEnded = true;
         Time.timeScale = 0f;
         playerInput.SwitchCurrentActionMap("System");
-        if (UIManager.Instance != null)  UIManager.Instance.RenderVictory();
+        StoreAttemptStats();
+        if (!UIManager.Instance) return;
+        if (!levelStats.TryGetValue(currentLevelName ?? string.Empty, out LevelStats result))
+        {
+            UIManager.Instance.RenderVictory();
+            return;
+        }
+
+        var rescue = CivilRescueManager.Instance;
+        var tower = LevelManager.Instance;
+        var levers = FindFirstObjectByType<CastleLeverManager>();
+        string objective = currentSceneKey switch
+        {
+            1 when rescue => $"Civiles rescatados  {rescue.Rescued}/{rescue.Total}",
+            2 when tower => $"Enemigos abatidos  {tower.DefeatedCount}   Â·   Pergamino recuperado",
+            3 when levers => $"Palancas activadas  {levers.ActivatedCount}/{levers.TotalLevers}",
+            _ => $"Corazones perdidos  {result.vidas_perdidas}"
+        };
+        UIManager.Instance.RenderVictorySummary(result.tiempo_usado, result.intento, objective);
     }
 
     // eventos externos 
@@ -199,7 +283,7 @@ public class SystemManager : MonoBehaviour
     {
         if (type == LogType.Exception)
         {
-            Debug.LogWarning("Se capturó una excepción: " + condition);
+            Debug.LogWarning("Se capturï¿½ una excepciï¿½n: " + condition);
         }
     }
 }

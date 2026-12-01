@@ -43,6 +43,7 @@ public class AudioManager : MonoBehaviour
     public void PlayBGM(AudioClip bgmClip)
     {
         if (bgmClip == null) return;
+        if (Nivel1Audio.Active != null) { Nivel1Audio.Active.PlayMusic(bgmClip); return; }
         if (bgmSource.clip == bgmClip && bgmSource.isPlaying) return;
 
         bgmSource.clip = bgmClip;
@@ -52,17 +53,20 @@ public class AudioManager : MonoBehaviour
     public void StopBGM()
     {
         bgmSource.Stop();
+        if (Nivel1Audio.Active != null) Nivel1Audio.Active.StopMusic();
     }
     // Funciones para efectos de sonidos
-    public void PlaySFX(AudioClip sfxClip)
+    public void PlaySFX(AudioClip sfxClip, float volumeScale = 1f)
     {
         if (sfxClip == null) return;
-        sfxSource.PlayOneShot(sfxClip);
+        if (Nivel1Audio.Active != null) { Nivel1Audio.Active.Effect(sfxClip); return; }
+        sfxSource.PlayOneShot(sfxClip, volumeScale);
     }
     // Funciones para efectos de sonido en loop
     public void PlayLoopSFX(AudioClip loopClip)
     {
         if (loopClip == null) return;
+        if (Nivel1Audio.Active != null) { Nivel1Audio.Active.PlaySteps(loopClip); return; }
         if (loopSource.clip == loopClip && loopSource.isPlaying) return;
 
         loopSource.clip = loopClip;
@@ -72,5 +76,6 @@ public class AudioManager : MonoBehaviour
     public void StopLoopSFX()
     {
         loopSource.Stop();
+        if (Nivel1Audio.Active != null) Nivel1Audio.Active.StopSteps();
     }
 }
