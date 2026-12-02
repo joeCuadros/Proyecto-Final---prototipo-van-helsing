@@ -72,8 +72,8 @@ public sealed class Nivel1HUD : MonoBehaviour
         actions[1] = input.FindAction("Player/Interact", true);
         actions[2] = input.FindAction("Player/Sprint", true);
         var ui = UIManager.Instance;
-        attackLabel = Card(0, chapter == 3 ? "HolyWater" : "Attack", "CLIC / ESPACIO",
-            chapter == 2 ? "Espada de plata" : chapter == 3 ? "Agua bendita" : "Atacar", out attackIcon);
+        attackLabel = Card(0, chapter == 3 ? "HolyWater" : "Attack", chapter == 3 ? "MANTÉN CLIC" : "CLIC / ESPACIO",
+            chapter == 2 ? "Espada de plata" : chapter == 3 ? "Espacio · rápido" : "Atacar", out attackIcon);
         if (chapter != 2)
             Card(1, chapter == 3 ? "Lever" : "Rescue", "E",
                 chapter == 3 ? "Mover palanca" : "Reclutar / cargar", out _);

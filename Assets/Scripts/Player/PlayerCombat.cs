@@ -123,6 +123,12 @@ public class PlayerCombat : MonoBehaviour
             return;
         }
 
+        if (escapeLoadout && currentWeapon == WeaponType.HolyWater)
+        {
+            UpdateHolyWaterAim();
+            return;
+        }
+
         if (pointerAttack.WasPressedThisFrame() && !Nivel1SprintButton.ConsumesAttackClick())
         {
             if (currentWeapon != WeaponType.SilverBullet && currentWeapon != WeaponType.WoodenStake)
@@ -171,14 +177,57 @@ public class PlayerCombat : MonoBehaviour
 
     private bool CanAttack() => Time.timeScale > 0f && (!carry || !carry.IsCarrying);
 
+    private void UpdateHolyWaterAim()
+    {
+        if (holyWaterFlasks <= 0 || Time.time < nextActionTime)
+        {
+            CancelAim();
+            return;
+        }
+
+        if (pointerAttack.WasPressedThisFrame() && !Nivel1SprintButton.ConsumesAttackClick())
+            IsAiming = Camera.main != null;
+        if (!IsAiming) return;
+
+        if (!TryGetMouseWorld(out Vector2 target))
+        {
+            CancelAim();
+            return;
+        }
+
+        SetAttackDirection(target);
+        escapeLoadout.AimAt(target);
+        if (pointerAttack.WasReleasedThisFrame())
+        {
+            CancelAim();
+            Fire(true);
+        }
+        else if (!pointerAttack.IsPressed())
+        {
+            CancelAim();
+        }
+    }
+
     private void UpdateMouseDirection()
     {
+        if (TryGetMouseWorld(out Vector2 target)) SetAttackDirection(target);
+    }
+
+    private bool TryGetMouseWorld(out Vector2 target)
+    {
+        target = default;
         var camera = Camera.main;
-        if (!camera || Mouse.current == null) return;
+        if (!camera || Mouse.current == null) return false;
         Ray ray = camera.ScreenPointToRay(Mouse.current.position.ReadValue());
         var plane = new Plane(Vector3.forward, transform.position);
-        if (!plane.Raycast(ray, out float distance)) return;
-        Vector2 delta = ray.GetPoint(distance) - transform.position;
+        if (!plane.Raycast(ray, out float distance)) return false;
+        target = ray.GetPoint(distance);
+        return true;
+    }
+
+    private void SetAttackDirection(Vector2 target)
+    {
+        Vector2 delta = target - (Vector2)transform.position;
         if (delta.sqrMagnitude > .0001f) attackDirection = delta.normalized;
     }
 
@@ -186,6 +235,7 @@ public class PlayerCombat : MonoBehaviour
     {
         IsAiming = false;
         if (aimGuide) aimGuide.Hide();
+        if (escapeLoadout) escapeLoadout.HideAim();
     }
 
     private void OnApplicationFocus(bool focused)
@@ -193,7 +243,7 @@ public class PlayerCombat : MonoBehaviour
         if (!focused) CancelAim();
     }
 
-    private void Fire()
+    private void Fire(bool aimedHolyWater = false)
     {
         if (VHTowerInvestigationGrid.IsTower(this))
         {
@@ -225,7 +275,7 @@ public class PlayerCombat : MonoBehaviour
                 break;
             case WeaponType.HolyWater:
                 if (holyWaterFlasks <= 0) return;
-                UseHolyWater();
+                UseHolyWater(aimedHolyWater);
                 break;
         }
         OnAttackFired?.Invoke(currentWeapon);
@@ -302,13 +352,17 @@ public class PlayerCombat : MonoBehaviour
         }
     }
 
-    private void UseHolyWater()
+    private void UseHolyWater(bool aimed)
     {
         holyWaterFlasks--;
         nextActionTime = Time.time + actionCooldown;
         UpdateWeaponsUI();
 
-        if (holyWaterPrefab != null)
+        if (escapeLoadout)
+        {
+            escapeLoadout.Throw(aimed);
+        }
+        else if (holyWaterPrefab != null)
         {
             Projectile flask = Instantiate(holyWaterPrefab, transform.position, Quaternion.identity);
             flask.Launch(attackDirection, holyWaterDamage);

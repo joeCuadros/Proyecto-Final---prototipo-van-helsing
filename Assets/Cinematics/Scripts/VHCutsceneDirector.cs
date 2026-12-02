@@ -348,7 +348,7 @@ namespace VHCinematics
                 var root = new GameObject("Secuencia del rezo", typeof(RectTransform));
                 root.transform.SetParent(backgroundImage.canvas.transform, false);
                 _prayer = root.AddComponent<VHPrayerSequence>();
-                _prayer.Begin(titleText != null ? titleText.font : null, OnPrayerComplete);
+                _prayer.Begin(titleText != null ? titleText.font : null, OnPrayerComplete, sfxSource);
             }
             _busy = false;
         }

@@ -1796,6 +1796,10 @@ PrefabInstance:
       propertyPath: m_Offset.y
       value: -0.17024249
       objectReference: {fileID: 0}
+    - target: {fileID: 4668853867592006128, guid: d9f275eba60b3ae41960f65cd647b45e, type: 3}
+      propertyPath: staminaRegenPerSecond
+      value: 24
+      objectReference: {fileID: 0}
     - target: {fileID: 2845934764119452312, guid: d9f275eba60b3ae41960f65cd647b45e, type: 3}
       propertyPath: hasDagger
       value: 0
@@ -3943,6 +3947,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 1024
   effectRadius: 3
+  splashRadius: 0.85
 --- !u!114 &1325516709
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5140,6 +5145,7 @@ GameObject:
   - component: {fileID: 1667838556}
   - component: {fileID: 6202140068403001}
   - component: {fileID: 6202140068403002}
+  - component: {fileID: 6202140068403003}
   m_Layer: 0
   m_Name: Dracula
   m_TagString: Untagged
@@ -5305,11 +5311,11 @@ MonoBehaviour:
   obstacleLayer:
     serializedVersion: 2
     m_Bits: 1024
-  moveSpeed: 3
+  moveSpeed: 3.35
   collisionRadius: 0.22
   arrivalDistance: 0.3
-  visionDistance: 3.5
-  visionAngle: 110
+  visionDistance: 4.4
+  visionAngle: 120
   loseSightDelay: 2
   searchDuration: 6
   searchPoints:
@@ -75881,6 +75887,18 @@ MonoBehaviour:
   flocks:
   - {fileID: 380755099}
   - {fileID: 564484077}
+--- !u!114 &6202140068403003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1667838551}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 81c8215423b74743aeb7f83d61700c47, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::DraculaVisionCone
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
