@@ -4,8 +4,8 @@ using UnityEngine;
 public sealed class DraculaVisionCone : MonoBehaviour
 {
     private const int Slices = 48;
-    private static readonly float[] Bands = { .09f, .27f, .70f, .98f, 1f };
-    private static readonly float[] Opacity = { 0f, .34f, .28f, .56f, .12f };
+    private static readonly float[] Bands = { .03f, .16f, .40f, .68f, .88f, 1f };
+    private static readonly float[] Opacity = { 0f, .28f, .32f, .21f, .08f, 0f };
     private static readonly int Tint = Shader.PropertyToID("_Tint");
 
     private readonly Vector3[] vertices = new Vector3[Slices * Bands.Length * 2];
@@ -40,6 +40,7 @@ public sealed class DraculaVisionCone : MonoBehaviour
         material = new Material(shader);
         properties = new MaterialPropertyBlock();
         floorRenderer = floor.GetComponent<MeshRenderer>();
+        floorRenderer.enabled = false;
         floorRenderer.sharedMaterial = material;
         SpriteRenderer body = GetComponent<SpriteRenderer>();
         floorRenderer.sortingLayerID = body.sortingLayerID;
@@ -49,8 +50,7 @@ public sealed class DraculaVisionCone : MonoBehaviour
     private void LateUpdate()
     {
         if (!floorRenderer) return;
-        bool visible = !dracula.IsStunned && dracula.isActiveAndEnabled;
-        if (!visible)
+        if (!dracula.isActiveAndEnabled)
         {
             floorRenderer.enabled = false;
             return;
@@ -59,8 +59,8 @@ public sealed class DraculaVisionCone : MonoBehaviour
         Vector2 origin = transform.position;
         Vector2 facing = dracula.Facing;
         float range = dracula.VisionDistance;
-        if (!floorRenderer.enabled || previousFacing != facing || previousRange != range ||
-            (origin - previousOrigin).sqrMagnitude > .05f * .05f || Time.time >= nextRefresh)
+        if (!floorRenderer.enabled || Vector2.Dot(previousFacing, facing) < .99999f || previousRange != range ||
+            (origin - previousOrigin).sqrMagnitude > .03f * .03f || Time.time >= nextRefresh)
         {
             Rebuild(origin, facing, range);
         }
@@ -72,14 +72,13 @@ public sealed class DraculaVisionCone : MonoBehaviour
             DraculaController.DraculaState.Searching => new Color(.79f, .50f, .69f, .62f),
             _ => new Color(.91f, .68f, .38f, .60f)
         };
-        if (current != tint)
-        {
-            tint = current;
-            properties.SetColor(Tint, tint);
-            floorRenderer.SetPropertyBlock(properties);
-        }
+        if (dracula.IsStunned) current.a = 0f;
+        if (!floorRenderer.enabled && current.a == 0f) return;
+        tint = Color.Lerp(tint, current, 1f - Mathf.Exp(-13f * Time.deltaTime));
+        properties.SetColor(Tint, tint);
+        floorRenderer.SetPropertyBlock(properties);
 
-        floorRenderer.enabled = true;
+        floorRenderer.enabled = current.a > 0f || tint.a > .008f;
     }
 
     private void Rebuild(Vector2 origin, Vector2 facing, float range)
@@ -100,18 +99,16 @@ public sealed class DraculaVisionCone : MonoBehaviour
         {
             // Use the shorter ray for both sides so a corner cannot stretch a wedge through a wall.
             float extent = Mathf.Max(0f, Mathf.Min(distances[slice], distances[slice + 1]) - .025f);
-            bool endsAtWall = extent < range - .05f;
             for (int side = 0; side < 2; side++)
             {
                 int ray = slice + side;
                 Vector3 direction = transform.InverseTransformVector(directions[ray]);
-                float fade = Mathf.Lerp(.18f, 1f, Mathf.Clamp01(Mathf.Min(ray, Slices - ray) / 3f));
+                float fade = Mathf.SmoothStep(0f, 1f, Mathf.Min(ray, Slices - ray) / (Slices * .23f));
                 for (int band = 0; band < Bands.Length; band++)
                 {
                     int index = (slice * 2 + side) * Bands.Length + band;
                     vertices[index] = direction * (extent * Bands[band]);
                     float alpha = Opacity[band] * fade;
-                    if (endsAtWall && band >= Bands.Length - 2) alpha *= .52f;
                     colors[index] = new Color32(255, 255, 255, (byte)(alpha * 255f));
                 }
             }

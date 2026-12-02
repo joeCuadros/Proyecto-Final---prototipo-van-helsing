@@ -49,6 +49,7 @@ namespace VHCinematics
 
         private List<CutsceneStep> _steps;
         private int _index;
+        private int _requiredPrayerIndex = -1;
         private Dictionary<string, Sprite> _spriteCache = new Dictionary<string, Sprite>();
         private Dictionary<string, AudioClip> _audioCache = new Dictionary<string, AudioClip>();
         private bool _busy;
@@ -190,18 +191,12 @@ namespace VHCinematics
                 skipButton.onClick.AddListener(OnSkipPressed);
             }
             _steps = BuildSteps(cutsceneId);
+            if (cutsceneId == VHCutsceneId.EntreRescateYTorre)
+                _requiredPrayerIndex = _steps.FindIndex(step => step.Pray);
+
             if (paperOverlayGroup != null) paperOverlayGroup.alpha = 0f;
             if (fadeOverlay != null) fadeOverlay.alpha = 1f;
-            StartCoroutine(BeginSequence());
-        }
-
-        private IEnumerator BeginSequence()
-        {
-            _busy = true;
-            yield return ShowStep(0, true);
-            _busy = true;
-            yield return FadeCanvas(fadeOverlay, 1f, 0f, 0.6f);
-            _busy = false;
+            StartCoroutine(ShowStep(0, true));
         }
 
         private void OnContinuePressed()
@@ -227,6 +222,14 @@ namespace VHCinematics
         private void OnSkipPressed()
         {
             if (_leaving) return;
+            if (cutsceneId == VHCutsceneId.EntreRescateYTorre)
+            {
+                if (_busy || _requiredPrayerIndex < 0 || _index >= _requiredPrayerIndex) return;
+                if (uiSource != null) uiSource.PlayOneShot(LoadAudio("Audio/SFX_Click"), 0.8f);
+                StartCoroutine(ShowStep(_requiredPrayerIndex, false));
+                return;
+            }
+
             StopAllCoroutines();
             _motherMemoryFade = null;
             ClosePrayer();
@@ -264,9 +267,16 @@ namespace VHCinematics
             _busy = _leaving = false;
         }
 
-        private IEnumerator ShowStep(int stepIndex, bool instantBackground)
+        private IEnumerator ShowStep(int stepIndex, bool initialStep)
         {
             _busy = true;
+            bool skippableIntro = stepIndex < _requiredPrayerIndex;
+            if (skipButton != null && _requiredPrayerIndex >= 0)
+            {
+                skipButton.interactable = false;
+                skipButton.gameObject.SetActive(skippableIntro);
+            }
+
             if (_showingMotherMemory)
             {
                 if (_motherMemoryFade != null)
@@ -300,7 +310,7 @@ namespace VHCinematics
             Sprite bg = LoadSprite("Backgrounds/" + step.Background);
             if (bg != null && backgroundImage != null)
             {
-                if (instantBackground) backgroundImage.sprite = bg;
+                if (initialStep) backgroundImage.sprite = bg;
                 else if (backgroundImage.sprite != bg) yield return CrossfadeImage(backgroundImage, bg, 0.35f);
             }
 
@@ -350,6 +360,9 @@ namespace VHCinematics
                 _prayer = root.AddComponent<VHPrayerSequence>();
                 _prayer.Begin(titleText != null ? titleText.font : null, OnPrayerComplete, sfxSource);
             }
+
+            if (initialStep) yield return FadeCanvas(fadeOverlay, 1f, 0f, 0.6f);
+            if (skipButton != null && skippableIntro) skipButton.interactable = true;
             _busy = false;
         }
 

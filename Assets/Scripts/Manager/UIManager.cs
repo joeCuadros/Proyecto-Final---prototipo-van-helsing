@@ -42,6 +42,7 @@ public class UIManager : MonoBehaviour
     public TextMeshProUGUI totalTimeText;
     public TextMeshProUGUI totalAttemptsText;
     private VHGothicHUD gothic;
+    private VHVictoryScreen victoryScreen;
     private bool usesStatCaptions;
 
     private void Awake()
@@ -55,14 +56,14 @@ public class UIManager : MonoBehaviour
         if (modalPanel != null) modalPanel.SetActive(false);
 
         string scene = SceneManager.GetActiveScene().name;
-        int chapter = scene == "Nivel 1" ? 1 : scene == "Nivel 2" ? 2 : scene == "Nivel 3" ? 3 : 0;
+        int chapter = scene switch { "Nivel 1" => 1, "Nivel 2" => 2, "Nivel 3" => 3, "Nivel 4" => 4, _ => 0 };
         if (chapter == 0 || !modalHUD) return;
         var combat = FindFirstObjectByType<PlayerCombat>();
         StyleChapter(chapter);
         if (combat)
             RefreshWeaponsUI(combat.currentWeapon, combat.hasDagger, combat.woodenStakes,
                 combat.silverBullets, combat.holyWaterFlasks);
-        if (chapter == 1) return;
+        if (chapter is 1 or 4) return;
         if (!combat) return;
         if (armor1) armor1.gameObject.SetActive(chapter == 2);
         if (armor2) armor2.gameObject.SetActive(false);
@@ -78,6 +79,7 @@ public class UIManager : MonoBehaviour
     {
         gothic = gameObject.AddComponent<VHGothicHUD>();
         Transform hudRoot = modalHUD.transform;
+        VHGothicHUD.StyleVitals(heartsContainer, staminaBarFill);
         usesStatCaptions = gothic.StyleStats(hudRoot, totalAttemptsText, totalTimeText);
         if (modalPanel)
         {
@@ -130,34 +132,7 @@ public class UIManager : MonoBehaviour
     public void RenderVictorySummary(float time, int attempts, string objective)
     {
         RenderVictory();
-        if (!modalPanel || !modalTitle) return;
-
-        var card = new GameObject("Resumen del nivel", typeof(RectTransform), typeof(Image), typeof(Outline));
-        card.transform.SetParent(modalTitle.transform, false);
-        var background = card.GetComponent<Image>();
-        background.color = new Color(.09f, .075f, .10f, .96f);
-        background.raycastTarget = false;
-        var border = card.GetComponent<Outline>();
-        border.effectColor = new Color(.78f, .58f, .31f, .85f);
-        border.effectDistance = new Vector2(1f, -1f);
-        var rect = (RectTransform)card.transform;
-        rect.anchorMin = rect.anchorMax = new Vector2(.5f, 0f);
-        rect.pivot = new Vector2(.5f, 1f);
-        rect.anchoredPosition = new Vector2(0f, -12f);
-        rect.sizeDelta = new Vector2(455f, 94f);
-
-        var labelObject = new GameObject("Resultados", typeof(RectTransform), typeof(TextMeshProUGUI));
-        labelObject.transform.SetParent(rect, false);
-        var label = labelObject.GetComponent<TextMeshProUGUI>();
-        label.rectTransform.anchorMin = Vector2.zero;
-        label.rectTransform.anchorMax = Vector2.one;
-        label.rectTransform.offsetMin = new Vector2(10f, 6f);
-        label.rectTransform.offsetMax = new Vector2(-10f, -6f);
-        label.font = modalTitle.font;
-        label.fontSize = 24f;
-        label.alignment = TextAlignmentOptions.Center;
-        label.raycastTarget = false;
-        label.text = $"<color=#FFD18A>TIEMPO  {FormatLevelTime(time)}   ·   INTENTOS  {attempts}</color>\n{objective}";
+        if (victoryScreen) victoryScreen.SetSummary(FormatLevelTime(time), attempts, objective);
     }
 
     private static string FormatLevelTime(float time) =>
@@ -180,32 +155,44 @@ public class UIManager : MonoBehaviour
         if (modalPanel == null) return;
         if (modalHUD != null) modalHUD.SetActive(false);
         modalPanel.SetActive(true);
+        bool isVictory = type == ModalType.Victory;
         if (resumeButton) resumeButton.SetActive(type == ModalType.Pause);
-        if (restartButton) restartButton.SetActive(type != ModalType.Victory);
-        if (nextLevelButton) nextLevelButton.SetActive(type == ModalType.Victory);
-        if (menuButton) menuButton.SetActive(true);
-        if (quitButton) quitButton.SetActive(true);
-        if (gothic) VHGothicHUD.LayoutModal(resumeButton, restartButton, nextLevelButton, menuButton, quitButton);
+        if (restartButton) restartButton.SetActive(!isVictory);
+        if (nextLevelButton) nextLevelButton.SetActive(false);
+        if (menuButton) menuButton.SetActive(!isVictory);
+        if (quitButton) quitButton.SetActive(!isVictory);
+        if (modalTitle) modalTitle.gameObject.SetActive(!isVictory);
+
+        if (isVictory)
+        {
+            if (!victoryScreen)
+            {
+                string nextCaption = SceneManager.GetActiveScene().name == "Nivel 3" ? "Ver epílogo" : "Siguiente nivel";
+                victoryScreen = VHVictoryScreen.Create(modalPanel.transform, modalTitle ? modalTitle.font : null,
+                    (nextLevelButton, nextCaption), (menuButton, "Volver al menú"), (quitButton, "Salir del juego"));
+            }
+            else victoryScreen.gameObject.SetActive(true);
+            return;
+        }
+
+        if (victoryScreen) victoryScreen.gameObject.SetActive(false);
+        if (gothic) VHGothicHUD.LayoutModal(modalTitle, resumeButton, restartButton, nextLevelButton, menuButton, quitButton);
+        if (!modalTitle) return;
 
         switch (type)
         {
             case ModalType.Pause:
-                modalTitle.text = "PAUSA";
-                modalTitle.color = gothic ? VHGothicHUD.Ivory : Color.white;
+                modalTitle.text = "Pausa";
+                modalTitle.color = gothic ? VHGothicHUD.Gold : Color.white;
 
                 break;
 
             case ModalType.GameOver:
-                modalTitle.text = "DERROTA";
-                modalTitle.color = gothic ? new Color(1f, .48f, .51f) : Color.red;
+                modalTitle.text = "Derrota";
+                modalTitle.color = gothic ? new Color(1f, .56f, .52f) : Color.red;
 
                 break;
 
-            case ModalType.Victory:
-                modalTitle.text = "¡NIVEL COMPLETADO!";
-                modalTitle.color = gothic ? VHGothicHUD.Gold : Color.yellow;
-
-                break;
         }
     }
 
@@ -219,12 +206,12 @@ public class UIManager : MonoBehaviour
     }
     private VHHealthFeedback healthFeedback;
 
-    public void UpdateHealthUI(int currentHealth, int maxHealth, bool hasShield)
+    public void UpdateHealthUI(int currentHealth, int maxHealth, bool hasShield, int healthUnitsPerHeart = 1)
     {
         if (!heartsContainer) return;
         if (!healthFeedback) healthFeedback = gameObject.AddComponent<VHHealthFeedback>();
         healthFeedback.Show(heartsContainer, heartFullSprite, heartBrokenSprite, shieldSprite,
-            currentHealth, maxHealth, hasShield);
+            currentHealth, maxHealth, hasShield, healthUnitsPerHeart);
     }
 
     public void UpdateGameStats(float levelTime, int attempts)
@@ -295,7 +282,7 @@ public class UIManager : MonoBehaviour
     // Enemigos 
     public void UpdateEnemyCounters(Dictionary<string, LevelManager.EnemyCountData> enemyData, int totalAlive)
     {
-        if (totalEnemiesText != null) totalEnemiesText.SetText("Enemigos  <color=#FFD18A>{0}</color>", totalAlive);
+        if (totalEnemiesText != null) totalEnemiesText.SetText("Amenazas en pie  <color=#FFD18A>{0}</color>", totalAlive);
         Debug.Log($"Total de enemigos vivos en la arena: {totalAlive}");
 
         foreach (var entry in enemyData)

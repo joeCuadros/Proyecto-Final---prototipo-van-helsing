@@ -9,6 +9,7 @@ public class SystemManager : MonoBehaviour
     public static SystemManager Instance { get; private set; }
     private bool isPaused = false;
     private bool isGameEnded = true;
+    private bool escapeInProgress;
 
     [Header("Audio")]
     public AudioClip gameOverClip;
@@ -32,7 +33,7 @@ public class SystemManager : MonoBehaviour
     private class LevelStats
     {
         public float tiempo_usado;
-        public int vidas_perdidas;
+        public float vidas_perdidas;
         public int intento;
     }
 
@@ -123,6 +124,7 @@ public class SystemManager : MonoBehaviour
 
             Time.timeScale = 1f;
             isPaused = false;
+            escapeInProgress = false;
             currentSceneKey = sceneKey;
             isGameEnded = true;
             currentLevelTime = 0f;
@@ -160,7 +162,8 @@ public class SystemManager : MonoBehaviour
         stats.tiempo_usado += currentLevelTime;
         currentLevelTime = 0f;
         if (playerStats != null)
-            stats.vidas_perdidas += Mathf.Max(0, initialHealth - playerStats.CurrentHealth);
+            stats.vidas_perdidas += Mathf.Max(0, initialHealth - playerStats.CurrentHealth) /
+                (float)playerStats.HealthUnitsPerHeart;
     }
 
     public void RestartScene()
@@ -178,7 +181,7 @@ public class SystemManager : MonoBehaviour
 
     private IEnumerator ShowDefeatAfterHeartDrain()
     {
-        yield return new WaitForSecondsRealtime(VHHealthFeedback.DrainDuration);
+        yield return new WaitForSecondsRealtime(VHHealthFeedback.DrainDuration + .12f);
         defeatReveal = null;
         if (UIManager.Instance) UIManager.Instance.RenderGameOver();
     }
@@ -212,7 +215,7 @@ public class SystemManager : MonoBehaviour
 
     public void TogglePause()
     {
-        if (isGameEnded || playerInput == null) return; // si esta termino no hacer nada
+        if (isGameEnded || escapeInProgress || playerInput == null) return;
 
         isPaused = !isPaused;
         Time.timeScale = isPaused ? 0f : 1f;
@@ -223,7 +226,7 @@ public class SystemManager : MonoBehaviour
     public void GameOver()
     {
         if (playerInput == null) return;
-        if (isGameEnded) return;
+        if (isGameEnded || escapeInProgress) return;
         isGameEnded = true;
         Time.timeScale = 0f;
         playerInput.SwitchCurrentActionMap("System");
@@ -242,9 +245,20 @@ public class SystemManager : MonoBehaviour
         if (showLastHeart) defeatReveal = StartCoroutine(ShowDefeatAfterHeartDrain());
     }
 
+    internal bool BeginEscape()
+    {
+        if (isGameEnded || isPaused || escapeInProgress || playerInput == null) return false;
+        escapeInProgress = true;
+        Time.timeScale = 0f;
+        playerInput.SwitchCurrentActionMap("System");
+        if (AudioManager.Instance) AudioManager.Instance.StopLoopSFX();
+        return true;
+    }
+
     public void Victory()
     {
         if (playerInput == null || isGameEnded) return;
+        escapeInProgress = false;
         isGameEnded = true;
         Time.timeScale = 0f;
         playerInput.SwitchCurrentActionMap("System");
@@ -264,7 +278,7 @@ public class SystemManager : MonoBehaviour
             1 when rescue => $"Civiles rescatados  {rescue.Rescued}/{rescue.Total}",
             2 when tower => $"Enemigos abatidos  {tower.DefeatedCount}   ·   Pergamino recuperado",
             3 when levers => $"Palancas activadas  {levers.ActivatedCount}/{levers.TotalLevers}",
-            _ => $"Corazones perdidos  {result.vidas_perdidas}"
+            _ => $"Corazones perdidos  {result.vidas_perdidas:0.#}"
         };
         UIManager.Instance.RenderVictorySummary(result.tiempo_usado, result.intento, objective);
     }

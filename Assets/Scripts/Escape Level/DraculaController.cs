@@ -156,6 +156,10 @@ public class DraculaController : MonoBehaviour
     private PlayerStats playerStats;
 
     private Vector2 facing = Vector2.down;
+    private Vector2 desiredFacing = Vector2.down;
+    private Vector2 clawFacing = Vector2.down;
+    private float facingAngle = -90f;
+    private float turnVelocity;
     private Vector2 lastKnownPosition;
     private Vector2 destination;
 
@@ -309,6 +313,12 @@ public class DraculaController : MonoBehaviour
             UpdateHolyWaterRepel();
             return;
         }
+
+        float desiredAngle = Mathf.Atan2(desiredFacing.y, desiredFacing.x) * Mathf.Rad2Deg;
+        facingAngle = Mathf.SmoothDampAngle(facingAngle, desiredAngle, ref turnVelocity, .15f, 420f,
+            Time.fixedDeltaTime);
+        float radians = facingAngle * Mathf.Deg2Rad;
+        facing = new Vector2(Mathf.Cos(radians), Mathf.Sin(radians));
 
         if (IsAttacking)
         {
@@ -543,7 +553,7 @@ public class DraculaController : MonoBehaviour
             return;
         }
 
-        facing = dir;
+        desiredFacing = dir;
 
         rb.MovePosition(
             rb.position + dir * step
@@ -597,7 +607,8 @@ public class DraculaController : MonoBehaviour
         if (delta.sqrMagnitude > attackRange * attackRange) return false;
 
         ClawFacesLeft = Mathf.Abs(delta.x) > .04f ? delta.x < 0f : facing.x < 0f;
-        if (delta.sqrMagnitude > .0001f) facing = delta.normalized;
+        clawFacing = delta.sqrMagnitude > .0001f ? delta.normalized : facing;
+        desiredFacing = clawFacing;
         resolvedClaw = false;
         attackStartedAt = Time.time;
         nextAttackTime = attackStartedAt + attackCooldown;
@@ -612,7 +623,7 @@ public class DraculaController : MonoBehaviour
         if (!playerStats || playerStats.CurrentHealth <= 0) return;
         Vector2 delta = (Vector2)player.position - rb.position;
         if (delta.sqrMagnitude > attackRange * attackRange ||
-            Vector2.Dot(delta, facing) < 0f ||
+            Vector2.Dot(delta, clawFacing) < 0f ||
             Physics2D.Linecast(rb.position, player.position, obstacleLayer).collider) return;
         playerStats.TakeDamage(attackDamage);
     }

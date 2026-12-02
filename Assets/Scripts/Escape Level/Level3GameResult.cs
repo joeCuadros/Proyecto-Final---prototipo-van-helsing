@@ -1,4 +1,4 @@
-
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -11,6 +11,7 @@ public class Level3GameResult : MonoBehaviour
     [SerializeField] private UIManager uiManager;
 
     private bool gameEnded;
+    private const float EscapeFadeDuration = 1.45f;
 
     private void Start()
     {
@@ -57,7 +58,7 @@ public class Level3GameResult : MonoBehaviour
             other.GetComponentInParent<PlayerStats>();
 
         if (enteringPlayer == null ||
-            enteringPlayer != player)
+            enteringPlayer != player || enteringPlayer.CurrentHealth <= 0)
         {
             return;
         }
@@ -70,8 +71,44 @@ public class Level3GameResult : MonoBehaviour
         if (gameEnded)
             return;
 
+        if (victory && SystemManager.Instance && !SystemManager.Instance.BeginEscape()) return;
         gameEnded = true;
 
+        if (victory) StartCoroutine(FadeAtTheGate());
+        else ShowResult(false);
+    }
+
+    private IEnumerator FadeAtTheGate()
+    {
+        Time.timeScale = 0f;
+        if (player.TryGetComponent<PlayerAnimation>(out var animation)) animation.enabled = false;
+        var body = player.GetComponent<SpriteRenderer>();
+        if (body)
+        {
+            Color original = body.color;
+            for (float time = 0f; time < EscapeFadeDuration; time += Time.unscaledDeltaTime)
+            {
+                Color color = original;
+                color.a = original.a * (1f - Mathf.SmoothStep(0f, 1f, time / EscapeFadeDuration));
+                body.color = color;
+                yield return null;
+            }
+            body.color = new Color(original.r, original.g, original.b, 0f);
+        }
+        yield return new WaitForSecondsRealtime(.14f);
+
+        var victorySound = Resources.Load<AudioClip>("Cinematics/Audio/Music_VictorySoft");
+        if (victorySound)
+        {
+            var source = gameObject.AddComponent<AudioSource>();
+            source.playOnAwake = false;
+            source.PlayOneShot(victorySound, .82f);
+        }
+        ShowResult(true);
+    }
+
+    private void ShowResult(bool victory)
+    {
         Debug.Log(
             victory
                 ? "NIVEL 3 COMPLETADO: VICTORIA"

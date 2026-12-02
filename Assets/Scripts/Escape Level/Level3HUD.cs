@@ -46,7 +46,7 @@ public class Level3HUD : MonoBehaviour
             return;
 
         leversText.text =
-            "PALANCAS: " +
+            "Palancas del castillo  " +
             leverManager.ActivatedCount +
             "/" +
             leverManager.TotalLevers;
@@ -60,7 +60,7 @@ public class Level3HUD : MonoBehaviour
         // La puerta ya esta abierta.
         if (leverManager.IsGateOpen)
         {
-            countdownText.text = "¡SALIDA ABIERTA!";
+            countdownText.text = "El umbral está abierto";
             countdownText.color = openColor;
             return;
         }
@@ -69,7 +69,7 @@ public class Level3HUD : MonoBehaviour
         if (!leverManager.IsCountdownRunning)
         {
             countdownText.text =
-                "ENCUENTRA LAS 4 PALANCAS";
+                "Halla las cuatro palancas";
 
             countdownText.color = normalColor;
             return;
@@ -84,7 +84,7 @@ public class Level3HUD : MonoBehaviour
         int seconds = totalSeconds % 60;
 
         countdownText.text = string.Format(
-            "SALIDA EN {0:00}:{1:00}",
+            "El umbral se abre en {0:00}:{1:00}",
             minutes,
             seconds
         );

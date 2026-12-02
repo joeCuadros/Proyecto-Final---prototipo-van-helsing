@@ -15,7 +15,7 @@ public sealed class VHHealthFeedback : MonoBehaviour
         public float DrainStarted;
         public float InitialFill;
         public bool Draining;
-        public bool Full;
+        public float TargetFill;
     }
 
     private readonly List<Heart> hearts = new();
@@ -23,27 +23,30 @@ public sealed class VHHealthFeedback : MonoBehaviour
     private RawImage vignette;
     private Texture2D vignetteTexture;
     private float flashAge = float.PositiveInfinity;
-    private const float Spacing = 50f;
+    private const float HeartSize = 70f;
+    private const float Spacing = 86f;
 
     public void Show(Transform container, Sprite full, Sprite empty, Sprite shieldSprite, int health, int maximum,
-        bool hasShield)
+        bool hasShield, int healthUnitsPerHeart)
     {
-        bool rebuilt = hearts.Count != maximum || !shield;
-        if (rebuilt) BuildHearts(container, full, empty, shieldSprite, maximum);
+        int unitsPerHeart = Mathf.Max(1, healthUnitsPerHeart);
+        int maximumHearts = Mathf.CeilToInt((float)maximum / unitsPerHeart);
+        bool rebuilt = hearts.Count != maximumHearts || !shield;
+        if (rebuilt) BuildHearts(container, full, empty, shieldSprite, maximumHearts);
 
         for (int i = 0; i < hearts.Count; i++)
         {
             Heart heart = hearts[i];
-            bool shouldBeFull = i < health;
-            if (rebuilt || shouldBeFull && !heart.Full)
+            float target = Mathf.Clamp01((health - i * unitsPerHeart) / (float)unitsPerHeart);
+            if (rebuilt || target > heart.TargetFill)
             {
                 heart.Draining = false;
                 heart.Root.localScale = Vector3.one;
-                heart.Fill.fillAmount = shouldBeFull ? 1f : 0f;
-                heart.Empty.enabled = !shouldBeFull;
+                heart.Fill.fillAmount = target;
+                heart.Empty.enabled = target < 1f;
                 heart.Glow.enabled = false;
             }
-            else if (heart.Full && !shouldBeFull)
+            else if (target < heart.TargetFill)
             {
                 heart.Draining = true;
                 heart.Empty.enabled = true;
@@ -52,7 +55,7 @@ public sealed class VHHealthFeedback : MonoBehaviour
                 flashAge = 0f;
                 if (!vignette) CreateVignette();
             }
-            heart.Full = shouldBeFull;
+            heart.TargetFill = target;
         }
         shield.enabled = hasShield;
     }
@@ -65,7 +68,7 @@ public sealed class VHHealthFeedback : MonoBehaviour
             if (!heart.Draining) continue;
             float t = Mathf.Clamp01((now - heart.DrainStarted) / DrainDuration);
             float fill = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(.12f, 1f, t));
-            heart.Fill.fillAmount = heart.InitialFill * (1f - fill);
+            heart.Fill.fillAmount = Mathf.Lerp(heart.InitialFill, heart.TargetFill, fill);
             heart.Root.localScale = Vector3.one * (1f + Mathf.Sin(Mathf.PI * t) * .36f);
             heart.Glow.effectColor = new Color(1f, .22f, .29f, Mathf.Sin(Mathf.PI * t));
             heart.Glow.enabled = t < 1f;
@@ -81,6 +84,14 @@ public sealed class VHHealthFeedback : MonoBehaviour
 
     private void BuildHearts(Transform parent, Sprite full, Sprite empty, Sprite shieldSprite, int maximum)
     {
+        var gothicFull = Resources.Load<Sprite>("Interface/HeartFull");
+        var gothicEmpty = Resources.Load<Sprite>("Interface/HeartEmpty");
+        if (gothicFull && gothicEmpty)
+        {
+            full = gothicFull;
+            empty = gothicEmpty;
+        }
+
         foreach (Heart existing in hearts)
         {
             existing.Root.gameObject.SetActive(false);
@@ -99,19 +110,19 @@ public sealed class VHHealthFeedback : MonoBehaviour
             backdrop.rectTransform.anchoredPosition = Vector2.right * (i * Spacing);
             Image fill = AddIcon("Rojo", backdrop.transform, full);
             fill.type = Image.Type.Filled;
-            fill.fillMethod = Image.FillMethod.Vertical;
-            fill.fillOrigin = (int)Image.OriginVertical.Bottom;
+            fill.fillMethod = Image.FillMethod.Horizontal;
+            fill.fillOrigin = (int)Image.OriginHorizontal.Left;
             var glow = fill.gameObject.AddComponent<Outline>();
             glow.effectDistance = new Vector2(2f, -2f);
             glow.enabled = false;
             hearts.Add(new Heart { Root = backdrop.rectTransform, Empty = backdrop, Fill = fill, Glow = glow });
         }
 
-        shield = AddIcon("Escudo", parent, shieldSprite);
+        shield = AddIcon("Escudo", parent, shieldSprite, 50f);
         shield.rectTransform.anchoredPosition = Vector2.right * (maximum * Spacing);
     }
 
-    private static Image AddIcon(string name, Transform parent, Sprite sprite)
+    private static Image AddIcon(string name, Transform parent, Sprite sprite, float size = HeartSize)
     {
         var go = new GameObject(name, typeof(RectTransform), typeof(Image));
         go.transform.SetParent(parent, false);
@@ -119,7 +130,7 @@ public sealed class VHHealthFeedback : MonoBehaviour
         image.sprite = sprite;
         image.preserveAspect = true;
         image.raycastTarget = false;
-        image.rectTransform.sizeDelta = Vector2.one * 50f;
+        image.rectTransform.sizeDelta = Vector2.one * size;
         image.rectTransform.anchoredPosition = Vector2.zero;
         return image;
     }
