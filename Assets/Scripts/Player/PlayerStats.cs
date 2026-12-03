@@ -15,13 +15,22 @@ public class PlayerStats : EntityBase
     public AudioClip shieldClip;
 
     public int CurrentHealth => currentHealth;
+    public int HealthUnitsPerHeart { get; private set; } = 1;
 
     protected override void Start()
     {
+        string level = gameObject.scene.name;
+        if (level is "Nivel 1" or "Nivel 2")
+        {
+            HealthUnitsPerHeart = 2;
+            maxHealth *= HealthUnitsPerHeart;
+        }
+        if (level is "Nivel 1" or "Nivel 2" or "Nivel 3") hasShield = false;
+
         base.Start();
         currentStamina = maxStamina;
         if (SystemManager.Instance != null) SystemManager.Instance.RegisterPlayer(GetComponent<PlayerInput>(), this);
-        if (UIManager.Instance != null) UIManager.Instance.UpdateHealthUI(currentHealth, maxHealth, hasShield);
+        RefreshHealthUI();
     }
 
     public void DrainStamina(float amount)
@@ -58,13 +67,13 @@ public class PlayerStats : EntityBase
         {
             nextDamageTime = Time.time + invulnerabilityDuration;
         }
-        if (UIManager.Instance != null) UIManager.Instance.UpdateHealthUI(currentHealth, maxHealth, hasShield);
+        RefreshHealthUI();
     }
 
     public void RegenerateHealth(int amount)
     {
         currentHealth = Mathf.Clamp(currentHealth + amount, 0, maxHealth);
-        if (UIManager.Instance != null) UIManager.Instance.UpdateHealthUI(currentHealth, maxHealth, hasShield);
+        RefreshHealthUI();
     }
 
     public void EquipShield()
@@ -73,7 +82,13 @@ public class PlayerStats : EntityBase
         hasShield = true;
         if (AudioManager.Instance != null)
               AudioManager.Instance.PlaySFX(shieldClip);
-        if (UIManager.Instance != null) UIManager.Instance.UpdateHealthUI(currentHealth, maxHealth, hasShield);
+        RefreshHealthUI();
+    }
+
+    private void RefreshHealthUI()
+    {
+        if (UIManager.Instance != null)
+            UIManager.Instance.UpdateHealthUI(currentHealth, maxHealth, hasShield, HealthUnitsPerHeart);
     }
 
     public bool IsHealthFull()

@@ -9,6 +9,13 @@ public sealed class VHGothicHUD : MonoBehaviour
     public static readonly Color Ivory = new Color(1f, .89f, .73f);
     public static readonly Color Gold = new Color(1f, .76f, .39f);
     public static readonly Color FrameNormal = new Color(.88f, .79f, .84f, .96f);
+    internal static readonly Vector2 ModalButtonSize = new Vector2(476f, 83f);
+    private const float StaminaCenterY = -138f;
+    private const float WeaponRowGap = 18f;
+    private static readonly Vector2 StaminaFrameSize = new Vector2(260f, 38f);
+    private static readonly Vector2 WeaponFrameSize = new Vector2(99f, 96f);
+    private static Sprite leatherFrame;
+    private static TMP_FontAsset rightHudFont;
 
     private readonly Dictionary<Transform, AmmoPulse> ammoPulses = new();
 
@@ -18,11 +25,36 @@ public sealed class VHGothicHUD : MonoBehaviour
         public Coroutine Motion;
     }
 
+    public static void StyleVitals(Transform hearts, Image stamina)
+    {
+        var center = Vector2.one * .5f;
+        if (hearts is RectTransform row)
+            Place(row, Vector2.up, center, new Vector2(60f, -60f), row.sizeDelta);
+
+        if (!stamina || stamina.transform.parent is not RectTransform background ||
+            !background.TryGetComponent<Image>(out var frame)) return;
+
+        Place(background, Vector2.up, center, new Vector2(146f, StaminaCenterY), StaminaFrameSize);
+        ApplyLeatherFrame(frame);
+        frame.raycastTarget = false;
+
+        var fill = stamina.rectTransform;
+        fill.anchorMin = Vector2.zero;
+        fill.anchorMax = Vector2.one;
+        fill.offsetMin = new Vector2(23f, 12f);
+        fill.offsetMax = new Vector2(-23f, -12f);
+        stamina.type = Image.Type.Filled;
+        stamina.fillMethod = Image.FillMethod.Horizontal;
+        stamina.fillOrigin = (int)Image.OriginHorizontal.Left;
+        stamina.color = new Color(.27f, .68f, .40f);
+        stamina.raycastTarget = false;
+    }
+
     public bool StyleStats(Transform root, TMP_Text attempts, TMP_Text time)
     {
         if (!root || !attempts || !time) return false;
         var plate = Plate("Tiempo e intentos", root, Vector2.right, new Vector2(-26f, 22f), new Vector2(348f, 91f));
-        PlaceStat(plate, attempts, "INTENTOS", 88f);
+        PlaceStat(plate, attempts, "TENTATIVAS", 88f);
         PlaceStat(plate, time, "TIEMPO", 257f);
         return true;
     }
@@ -31,11 +63,11 @@ public sealed class VHGothicHUD : MonoBehaviour
     {
         var caption = NewLabel(title, plate, value.font);
         Place(caption.rectTransform, Vector2.zero, new Vector2(.5f, .5f), new Vector2(x, 66f), new Vector2(144f, 23f));
-        StyleLabel(caption, 18f, Gold, TextAlignmentOptions.Center);
+        StyleCaslonLabel(caption, 22f, Gold, TextAlignmentOptions.Center);
 
         value.transform.SetParent(plate, false);
         Place(value.rectTransform, Vector2.zero, new Vector2(.5f, .5f), new Vector2(x, 33f), new Vector2(146f, 49f));
-        StyleLabel(value, 44f, Ivory, TextAlignmentOptions.Center);
+        StyleCaslonLabel(value, 44f, Ivory, TextAlignmentOptions.Center);
     }
 
     public static void StyleObjectives(Transform root, params TMP_Text[] lines)
@@ -55,7 +87,7 @@ public sealed class VHGothicHUD : MonoBehaviour
             line.transform.SetParent(plate, false);
             Place(line.rectTransform, Vector2.one, Vector2.one, new Vector2(-23f, -16f - row * 49f),
                 new Vector2(426f, 49f));
-            StyleLabel(line, 41f, Ivory, TextAlignmentOptions.MidlineLeft);
+            StyleCaslonLabel(line, 40f, Ivory, TextAlignmentOptions.MidlineLeft);
             row++;
         }
     }
@@ -64,7 +96,12 @@ public sealed class VHGothicHUD : MonoBehaviour
     {
         if (!slot || !backdrop || !icon || !count) return;
         ApplyFrame(backdrop);
-        backdrop.rectTransform.sizeDelta = new Vector2(99f, 96f);
+        backdrop.rectTransform.sizeDelta = WeaponFrameSize;
+        if (slot is RectTransform weapon)
+        {
+            float rowY = StaminaCenterY - (StaminaFrameSize.y + WeaponFrameSize.y) * .5f - WeaponRowGap;
+            weapon.anchoredPosition = new Vector2(weapon.anchoredPosition.x, rowY);
+        }
         var selected = backdrop.gameObject.AddComponent<Outline>();
         selected.effectColor = new Color(1f, .69f, .30f, .90f);
         selected.effectDistance = new Vector2(2f, -2f);
@@ -84,47 +121,76 @@ public sealed class VHGothicHUD : MonoBehaviour
             scrim.color = new Color(.064f, .041f, .080f, .88f);
         if (title)
         {
-            title.fontStyle |= FontStyles.Bold;
-            title.characterSpacing = 2f;
+            StyleCaslonLabel(title, 88f, Gold, TextAlignmentOptions.Center);
+            title.characterSpacing = 1.1f;
+            var rule = new GameObject("Línea del título", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
+            rule.transform.SetParent(title.transform, false);
+            var center = Vector2.one * .5f;
+            Place(rule.rectTransform, center, center, new Vector2(0f, -57f), new Vector2(300f, 2f));
+            rule.color = new Color(.69f, .48f, .25f, .75f);
+            rule.raycastTarget = false;
         }
         foreach (var (option, caption) in options)
         {
             if (!option || !option.TryGetComponent<Button>(out var button)) continue;
-            if (button.targetGraphic is Image image) ApplyFrame(image);
-            var palette = button.colors;
-            palette.normalColor = Color.white;
-            palette.highlightedColor = new Color(1f, .82f, .63f);
-            palette.selectedColor = new Color(1f, .86f, .72f);
-            palette.pressedColor = new Color(.72f, .55f, .55f);
-            palette.disabledColor = new Color(.51f, .45f, .49f);
-            button.transition = Selectable.Transition.ColorTint;
-            button.colors = palette;
+            StyleModalButton(button);
             var label = option.GetComponentInChildren<TMP_Text>(true);
-            if (!label)
-            {
-                label = NewLabel(caption, option.transform, title ? title.font : null);
-                label.rectTransform.anchorMin = Vector2.zero;
-                label.rectTransform.anchorMax = Vector2.one;
-                label.rectTransform.offsetMin = new Vector2(18f, 6f);
-                label.rectTransform.offsetMax = new Vector2(-18f, -6f);
-            }
+            if (!label) label = NewLabel(caption, option.transform, title ? title.font : null);
+            var rect = label.rectTransform;
+            rect.anchorMin = Vector2.zero;
+            rect.anchorMax = Vector2.one;
+            rect.offsetMin = new Vector2(43f, 13f);
+            rect.offsetMax = new Vector2(-43f, -13f);
             label.text = caption;
-            StyleLabel(label, 34f, Ivory, TextAlignmentOptions.Center);
+            StyleCaslonLabel(label, 39f, Ivory, TextAlignmentOptions.Center);
         }
     }
 
-    public static void LayoutModal(params GameObject[] options)
+    internal static void StyleModalButton(Button button)
     {
+        if (button.targetGraphic is Image image) ApplyLeatherFrame(image);
+
+        var palette = button.colors;
+        palette.normalColor = Color.white;
+        palette.highlightedColor = new Color(1f, .87f, .68f);
+        palette.selectedColor = palette.highlightedColor;
+        palette.pressedColor = new Color(.67f, .53f, .45f);
+        palette.disabledColor = new Color(.51f, .45f, .49f);
+        button.transition = Selectable.Transition.ColorTint;
+        button.colors = palette;
+    }
+
+    private static void ApplyLeatherFrame(Image image)
+    {
+        if (!leatherFrame) leatherFrame = Resources.Load<Sprite>("Interface/VictoryButton");
+        if (!leatherFrame)
+        {
+            ApplyFrame(image);
+            return;
+        }
+
+        image.sprite = leatherFrame;
+        image.overrideSprite = null;
+        image.type = Image.Type.Simple;
+        image.preserveAspect = false;
+        image.color = Color.white;
+    }
+
+    public static void LayoutModal(TMP_Text title, params GameObject[] options)
+    {
+        const float rowSpacing = 102f;
         int shown = 0;
         foreach (var option in options)
             if (option && option.activeSelf) shown++;
-        float y = -34f + (shown - 1) * 49f;
+        float y = -42f + (shown - 1) * rowSpacing * .5f;
         var center = Vector2.one * .5f;
+        if (title)
+            Place(title.rectTransform, center, center, new Vector2(0f, y + 120f), new Vector2(720f, 110f));
         foreach (var option in options)
         {
             if (!option || !option.activeSelf || option.transform is not RectTransform rect) continue;
-            Place(rect, center, center, new Vector2(0f, y), new Vector2(438f, 80f));
-            y -= 98f;
+            Place(rect, center, center, new Vector2(0f, y), ModalButtonSize);
+            y -= rowSpacing;
         }
     }
 
@@ -186,7 +252,7 @@ public sealed class VHGothicHUD : MonoBehaviour
         return rect;
     }
 
-    private static TMP_Text NewLabel(string value, Transform parent, TMP_FontAsset font)
+    internal static TMP_Text NewLabel(string value, Transform parent, TMP_FontAsset font)
     {
         var obj = new GameObject(value, typeof(RectTransform), typeof(TextMeshProUGUI));
         obj.transform.SetParent(parent, false);
@@ -209,7 +275,21 @@ public sealed class VHGothicHUD : MonoBehaviour
         label.margin = Vector4.zero;
     }
 
-    private static void Place(RectTransform rect, Vector2 anchor, Vector2 pivot, Vector2 position, Vector2 size)
+    internal static void StyleCaslonLabel(TMP_Text label, float size, Color color, TextAlignmentOptions alignment)
+    {
+        if (!rightHudFont)
+        {
+            var font = Resources.Load<Font>("Interface/CaslonAntique-Bold");
+            if (font) rightHudFont = TMP_FontAsset.CreateFontAsset(font);
+        }
+
+        StyleLabel(label, size, color, alignment);
+        if (!rightHudFont) return;
+        label.font = rightHudFont;
+        label.fontStyle &= ~FontStyles.Bold;
+    }
+
+    internal static void Place(RectTransform rect, Vector2 anchor, Vector2 pivot, Vector2 position, Vector2 size)
     {
         rect.anchorMin = rect.anchorMax = anchor;
         rect.pivot = pivot;

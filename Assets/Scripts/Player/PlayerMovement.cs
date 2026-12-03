@@ -18,6 +18,7 @@ public class PlayerMovement : MonoBehaviour
     public bool HudSprintHeld { get; set; }
     private PlayerStats stats;
     private PlayerCarryCivilian carry;
+    private Level3HolyWater castleLoadout;
 
 
     // eventos
@@ -30,6 +31,7 @@ public class PlayerMovement : MonoBehaviour
         stats = GetComponent<PlayerStats>();
         currentSpeed = walkSpeed;
         carry = GetComponent<PlayerCarryCivilian>();
+        castleLoadout = GetComponent<Level3HolyWater>();
     }
 
     void OnMove(InputValue value)
@@ -46,9 +48,10 @@ public class PlayerMovement : MonoBehaviour
 
     void FixedUpdate()
     {
+        bool sprintRequested = isSprinting || HudSprintHeld;
         float staminaCostThisFrame = staminaCostPerSecond * Time.fixedDeltaTime;
         IsActuallySprinting =
-            (isSprinting || HudSprintHeld) &&
+            sprintRequested &&
             moveInput != Vector2.zero &&
             stats.HasEnoughStamina(staminaCostThisFrame);
         // 1. Corriendo
@@ -68,6 +71,7 @@ public class PlayerMovement : MonoBehaviour
         else if (moveInput != Vector2.zero)
         {
             currentSpeed = walkSpeed;
+            if (castleLoadout && !sprintRequested) stats.RegenerateStamina(staminaRegenPerSecond);
         }
         // 3. Quieto
         else

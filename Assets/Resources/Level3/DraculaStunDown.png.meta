@@ -1,0 +1,769 @@
+fileFormatVersion: 2
+guid: e76cb4d00b2b42b3a1f70127a76a124a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 194219192730100001
+    second: DraculaStunDown_00
+  - first:
+      213: 194219192730100002
+    second: DraculaStunDown_01
+  - first:
+      213: 194219192730100003
+    second: DraculaStunDown_02
+  - first:
+      213: 194219192730100004
+    second: DraculaStunDown_03
+  - first:
+      213: 194219192730100005
+    second: DraculaStunDown_04
+  - first:
+      213: 194219192730100006
+    second: DraculaStunDown_05
+  - first:
+      213: 194219192730100007
+    second: DraculaStunDown_06
+  - first:
+      213: 194219192730100008
+    second: DraculaStunDown_07
+  - first:
+      213: 194219192730100009
+    second: DraculaStunDown_08
+  - first:
+      213: 194219192730100010
+    second: DraculaStunDown_09
+  - first:
+      213: 194219192730100011
+    second: DraculaStunDown_10
+  - first:
+      213: 194219192730100012
+    second: DraculaStunDown_11
+  - first:
+      213: 194219192730100013
+    second: DraculaStunDown_12
+  - first:
+      213: 194219192730100014
+    second: DraculaStunDown_13
+  - first:
+      213: 194219192730100015
+    second: DraculaStunDown_14
+  - first:
+      213: 194219192730100016
+    second: DraculaStunDown_15
+  - first:
+      213: 194219192730100017
+    second: DraculaStunDown_16
+  - first:
+      213: 194219192730100018
+    second: DraculaStunDown_17
+  - first:
+      213: 194219192730100019
+    second: DraculaStunDown_18
+  - first:
+      213: 194219192730100020
+    second: DraculaStunDown_19
+  - first:
+      213: 194219192730100021
+    second: DraculaStunDown_20
+  - first:
+      213: 194219192730100022
+    second: DraculaStunDown_21
+  - first:
+      213: 194219192730100023
+    second: DraculaStunDown_22
+  - first:
+      213: 194219192730100024
+    second: DraculaStunDown_23
+  - first:
+      213: 194219192730100025
+    second: DraculaStunDown_24
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100.6535948
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: DraculaStunDown_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 644
+        width: 116
+        height: 161
+      alignment: 9
+      pivot: {x: 0.5, y: 0.49068323}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96c051536f344a1f9bdfffc99abd93eb
+      internalID: 194219192730100001
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DraculaStunDown_01
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 644
+        width: 116
+        height: 161
+      alignment: 9
+      pivot: {x: 0.5, y: 0.49068323}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f034de3108b84583a8c0d533180ba9f5
+      internalID: 194219192730100002
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DraculaStunDown_02
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 644
+        width: 116
+        height: 161
+      alignment: 9
+      pivot: {x: 0.5, y: 0.49068323}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1746bb4ca6c345fea09fb4e2f91a4a62
+      internalID: 194219192730100003
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DraculaStunDown_03
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 644
+        width: 116
+        height: 161
+      alignment: 9
+      pivot: {x: 0.5, y: 0.49068323}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30d50100c5f543438c51d30b2881f87a
+      internalID: 194219192730100004
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DraculaStunDown_04
+      rect:
+        serializedVersion: 2
+        x: 464
+        y: 644
+        width: 116
+        height: 161
+      alignment: 9
+      pivot: {x: 0.5, y: 0.49068323}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff4889a99f904303865dd2eee89228b9
+      internalID: 194219192730100005
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DraculaStunDown_05
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 483
+        width: 116
+        height: 161
+      alignment: 9
+      pivot: {x: 0.5, y: 0.49068323}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 482eeaaaea344c15a2700131869312e8
+      internalID: 194219192730100006
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DraculaStunDown_06
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 483
+        width: 116
+        height: 161
+      alignment: 9
+      pivot: {x: 0.5, y: 0.49068323}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8bf1fff8c534c2d8d8e1b125c72fcd0
+      internalID: 194219192730100007
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DraculaStunDown_07
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 483
+        width: 116
+        height: 161
+      alignment: 9
+      pivot: {x: 0.5, y: 0.49068323}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dba5bc430c494448ac57758555aba144
+      internalID: 194219192730100008
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DraculaStunDown_08
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 483
+        width: 116
+        height: 161
+      alignment: 9
+      pivot: {x: 0.5, y: 0.49068323}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2740b555469846138b03611348417948
+      internalID: 194219192730100009
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DraculaStunDown_09
+      rect:
+        serializedVersion: 2
+        x: 464
+        y: 483
+        width: 116
+        height: 161
+      alignment: 9
+      pivot: {x: 0.5, y: 0.49068323}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c24df79e8c44f138ba22bf1ce1d81de
+      internalID: 194219192730100010
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DraculaStunDown_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 322
+        width: 116
+        height: 161
+      alignment: 9
+      pivot: {x: 0.5, y: 0.49068323}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3efc06ca5f874e269266050b52f77b8f
+      internalID: 194219192730100011
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DraculaStunDown_11
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 322
+        width: 116
+        height: 161
+      alignment: 9
+      pivot: {x: 0.5, y: 0.49068323}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cd7d7ae89ac495e8331b8ef55bd8cca
+      internalID: 194219192730100012
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DraculaStunDown_12
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 322
+        width: 116
+        height: 161
+      alignment: 9
+      pivot: {x: 0.5, y: 0.49068323}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65caaf2750e14ebf8b5a26f71cc1818d
+      internalID: 194219192730100013
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DraculaStunDown_13
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 322
+        width: 116
+        height: 161
+      alignment: 9
+      pivot: {x: 0.5, y: 0.49068323}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b6517ce5388484ca25d7304903df15a
+      internalID: 194219192730100014
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DraculaStunDown_14
+      rect:
+        serializedVersion: 2
+        x: 464
+        y: 322
+        width: 116
+        height: 161
+      alignment: 9
+      pivot: {x: 0.5, y: 0.49068323}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b27724e02d74d7987bca64a9a43180b
+      internalID: 194219192730100015
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DraculaStunDown_15
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 161
+        width: 116
+        height: 161
+      alignment: 9
+      pivot: {x: 0.5, y: 0.49068323}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eff4244395b34a468f03ccc2e2f37865
+      internalID: 194219192730100016
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DraculaStunDown_16
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 161
+        width: 116
+        height: 161
+      alignment: 9
+      pivot: {x: 0.5, y: 0.49068323}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b45ea44b2094674bd31d39e324d39c1
+      internalID: 194219192730100017
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DraculaStunDown_17
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 161
+        width: 116
+        height: 161
+      alignment: 9
+      pivot: {x: 0.5, y: 0.49068323}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e20db0ef33e64839b121214d241676d5
+      internalID: 194219192730100018
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DraculaStunDown_18
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 161
+        width: 116
+        height: 161
+      alignment: 9
+      pivot: {x: 0.5, y: 0.49068323}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6efdc86c67e74ba3baad3de50e8e0999
+      internalID: 194219192730100019
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DraculaStunDown_19
+      rect:
+        serializedVersion: 2
+        x: 464
+        y: 161
+        width: 116
+        height: 161
+      alignment: 9
+      pivot: {x: 0.5, y: 0.49068323}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5998ab834ca4be2816e1477decad972
+      internalID: 194219192730100020
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DraculaStunDown_20
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 116
+        height: 161
+      alignment: 9
+      pivot: {x: 0.5, y: 0.49068323}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df204dbe74d043698188eb963e1342f8
+      internalID: 194219192730100021
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DraculaStunDown_21
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 0
+        width: 116
+        height: 161
+      alignment: 9
+      pivot: {x: 0.5, y: 0.49068323}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc2dec5287d0462dbbacc6e678f7b7ae
+      internalID: 194219192730100022
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DraculaStunDown_22
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 0
+        width: 116
+        height: 161
+      alignment: 9
+      pivot: {x: 0.5, y: 0.49068323}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8daeb0ccb39546deb19b876738614439
+      internalID: 194219192730100023
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DraculaStunDown_23
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 0
+        width: 116
+        height: 161
+      alignment: 9
+      pivot: {x: 0.5, y: 0.49068323}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fb65a0bf69f4ee38eec0f7e052507c5
+      internalID: 194219192730100024
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DraculaStunDown_24
+      rect:
+        serializedVersion: 2
+        x: 464
+        y: 0
+        width: 116
+        height: 161
+      alignment: 9
+      pivot: {x: 0.5, y: 0.49068323}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec6be6401fc945f98aba5a7cf09869e1
+      internalID: 194219192730100025
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 435c088dc8c845a5a46742f454e6c0b7
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      DraculaStunDown_00: 194219192730100001
+      DraculaStunDown_01: 194219192730100002
+      DraculaStunDown_02: 194219192730100003
+      DraculaStunDown_03: 194219192730100004
+      DraculaStunDown_04: 194219192730100005
+      DraculaStunDown_05: 194219192730100006
+      DraculaStunDown_06: 194219192730100007
+      DraculaStunDown_07: 194219192730100008
+      DraculaStunDown_08: 194219192730100009
+      DraculaStunDown_09: 194219192730100010
+      DraculaStunDown_10: 194219192730100011
+      DraculaStunDown_11: 194219192730100012
+      DraculaStunDown_12: 194219192730100013
+      DraculaStunDown_13: 194219192730100014
+      DraculaStunDown_14: 194219192730100015
+      DraculaStunDown_15: 194219192730100016
+      DraculaStunDown_16: 194219192730100017
+      DraculaStunDown_17: 194219192730100018
+      DraculaStunDown_18: 194219192730100019
+      DraculaStunDown_19: 194219192730100020
+      DraculaStunDown_20: 194219192730100021
+      DraculaStunDown_21: 194219192730100022
+      DraculaStunDown_22: 194219192730100023
+      DraculaStunDown_23: 194219192730100024
+      DraculaStunDown_24: 194219192730100025
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

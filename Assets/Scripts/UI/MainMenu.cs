@@ -18,6 +18,7 @@ public class MainMenu : MonoBehaviour
 
         mainPanel.SetActive(true);
         levelPanel.SetActive(false);
+        VHStartupScreen.Show(mainPanel);
     }
 
     public void PlayGame()

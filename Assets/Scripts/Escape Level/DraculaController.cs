@@ -70,6 +70,13 @@ public class DraculaController : MonoBehaviour
     [SerializeField] private float finalVisionMultiplier = 1.4f;
 
     private bool finalHunt;
+    private ContactFilter2D sightFilter;
+    private readonly RaycastHit2D[] sightHit = new RaycastHit2D[1];
+    private CapsuleCollider2D playerBody;
+
+    internal Vector2 Facing => facing;
+    internal float VisionAngle => visionAngle;
+    internal float VisionDistance => visionDistance * (finalHunt ? finalVisionMultiplier : 1f);
 
     public void SetFinalHunt(bool active)
     {
@@ -80,9 +87,6 @@ public class DraculaController : MonoBehaviour
 
         if (active)
         {
-            moveSpeed *= finalSpeedMultiplier;
-            visionDistance *= finalVisionMultiplier;
-
             Debug.Log(
                 "Dracula entro en CACERIA FINAL."
             );
@@ -103,12 +107,16 @@ public class DraculaController : MonoBehaviour
     [SerializeField] private float holyWaterStunDuration = 5f;
 
     private float stunnedUntil;
+    private AudioClip stunSound;
+    internal float StunStartedAt { get; private set; }
+    internal float StunRemaining => stunnedUntil - Time.time;
 
     public bool IsStunned => Time.time < stunnedUntil;
 
 
     public void RepelWithHolyWater()
     {
+        StunStartedAt = Time.time;
         attackStartedAt = float.NegativeInfinity;
         stunnedUntil = Mathf.Max(
             stunnedUntil,
@@ -125,6 +133,9 @@ public class DraculaController : MonoBehaviour
 
         repelDirection = away.normalized;
         repelRemaining = repelDistance;
+
+        if (AudioManager.Instance && stunSound)
+            AudioManager.Instance.PlaySFX(stunSound, .72f);
 
         Debug.Log(
             "Dracula repelido y aturdido por agua bendita."
@@ -145,6 +156,10 @@ public class DraculaController : MonoBehaviour
     private PlayerStats playerStats;
 
     private Vector2 facing = Vector2.down;
+    private Vector2 desiredFacing = Vector2.down;
+    private Vector2 clawFacing = Vector2.down;
+    private float facingAngle = -90f;
+    private float turnVelocity;
     private Vector2 lastKnownPosition;
     private Vector2 destination;
 
@@ -162,6 +177,9 @@ public class DraculaController : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         clawSound = Resources.Load<AudioClip>("Cinematics/Audio/SFX_DraculaClaw");
+        stunSound = Resources.Load<AudioClip>("Level3/DraculaStun");
+        sightFilter = new ContactFilter2D { useTriggers = false };
+        sightFilter.SetLayerMask(obstacleLayer);
 
         rb.bodyType = RigidbodyType2D.Kinematic;
         rb.gravityScale = 0f;
@@ -188,7 +206,10 @@ public class DraculaController : MonoBehaviour
         }
 
         if (player != null)
+        {
             playerStats = player.GetComponent<PlayerStats>();
+            playerBody = player.GetComponent<CapsuleCollider2D>();
+        }
     }
 
 
@@ -292,6 +313,12 @@ public class DraculaController : MonoBehaviour
             UpdateHolyWaterRepel();
             return;
         }
+
+        float desiredAngle = Mathf.Atan2(desiredFacing.y, desiredFacing.x) * Mathf.Rad2Deg;
+        facingAngle = Mathf.SmoothDampAngle(facingAngle, desiredAngle, ref turnVelocity, .15f, 420f,
+            Time.fixedDeltaTime);
+        float radians = facingAngle * Mathf.Deg2Rad;
+        facing = new Vector2(Mathf.Cos(radians), Mathf.Sin(radians));
 
         if (IsAttacking)
         {
@@ -509,7 +536,7 @@ public class DraculaController : MonoBehaviour
         Vector2 dir = delta.normalized;
 
         float step = Mathf.Min(
-            moveSpeed * Time.fixedDeltaTime,
+            moveSpeed * (finalHunt ? finalSpeedMultiplier : 1f) * Time.fixedDeltaTime,
             delta.magnitude
         );
 
@@ -526,7 +553,7 @@ public class DraculaController : MonoBehaviour
             return;
         }
 
-        facing = dir;
+        desiredFacing = dir;
 
         rb.MovePosition(
             rb.position + dir * step
@@ -543,26 +570,34 @@ public class DraculaController : MonoBehaviour
 
     private bool CanSeePlayer()
     {
-        Vector2 delta =
-            (Vector2)player.position - rb.position;
+        if (!playerBody || !playerBody.enabled) return CanSeePoint(player.position);
+        Bounds body = playerBody.bounds;
+        Vector2 center = body.center;
+        Vector2 shoulder = Vector2.right * body.extents.x * .68f;
+        return CanSeePoint(center) || CanSeePoint(center - shoulder) || CanSeePoint(center + shoulder);
+    }
 
-        if (delta.magnitude > visionDistance)
-            return false;
+    private bool CanSeePoint(Vector2 target)
+    {
+        Vector2 delta = target - rb.position;
+        float distance = delta.magnitude;
+        if (distance > VisionDistance) return false;
+        if (distance < .001f) return true;
 
-        if (delta.sqrMagnitude > 0.0001f &&
-            Vector2.Angle(
-                facing,
-                delta.normalized
-            ) > visionAngle * 0.5f)
+        Vector2 direction = delta / distance;
+        if (Vector2.Dot(facing, direction) < Mathf.Cos(visionAngle * .5f * Mathf.Deg2Rad))
         {
             return false;
         }
 
-        return Physics2D.Linecast(
-            rb.position,
-            player.position,
-            obstacleLayer
-        ).collider == null;
+        return !TryVisionWall(rb.position, direction, distance, out _);
+    }
+
+    internal bool TryVisionWall(Vector2 origin, Vector2 direction, float distance, out float hitDistance)
+    {
+        bool hit = Physics2D.Raycast(origin, direction, sightFilter, sightHit, distance) > 0;
+        hitDistance = hit ? sightHit[0].distance : distance;
+        return hit;
     }
 
     private bool TryBeginClaw()
@@ -572,7 +607,8 @@ public class DraculaController : MonoBehaviour
         if (delta.sqrMagnitude > attackRange * attackRange) return false;
 
         ClawFacesLeft = Mathf.Abs(delta.x) > .04f ? delta.x < 0f : facing.x < 0f;
-        if (delta.sqrMagnitude > .0001f) facing = delta.normalized;
+        clawFacing = delta.sqrMagnitude > .0001f ? delta.normalized : facing;
+        desiredFacing = clawFacing;
         resolvedClaw = false;
         attackStartedAt = Time.time;
         nextAttackTime = attackStartedAt + attackCooldown;
@@ -587,7 +623,7 @@ public class DraculaController : MonoBehaviour
         if (!playerStats || playerStats.CurrentHealth <= 0) return;
         Vector2 delta = (Vector2)player.position - rb.position;
         if (delta.sqrMagnitude > attackRange * attackRange ||
-            Vector2.Dot(delta, facing) < 0f ||
+            Vector2.Dot(delta, clawFacing) < 0f ||
             Physics2D.Linecast(rb.position, player.position, obstacleLayer).collider) return;
         playerStats.TakeDamage(attackDamage);
     }
@@ -611,10 +647,15 @@ public class DraculaController : MonoBehaviour
 
         Gizmos.color = Color.red;
 
-        Gizmos.DrawWireSphere(
-            transform.position,
-            visionDistance
-        );
+        Vector3 previous = transform.position;
+        for (int i = 0; i <= 24; i++)
+        {
+            float angle = Mathf.Lerp(-visionAngle * .5f, visionAngle * .5f, i / 24f);
+            Vector3 end = transform.position + Quaternion.Euler(0f, 0f, angle) * (Vector3)facing * VisionDistance;
+            Gizmos.DrawLine(previous, end);
+            previous = end;
+        }
+        Gizmos.DrawLine(previous, transform.position);
 
         if (!Application.isPlaying)
             return;
